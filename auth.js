@@ -103,7 +103,7 @@ if (!cfg || !cfg.apiKey || String(cfg.apiKey).startsWith("COLLE")) {
       gate.dataset.state = "off";
       /* Accès aux données partagées (annonces, calendrier, tickets) pour extras.js */
       window.FB = { db, uid: user.uid, name, isAdmin: name === ADMIN,
-        fs: { collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where } };
+        fs: { collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where } };
       window.__extrasStart && window.__extrasStart();
       window.__appStart && window.__appStart();
     } catch (err) {

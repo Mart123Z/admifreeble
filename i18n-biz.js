@@ -39,7 +39,7 @@
     "Mes notes": "My notes", "Mes notes ↓": "My notes ↓", "+ Post-it": "+ Note", "Écris ta note…": "Write your note…", "Supprimer la note": "Delete note",
     "Notes enregistrées sur ton compte.": "Notes saved to your account.", "Annuler la suppression": "Undo",
     "Aucune note pour ce chapitre. Ajoute un post-it pour garder une question, un exemple du prof ou un point à revoir. Tu peux aussi sélectionner un passage de la synthèse ou de la fiche pour le surligner.": "No notes for this chapter yet. Add a note to keep a question, an example from class or a point to review. You can also select a passage of the summary or the sheet to highlight it.",
-    "Sections du chapitre": "Chapter sections", "Accueil": "Home"
+    "Sections du chapitre": "Chapter sections", "Tableau blanc": "Whiteboard", "Accueil": "Home"
   };
   const RX = [
     [/^(\d+) bonne\(s\) réponse\(s\) sur (\d+) — (\d+) restant\(s\)$/, "$1 correct out of $2 — $3 left"],

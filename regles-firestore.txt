@@ -11,6 +11,11 @@ service cloud.firestore {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
 
+    // Tableaux blancs : un document par fiche, chaque compte ne voit que les siens (taille limitée à ~1 Mo).
+    match /users/{uid}/boards/{board} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
     // Annonces et calendrier : lisibles par tous les connectés, modifiables par l'admin seulement.
     match /announcements/{id} {
       allow read: if signedIn();
