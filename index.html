@@ -672,7 +672,7 @@ window.ECO = (function(){
 window.SOL=(t,b,o)=>`<details class="sol"${o?' open':''}><summary>${t}</summary><div>${b}</div></details>`;
 window.APPTAB=(intro,html)=>({id:'apps',label:'Applications corrigées',render(p){p.innerHTML=`<div style="max-width:880px"><div class="box plus"><b class="t">À propos des corrigés</b>${intro}</div>${html}</div>`}});
 window.TRI=(rounds,label)=>({id:'tri',label:label||'Exercices de tri',render(p,u){u.renderSort(p,rounds)}});
-window.ANIM=(sc,label)=>({id:'anim',label:label||'Graphiques animés',render(p){ECO.stepper(p,sc)}});
+window.ANIM=(sc,label)=>({id:'anim',label:label||'Graphiques animés',sc,render(p){ECO.stepper(p,sc)}});
 window.curve=(fn,x0,x1,st)=>{const p=[];for(let x=x0;x<=x1+1e-9;x+=(st||1)){const y=fn(x);if(isFinite(y)&&y>=0&&y<=100)p.push([x,y])}return p};
 window.CALCWRAP=(id,label,fn)=>({id,label,render:fn});
 window.num=(p,id)=>{const v=parseFloat(String(p.querySelector('#'+id).value).replace(',','.'));return isFinite(v)?v:0};
@@ -6507,6 +6507,7 @@ function renderSynth(p){
   p.innerHTML=`<div class="synth"><aside class="toc"><p>Sommaire</p><ol>${toc}</ol></aside><div class="prose" id="prose">
   <div class="toolbar"><label><input type="checkbox" id="hideKeys"> Masquer les mots-clés</label><span>Mode mémoire active : clique sur un mot flouté pour le révéler. Pour flouter tes propres mots, sélectionne-les puis « Masquer » ; clique sur un mot révélé pour ne plus le masquer.</span><button class="btn dlb" type="button" data-dl="cours">${DL_ICON}Télécharger le cours (PDF)</button></div>${body}</div></div>`;
   const prose=$('#prose',p), cb=$('#hideKeys',p);
+  if(window.SYF) SYF.place(D,prose);
   cb.checked=store.get('hideKeys',false); prose.classList.toggle('hide-keys',cb.checked);
   cb.onchange=()=>{prose.classList.toggle('hide-keys',cb.checked);prose.querySelectorAll('mark.k.shown').forEach(m=>m.classList.remove('shown'));store.set('hideKeys',cb.checked)};
   prose.addEventListener('click',e=>{const m=e.target.closest('mark.k');if(m&&prose.classList.contains('hide-keys'))m.classList.toggle('shown')});
@@ -6846,6 +6847,7 @@ window.__appStart=function(){NOTES.reload();if(!window.__appStarted){window.__ap
 <script src="hl.js"></script>
 <script src="notations.js"></script>
 <script src="i18n-biz.js"></script>
+<script src="synth-figs.js"></script>
 <script src="wb.js"></script>
 <script src="firebase-config.js"></script>
 <script type="module" src="auth.js"></script>

@@ -418,3 +418,13 @@ html.wb-lock,html.wb-lock body{overflow:hidden;overscroll-behavior:none}
 .wb-clear svg{width:17px!important;height:17px!important}
 @media (max-width:900px){.wb-title{display:none}.wb-tools{margin:0}.wb-st{max-width:140px}}
 @media (max-width:600px){.wb-tools button,.wb-x{width:36px;height:36px}.wb-st{display:none}.wb-opts,.wb-selbar{top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 60px);flex-wrap:wrap;max-width:calc(100vw - 24px)}.wb-clear span{display:none}}
+
+/* ---------- Schémas et graphiques animés dans la Synthèse ---------- */
+.sy-fig{margin:22px 0 26px;padding:0;border:0}
+.sy-cap{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;margin:0 0 8px}
+.sy-cap::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.sy-fig > .dg{margin:0}
+.sy-fig .dg h3{margin-top:0}
+.sy-anim-box .sc-pick{display:none}
+.sy-anim-box{background:none;border:0;padding:0}
+.sy-anim-box .sc-body{margin-top:0}
