@@ -56,6 +56,36 @@
 :root[data-course="business"] .face.back{background:#1E5B3B;border-color:#1E5B3B;color:#fff}:root[data-course="business"] .face.back .tag,:root[data-course="business"] .face.back .foot{color:#fff}
 .calc select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:100%}
 .dg .yt{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;margin:0 0 14px}.dg .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* ---- Cours Excel : accent vert Excel + paramètres de formules colorés ---- */
+:root{--c-excel:#1D6B40;--c-excel-soft:#E1F0E7;--p1:#1F5FBF;--p2:#C25400;--p3:#1E7A46;--p4:#8A3FB8;--p5:#B3261E;--p6:#0B7A84}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-excel:#6FCF97;--c-excel-soft:#163022;--p1:#82B1F5;--p2:#F2A35E;--p3:#6FCF97;--p4:#C9A0EE;--p5:#F28B82;--p6:#6DD3DC}}
+:root[data-theme="dark"]{--c-excel:#6FCF97;--c-excel-soft:#163022;--p1:#82B1F5;--p2:#F2A35E;--p3:#6FCF97;--p4:#C9A0EE;--p5:#F28B82;--p6:#6DD3DC}
+:root[data-course="excel"]{--accent:#1D6B40;--accent-ink:#FFFFFF;--accent-soft:#E1F0E7}
+@media (prefers-color-scheme: dark){:root[data-course="excel"]:not([data-theme="light"]){--accent:#6FCF97;--accent-ink:#0B2416;--accent-soft:#163022}}
+:root[data-theme="dark"][data-course="excel"]{--accent:#6FCF97;--accent-ink:#0B2416;--accent-soft:#163022}
+.p1{color:var(--p1)}.p2{color:var(--p2)}.p3{color:var(--p3)}.p4{color:var(--p4)}.p5{color:var(--p5)}.p6{color:var(--p6)}
+code.fx{font-family:var(--f-mono);font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:3px 8px;display:inline-block;line-height:1.55;white-space:normal;word-break:break-word}
+code.fx b{color:var(--ink);font-weight:600}code.fx span{font-weight:600}code.fx .fo{font-weight:400}code.fx .dots{color:var(--muted)}
+.ftab td:first-child{min-width:200px}.ftab code.fx{font-size:13px}
+.fcard{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.fcard .fh code.fx{font-size:15px}.fcard .fuse{margin:10px 0 8px}
+.fargs{width:100%;border-collapse:collapse;font-size:14.5px}.fargs td{border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}.fargs td:first-child{width:34%;white-space:nowrap}
+.fargs small{display:block;color:var(--muted);font-size:11.5px}
+.pchip{font-family:var(--f-mono);font-weight:600;font-size:13px;border:1.5px solid currentColor;border-radius:999px;padding:1px 8px;display:inline-block}
+.fex{margin-top:10px;padding:9px 12px;background:var(--paper);border-radius:8px}.fex .fex-l{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:4px}
+.fex code.fx{background:var(--surface)}.fex p{margin:6px 0 0;font-size:14.5px}
+.ftrap{margin:10px 0 0;padding:7px 11px;background:var(--bad-soft);border-radius:8px;font-size:14.5px}.ftrap b{color:var(--bad);margin-right:4px}
+.xsheet{border-collapse:collapse;font-size:13.5px;margin:8px 0;background:var(--surface)}.xsheet th{background:var(--paper);color:var(--muted);font-weight:500;font-size:12px;padding:3px 8px;border:1px solid var(--line);text-align:center}
+.xsheet td{border:1px solid var(--line);padding:3px 10px;min-width:56px;font-family:var(--f-mono);font-size:13px}
+.xsheet td.hl{font-weight:600;background:var(--paper);outline:2px solid currentColor;outline-offset:-2px}
+.xres{font-family:var(--f-mono);font-size:22px;font-weight:600;color:var(--accent)}
+@media (max-width:600px){.fargs td:first-child{white-space:normal;width:40%}.ftab td:first-child{min-width:150px}}
+@media print{.fcard,.ftab tr{break-inside:avoid}}
+.prose code{overflow-wrap:anywhere}
+:root[data-course="excel"] .ess-idea{display:none}
+:root[data-course="excel"] .ess-grid{columns:1}
+.ess-sheet .et code.fx{font-size:12.5px;padding:2px 6px}
+
 </style>
 <title>Admifreeble</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -804,6 +834,7 @@ Object.assign(ESS,{"business-10": {"idea": "Marketing creates and delivers <b>va
 Object.assign(ESS,{"droit-4": {"idea": "Les <b>libertés publiques</b> sont des droits subjectifs naturels <b>reconnus par le droit positif</b> ; elles viennent de sources <b>nationales</b> (bloc de constitutionnalité), <b>européennes</b> et <b>internationales</b> (C°EDH). Quand elles s’opposent entre elles ou à l’État, le juge <b>met en balance</b> et contrôle la <b>nécessité</b> et la <b>proportionnalité</b>. Dans l’entreprise, elles relèvent de la <b>compliance</b> et parfois de l’<b>autorégulation</b>.", "blocks": [{"t": "Définition", "k": "def", "items": [["Libertés publiques", "droits subjectifs appartenant naturellement à tout homme ou groupe, reconnus par le droit positif"], ["Liberté", "faculté d’autodétermination : tout ce qui ne nuit pas à autrui"], ["Individuelle / collective", "un homme / un groupe de personnes"], ["Publique", "s’impose aux pouvoirs publics (État de droit ≠ État de police)"]]}, {"t": "Sources", "k": "tab", "head": ["Niveau", "Textes"], "rows": [["National", "Constitution 1958, DDHC 1789, préambule 1946 (PFRLR, principes nécessaires à notre temps), Charte de l’environnement 2004"], ["UE", "PGD reconnus par la CJUE, art. 2 et 6 TUE, Charte des droits fondamentaux 2000 (valeur des traités)"], ["International", "C°EDH 1950 (ratifiée 1974, recours individuel 1981), Pactes ONU 1966 (ratifiés 1980)"]]}, {"t": "Hiérarchie des normes", "k": "flow", "items": ["Loi<br><small>III<sup>e</sup> République, art. 34 C.</small>", "CC 16 juillet 1971<br><small>liberté d’association</small>", "Bloc de constitutionnalité"]}, {"t": "Gardiens", "k": "def", "items": [["Interne", "Conseil constitutionnel (a priori, QPC), Conseil d’État, juge judiciaire / Cour de cassation"], ["International", "Cour EDH, CJUE"]]}, {"t": "Conflits entre libertés", "k": "list", "items": ["Hiérarchisation informelle par les juges (liberté d’expression : CC 1984, Handyside 1976).", "C°EDH : droits <b>intangibles</b> (vie, torture, esclavage) / <b>conditionnels</b> (prévu par la loi, nécessaire, proportionné).", "Mise en balance : vie privée = liberté d’expression (Civ. 1re, 9 juil. 2003).", "Droit à l’emploi vs liberté d’entreprendre : équilibre fixé par le législateur (Soc., 21 sept. 2017)."]}, {"t": "Conflits avec l’État", "k": "list", "items": ["Mesures d’intérêt général : expropriation, bonnes mœurs, couvre-feu.", "Légales si <b>nécessaires et proportionnées</b> (CE, Benjamin, 1933).", "Masque (CE, réf., 6 sept. 2020) : nécessaire, mais zones à délimiter et justifier → non proportionnée."]}, {"t": "Exemples", "k": "def", "items": [["Individuelles", "vie, dignité, corps, vie privée, non-discrimination, opinion, culte, expression, enseignement, circulation, sûreté, entreprendre, propriété, emploi"], ["Collectives", "réunion (syndicat, manifestation, association), vote, grève"]]}, {"t": "Entreprise", "k": "tab", "head": ["Titulaires", "Exemples"], "rows": [["Salariés", "vie personnelle, religion, expression, non-discrimination, harcèlement, formation, syndicat"], ["Clients", "données personnelles, vie privée, non-discrimination"], ["Tiers", "environnement, concurrents"], ["Entreprise", "liberté d’entreprendre, propriété"]]}, {"t": "Compliance et autorégulation", "k": "def", "items": [["Compliance", "normes et règles auxquelles l’entreprise doit se conformer"], ["Autorégulation", "charte, valeurs, code éthique choisis par l’entreprise"], ["Valeur", "règlement intérieur (si annexée) → sanction ; sinon dol (1137 C. civ.), pratiques commerciales trompeuses (L121-1 C. conso)"], ["Règlement intérieur", "+ de 50 salariés : discipline, sanctions, santé et sécurité"]]}, {"t": "Pièges", "k": "trap", "items": ["La Charte des droits fondamentaux est une source <b>UE</b>, pas le bloc de constitutionnalité.", "La C°EDH est un texte <b>international</b> (Conseil de l’Europe).", "Droit intangible : <b>aucune</b> restriction, même exceptionnelle.", "Le droit à l’emploi n’est pas invocable directement."]}]}, "droit-5": {"idea": "Prouver, c’est démontrer un <b>fait</b> ou un <b>acte</b> juridique (pas le droit). La charge pèse sur <b>celui qui veut établir le fait</b>, sauf <b>présomption</b>. Les preuves sont <b>parfaites</b> (lient le juge) ou <b>imparfaites</b> ; la preuve est <b>libre</b>, sauf l’<b>écrit</b> pour un acte civil de plus de <b>1 500 €</b> ; les preuves déloyales sont désormais <b>mises en balance</b> (Ass. plén. 2023).", "blocks": [{"t": "Définition et droit à la preuve", "k": "def", "items": [["Preuve (Cornu)", "démonstration d’un fait ou d’un acte dans les formes admises ou requises par la loi"], ["Droit à la preuve", "procès équitable, art. 6 C°EDH (Cour EDH 2008 ; Civ. 1re 2012)"]]}, {"t": "I. Quoi ?", "k": "list", "items": ["On prouve les <b>faits</b> et les <b>actes</b> juridiques.", "Pas les règles de droit, sauf <b>droit étranger, usages, coutumes</b>.", "Apport apprécié par le juge ; au pénal : <b>intime conviction</b>."]}, {"t": "II. Qui ?", "k": "list", "items": ["<b>Faux</b> : « au demandeur ». Vrai : à <b>celui qui veut établir le fait</b>.", "Art. 1353 : qui réclame l’exécution prouve l’obligation ; qui se dit libéré prouve le paiement.", "Contre-preuve libre (Sandra)."]}, {"t": "Présomptions", "k": "tab", "head": ["Type", "Régime", "Exemple"], "rows": [["Simple (réfragable)", "preuve contraire possible", "gardien présumé propriétaire"], ["Irréfragable", "preuve contraire impossible", "ticket de caisse = paiement"]]}, {"t": "III. Parfaites / imparfaites", "k": "tab", "head": ["Parfaites (lient le juge)", "Imparfaites (libre appréciation)"], "rows": [["Écrits préconstitués : sous seing privé, authentique", "Autres écrits (SMS, e-mail)"], ["Aveu judiciaire", "Aveu extrajudiciaire"], ["Serment décisoire (une partie)", "Serment supplétoire (le juge)"], ["—", "Présomptions de fait ; témoignage (≥ 2)"]]}, {"t": "Preuves requises par la loi", "k": "flow", "items": ["Liberté de la preuve", "Exception : acte civil &gt; 1 500 € → écrit", "Original ou copie fidèle et durable", "Sinon : impossibilité, force majeure, commencement de preuve par écrit"]}, {"t": "Admissibilité", "k": "def", "items": [["Inadmissibles", "preuves à soi-même, preuves couvertes par le secret"], ["Pénal", "preuves de particuliers non écartées pour illicéité ou déloyauté"], ["Civil 2011", "déloyale irrecevable (Ass. plén.)"], ["Civil 2016 / 2020", "illicite admise si indispensable et proportionnée"], ["Civil 22 déc. 2023", "illicite ou déloyale : mise en balance (revirement)"]]}, {"t": "Conventions sur la preuve (2016)", "k": "list", "items": ["Possible : preuve par tout moyen ou par écrit, présomptions simples.", "Seulement pour des droits dont on a la <b>libre disposition</b>.", "Jamais de présomption <b>irréfragable</b> ; pas d’atteinte aux présomptions irréfragables légales."]}, {"t": "Pièges", "k": "trap", "items": ["Serment <b>décisoire</b> = une partie ; <b>supplétoire</b> = le juge.", "L’écrit &gt; 1 500 € ne vaut qu’en matière <b>civile</b> (pas commerciale ni sociale) et pour les <b>actes</b>.", "Commencement de preuve par écrit : écrit de l’<b>adversaire</b>."]}]}});
 Object.assign(ESS,{"eco-monnaie": {"idea": "Les <b>banques commerciales créent la monnaie</b> en accordant des crédits ; la <b>banque centrale</b> oriente cette création par ses <b>taux directeurs</b> pour garder une inflation de <b>2 % à moyen terme</b>. Ses décisions passent par quatre canaux (taux, anticipations, prix d’actifs, change) et agissent sur le pouvoir d’achat, les taux réels et le cours de la monnaie.", "blocks": [{"t": "La monnaie", "k": "def", "items": [["Fiduciaire", "billets (banque centrale) et pièces (Trésor)"], ["Scripturale", "écritures en compte, plus de 90 %, créée par les banques"], ["Création", "crédit = dépôt ; remboursement = destruction"], ["Limites", "politique monétaire, réserves obligatoires, fonds propres"]]}, {"t": "Agrégats", "k": "tab", "head": ["Agrégat", "Contenu"], "rows": [["M1", "billets, pièces, dépôts à vue"], ["M2", "M1 + livrets et dépôts ≤ 2 ans"], ["M3", "M2 + titres < 2 ans (suivi par la BCE)"], ["M0", "monnaie de banque centrale ; M3 = multiplicateur × M0"]]}, {"t": "Théorie quantitative", "k": "flow", "items": ["M × V = P × T", "V stable, T indépendant", "M ↑ → P ↑", "Vrai à très long terme seulement"]}, {"t": "Prix", "k": "def", "items": [["Inflation", "hausse durable et généralisée des prix"], ["Désinflation", "ralentissement de l’inflation"], ["Déflation", "baisse durable : spirale, dette réelle ↑"], ["IPCH", "indice harmonisé utilisé par la BCE"]]}, {"t": "Nominal / réel", "k": "list", "items": ["Pouvoir d’achat ≈ hausse du revenu − inflation (RDB, Insee).", "Taux réel ≈ taux nominal − inflation (Fisher).", "L’inflation favorise les <b>emprunteurs</b>, pénalise les <b>épargnants</b>."]}, {"t": "Taux directeurs BCE", "k": "tab", "head": ["Taux", "Rôle"], "rows": [["Facilité de prêt marginal (24 h)", "plafond"], ["OPR (1 semaine)", "principal taux directeur"], ["Facilité de dépôt (24 h)", "plancher"], ["€STR", "taux interbancaire dans le corridor"]]}, {"t": "Transmission", "k": "flow", "items": ["Taux directeur ↑", "Taux, anticipations, prix d’actifs, change", "Demande ↓", "Prix ↓ (plusieurs mois)"]}, {"t": "Change", "k": "def", "items": [["Flottant", "appréciation / dépréciation"], ["Fixe", "réévaluation / dévaluation"], ["Dépréciation", "exportations ↑, inflation importée ↑, dette en devises ↑"], ["Eurosystème", "pas d’objectif de change"]]}, {"t": "Pièges", "k": "trap", "items": ["Stabilité des prix = <b>2 %</b>, pas 0 %.", "Retirer des billets ne change pas la masse monétaire.", "Désinflation ≠ déflation.", "Le SMP n’a pas créé de monnaie, le QE si."]}]}});
 Object.assign(ESS,{"droit-methodo": {"idea": "Un cas pratique ne se devine pas : on <b>déduit</b> la solution en appliquant une <b>règle de droit</b> générale aux <b>faits</b> du client (raisonnement hypothético-déductif, comme Pythagore en maths).", "blocks": [{"t": "Les 5 étapes", "k": "flow", "items": ["1. Qualification des faits", "2. Question de droit", "3. Règle de droit", "4. Application aux faits", "5. Conclusion"]}, {"t": "Ce qu’on écrit à chaque étape", "k": "def", "items": [["Faits", "trier les faits <b>pertinents</b> et leur donner leur <b>nom juridique</b> ; hypothèse explicite si un fait manque (« à notre connaissance »)."], ["Question", "phrase interrogative sur le cas, formulée <b>à partir de la règle</b> qui y répondra."], ["Règle", "règle(s) <b>générale(s) et impersonnelle(s)</b> : article, principe, jurisprudence ; aucun nom du cas."], ["Application", "« <b>En l’espèce</b>… » : vérifier chaque critère de la règle avec les faits."], ["Conclusion", "« <b>Par conséquent</b>… » : réponse à la question de droit, puis au client."]]}, {"t": "Rédaction", "k": "tab", "head": ["À utiliser", "À bannir"], "rows": [["donc, ainsi, par conséquent", "dès lors, parce que, puisque"], ["il en résulte / il en découle que", "je pense que, selon moi"], ["en conséquence, en l’espèce, or", "réponse sans justification"]]}, {"t": "Exemple en une ligne", "k": "list", "items": ["Paul doit 15 000 € à François ; mariés sans contrat → communauté réduite aux acquêts ; voiture d’Hanna achetée après le mariage → bien commun ; <b>donc</b> saisissable par François."]}, {"t": "Pièges", "k": "trap", "items": ["Donner la réponse d’abord, la justifier ensuite.", "Recopier l’énoncé au lieu de qualifier les faits.", "Mettre les noms des personnes dans la règle de droit.", "Oublier de répondre concrètement au client à la fin.", "Plusieurs problèmes : un raisonnement complet par question."]}]}});
+Object.assign(ESS,{"excel-1": {"idea": "", "blocks": [{"t": "Formules", "k": "tab", "head": ["Formule", "À quoi elle sert"], "rows": [["<code class=\"fx\">=<b>SUM</b>(<span class=\"p1\">number1</span>, [<span class=\"p2\">number2</span>], …)</code>", "additionner des nombres, cellules ou plages"], ["<code class=\"fx\">=<b>AVERAGE</b>(<span class=\"p1\">number1</span>, [<span class=\"p2\">number2</span>], …)</code>", "moyenne (cellules vides ignorées, 0 compté)"], ["<code class=\"fx\">=<b>XLOOKUP</b>(<span class=\"p1\">lookup_value</span>, <span class=\"p2\">lookup_array</span>, <span class=\"p3\">return_array</span>, [<span class=\"p4\">if_not_found</span>], [<span class=\"p5\">match_mode</span>], [<span class=\"p6\">search_mode</span>])</code>", "chercher une valeur dans une colonne et renvoyer l’info d’une autre colonne ; match_mode 0 exact, −1 inférieur, 1 supérieur, 2 jokers ; search_mode −1 = du dernier au premier"], ["<code class=\"fx\">=<b>TODAY</b>()</code> <code class=\"fx\">=<b>NOW</b>()</code>", "date du jour / date et heure"]]}]}, "excel-2": {"idea": "", "blocks": [{"t": "Formules", "k": "tab", "head": ["Formule", "À quoi elle sert"], "rows": [["<code class=\"fx\">= &lt;&gt; &gt; &lt; &gt;= &lt;=</code>", "comparer (renvoie TRUE ou FALSE)"], ["<code class=\"fx\">=<b>IF</b>(<span class=\"p1\">logical_test</span>, <span class=\"p2\">value_if_true</span>, [<span class=\"p3\">value_if_false</span>])</code>", "afficher une valeur si la condition est vraie, une autre sinon"]]}]}, "excel-3": {"idea": "", "blocks": [{"t": "Formules", "k": "tab", "head": ["Formule", "À quoi elle sert"], "rows": [["<code class=\"fx\">$B$2 · B$2 · $B2</code>", "bloquer colonne et ligne / la ligne / la colonne à la recopie (F4)"], ["<code class=\"fx\">=<b>COUNT</b>(<span class=\"p1\">value1</span>, [<span class=\"p2\">value2</span>], …)</code>", "compter les cellules qui contiennent des nombres"], ["<code class=\"fx\">=<b>COUNTIF</b>(<span class=\"p1\">range</span>, <span class=\"p2\">criteria</span>)</code>", "compter selon 1 critère"], ["<code class=\"fx\">=<b>SUMIF</b>(<span class=\"p1\">range</span>, <span class=\"p2\">criteria</span>, [<span class=\"p3\">sum_range</span>])</code>", "additionner selon 1 critère"], ["<code class=\"fx\">=<b>AVERAGEIF</b>(<span class=\"p1\">range</span>, <span class=\"p2\">criteria</span>, [<span class=\"p3\">average_range</span>])</code>", "moyenne selon 1 critère"], ["<code class=\"fx\">=<b>SUMIFS</b>(<span class=\"p1\">sum_range</span>, <span class=\"p2\">criteria_range1</span>, <span class=\"p3\">criteria1</span>, …)</code>", "additionner selon plusieurs critères (ET)"], ["<code class=\"fx\">=<b>COUNTIFS</b>(<span class=\"p1\">criteria_range1</span>, <span class=\"p2\">criteria1</span>, …)</code>", "compter selon plusieurs critères"], ["<code class=\"fx\">=<b>AVERAGEIFS</b>(<span class=\"p1\">average_range</span>, <span class=\"p2\">criteria_range1</span>, <span class=\"p3\">criteria1</span>, …)</code>", "moyenne selon plusieurs critères"], ["<code class=\"fx\">=<b>SUMPRODUCT</b>(<span class=\"p1\">array1</span>, [<span class=\"p2\">array2</span>], …)</code>", "multiplier ligne à ligne puis additionner"], ["<code class=\"fx\">=<b>AND</b>(<span class=\"p1\">logical1</span>, [<span class=\"p2\">logical2</span>], …)</code>", "TRUE si toutes les conditions sont vraies"], ["<code class=\"fx\">=<b>OR</b>(<span class=\"p1\">logical1</span>, [<span class=\"p2\">logical2</span>], …)</code>", "TRUE si au moins une condition est vraie"], ["<code class=\"fx\">=<b>NOT</b>(<span class=\"p1\">logical</span>)</code>", "inverser TRUE / FALSE"], ["<code class=\"fx\">=<b>IFS</b>(<span class=\"p1\">logical_test1</span>, <span class=\"p2\">value_if_true1</span>, [<span class=\"p3\">logical_test2</span>], [<span class=\"p4\">value_if_true2</span>], …)</code>", "renvoyer la valeur de la 1re condition vraie (TRUE final = sinon)"]]}]}, "excel-4": {"idea": "", "blocks": [{"t": "Formules", "k": "tab", "head": ["Formule", "À quoi elle sert"], "rows": [["<code class=\"fx\">=<b>MIN</b>(<span class=\"p1\">number1</span>, …)</code> <code class=\"fx\">=<b>MAX</b>(<span class=\"p1\">number1</span>, …)</code>", "plus petite / plus grande valeur"], ["<code class=\"fx\">=<b>LARGE</b>(<span class=\"p1\">array</span>, <span class=\"p2\">k</span>)</code>", "k-ième plus grande valeur"], ["<code class=\"fx\">=<b>SMALL</b>(<span class=\"p1\">array</span>, <span class=\"p2\">k</span>)</code>", "k-ième plus petite valeur"], ["<code class=\"fx\">=<b>MAXIFS</b>(<span class=\"p1\">max_range</span>, <span class=\"p2\">criteria_range1</span>, <span class=\"p3\">criteria1</span>, …)</code>", "maximum sous conditions"], ["<code class=\"fx\">=<b>MINIFS</b>(<span class=\"p1\">min_range</span>, <span class=\"p2\">criteria_range1</span>, <span class=\"p3\">criteria1</span>, …)</code>", "minimum sous conditions"], ["<code class=\"fx\">=<b>FREQUENCY</b>(<span class=\"p1\">data_array</span>, <span class=\"p2\">bins_array</span>)</code>", "nombre de valeurs par classe (une classe de plus que de bornes)"], ["<code class=\"fx\">=<b>MEDIAN</b>(<span class=\"p1\">number1</span>, …)</code>", "valeur du milieu"], ["<code class=\"fx\">=<b>PERCENTILE.INC</b>(<span class=\"p1\">array</span>, <span class=\"p2\">k</span>)</code>", "percentile, k entre 0 et 1"], ["<code class=\"fx\">=<b>QUARTILE.INC</b>(<span class=\"p1\">array</span>, <span class=\"p2\">quart</span>)</code>", "quartile : 0 min, 1 Q1, 2 médiane, 3 Q3, 4 max"], ["<code class=\"fx\">=<b>VAR.S</b>(<span class=\"p1\">number1</span>, …)</code> <code class=\"fx\">=<b>VAR.P</b>(<span class=\"p1\">number1</span>, …)</code>", "variance échantillon (n − 1) / population (n)"], ["<code class=\"fx\">=<b>STDEV.S</b>(<span class=\"p1\">number1</span>, …)</code> <code class=\"fx\">=<b>STDEV.P</b>(<span class=\"p1\">number1</span>, …)</code>", "écart type échantillon / population"], ["<code class=\"fx\">=<b>CORREL</b>(<span class=\"p1\">array1</span>, <span class=\"p2\">array2</span>)</code>", "corrélation entre deux séries (−1 à +1)"]]}]}, "excel-5": {"idea": "", "blocks": [{"t": "Formules", "k": "tab", "head": ["Outil et paramètres", "À quoi il sert"], "rows": [["<b>Goal Seek</b> : <span class=\"p1\">Set cell</span>, <span class=\"p2\">To value</span>, <span class=\"p3\">By changing cell</span>", "changer une cellule pour qu’une formule atteigne une valeur"], ["<b>Solver</b> : <span class=\"p1\">Set Objective</span>, <span class=\"p2\">Max / Min / Value Of</span>, <span class=\"p3\">By Changing Variable Cells</span>, <span class=\"p4\">Constraints</span>", "changer plusieurs cellules pour optimiser sous contraintes"], ["<b>From Text/CSV</b> : <span class=\"p1\">File Origin</span>, <span class=\"p2\">Delimiter</span>, <span class=\"p3\">Data Type Detection</span>, <span class=\"p4\">Load</span>", "importer un .csv / .txt (puis Save As .xlsx)"]]}]}});
 /* ---------- Maths : séries de QCM et fiches « l’essentiel » ---------- */
 Object.assign(NB,{"maths-1":"https://notebook.google.com/notebook/cb66cf80-148f-4199-a05e-3ff6538fcee2","maths-2":"https://notebook.google.com/notebook/25d2a0e8-8ca5-4846-86f7-2486added78a","maths-3":"https://notebook.google.com/notebook/a73ad927-2bd0-4f22-bea1-462b2c9905a2"});
 Object.assign(QX,{"maths":{"chapters":{"maths-1":[{"name":"Série 2","desc":"Domaines, égalité, composée","q":[{"q":"Domaine de f(x) = (9x − 9)/(2x + 7) :","o":["ℝ ∖ {1}","ℝ ∖ {−7/2}","ℝ ∖ {7/2}","ℝ"],"a":1,"e":"2x + 7 = 0 ⟺ x = −7/2."},{"q":"Domaine de K(z) = 1/√(z − 1) :","o":["[1 ; +∞[","]1 ; +∞[","ℝ ∖ {1}","ℝ"],"a":1,"e":"Racine au dénominateur : z − 1 > 0 strictement."},{"q":"Domaine de G(r) = 2/(r² + 1) :","o":["ℝ","ℝ ∖ {−1 ; 1}","ℝ ∖ {−1}","]0 ; +∞["],"a":0,"e":"r² + 1 ≥ 1 ne s’annule jamais."},{"q":"Domaine de h(x) = √((x − 2)/(x + 1)) :","o":["]−∞ ; −1] ∪ [2 ; +∞[","]−∞ ; −1[ ∪ [2 ; +∞[","]−1 ; 2]","[2 ; +∞["],"a":1,"e":"−1 annule le dénominateur : toujours exclu."},{"q":"h(x) = |x|/x et k(x) = 1 si x ≥ 0, −1 sinon. Égales ?","o":["Oui, partout sur ℝ","Non : h n’est pas définie en 0","Non : leurs formules sont opposées","Oui sur ℝ privé de 1"],"a":1,"e":"Ex. 3 p. 106 : les domaines diffèrent."},{"q":"f(x) = 3x² + 6, g(x) = 4 − 2x. f(g(2)) =","o":["6","18","−32","0"],"a":0,"e":"g(2) = 0 donc f(0) = 6."},{"q":"f(p) = 4/p, g(p) = (p − 2)/3. (f ∘ g)(p) =","o":["12/(p − 2)","(4 − 2p)/(3p)","4(p − 2)/3","(p − 2)/(12)"],"a":0,"e":"4 / ((p − 2)/3) = 12/(p − 2)."},{"q":"f(x) = x² + 2x − 1. (f ∘ f)(x) =","o":["x⁴ + 4x³ + 4x² − 2","x⁴ + 4x³ + 4x² − 1","x⁴ + 4x³ + 2x² − 4x + 1","x⁴ + 4x³ − 2"],"a":0,"e":"Ex. 10 p. 116 : (x² + 2x − 1)² + 2(x² + 2x − 1) − 1."}]},{"name":"Série 3","desc":"Réciproques, paraboles, économie","q":[{"q":"Réciproque de F(x) = ½x − 7 :","o":["2x − 14","2x + 14","x/2 + 7","1/(½x − 7)"],"a":1,"e":"y = ½x − 7 ⟺ x = 2(y + 7)."},{"q":"g(x) = (3x + 4)² est-elle one-to-one sur ℝ ?","o":["Oui, car elle est croissante","Non : g(−1/3) = g(−7/3) = 9","Oui car elle est continue sur ℝ","Non car elle n’est pas continue"],"a":1,"e":"Deux antécédents pour 9."},{"q":"Réciproque de (4x − 5)² pour x ≥ 5/4 :","o":["(√x + 5)/4","(√x − 5)/4","4√x + 5","√(4x − 5)"],"a":0,"e":"√y = 4x − 5 car 4x − 5 ≥ 0."},{"q":"Sommet de y = x² − 6x − 7 :","o":["(3 ; −16)","(−3 ; 20)","(6 ; −7)","(3 ; 16)"],"a":0,"e":"−b/(2a) = 3 et f(3) = 9 − 18 − 7 = −16."},{"q":"Ensemble image de g(x) = −2x² − 6x :","o":["[9/2 ; +∞[","]−∞ ; 9/2]","]−∞ ; −3/2]","ℝ"],"a":1,"e":"Maximum 9/2 en x = −3/2."},{"q":"Réciproque de −x² + 4x − 3 sur ]−∞ ; 2] :","o":["2 − √(1 − x)","2 + √(1 − x)","√(x − 1) + 2","2 − √(x − 1)"],"a":0,"e":"(x − 2)² = 1 − y et x − 2 ≤ 0."},{"q":"Demande p = 1 000 − 2q. Revenu maximal :","o":["250 000 $","125 000 $","500 $","1 000 $"],"a":1,"e":"r = 1 000q − 2q², maximum en q = 250 : 125 000 $."},{"q":"Coût variable unitaire 2q − 44, coût fixe 600. Coût minimal :","o":["600 $","358 $","242 $","11 $"],"a":1,"e":"C(11) = 358 $ (ex. 31 p. 167)."}]}],"maths-2":[{"name":"Série 2","desc":"Droites et systèmes 2 × 2","q":[{"q":"Pente de la droite passant par (1 ; 3) et (4 ; 7) :","o":["3/4","4/3","−4/3","7/4"],"a":1,"e":"(7 − 3)/(4 − 1)."},{"q":"La droite passant par (5 ; 3) et (5 ; −8) :","o":["a une pente nulle (horizontale)","est verticale, pente non définie","a une pente de −11, décroissante","est horizontale, d’équation y = 3"],"a":1,"e":"Même abscisse : x = 5."},{"q":"Droite passant par (5 ; 2) et (6 ; −4) :","o":["y = −6x + 32","y = 6x − 28","y = −6x + 2","y = −x + 7"],"a":0,"e":"Pente −6 puis b = 32."},{"q":"Pente et ordonnée à l’origine de 3x + 5y − 9 = 0 :","o":["3 et −9","−3/5 et 9/5","3/5 et 9/5","−5/3 et 3"],"a":1,"e":"y = −(3/5)x + 9/5."},{"q":"y = 3x − 7 et y = 3x + 3 sont :","o":["Perpendiculaires","Parallèles","Sécantes non perpendiculaires","Confondues"],"a":1,"e":"Même pente 3, ordonnées différentes."},{"q":"Solution de 2x + 3y = 1 et x + 2y = 0 :","o":["(2 ; −1)","(−1 ; 2)","(1 ; 0)","(0 ; 1/3)"],"a":0,"e":"x = −2y puis −4y + 3y = 1."},{"q":"det de u + v = 5 et u − v = 7 :","o":["0","−2","2","12"],"a":1,"e":"1 × (−1) − 1 × 1."},{"q":"3x − 2y = 5 et −6x + 4y = 10 :","o":["Une seule solution","Aucune solution","Une infinité de solutions","(1 ; −1)"],"a":1,"e":"L₂ + 2L₁ donne 0 = 20."}]},{"name":"Série 3","desc":"Systèmes 3 × 3 et applications","q":[{"q":"Solution de x + y + z = −1, 3x + y + z = 1, 4x − 2y + 2z = 0 :","o":["(1 ; 0 ; −2)","(1 ; −2 ; 0)","(0 ; 1 ; −2)","(−1 ; 0 ; 0)"],"a":0,"e":"L₂ − L₁ : 2x = 2."},{"q":"Solution de x + 4y + 3z = 10, 4x + 2y − 2z = −2, 3x − y + z = 11 :","o":["(2 ; −1 ; 4)","(1 ; 0 ; 3)","(2 ; 1 ; 0)","(−1 ; 2 ; 1)"],"a":0,"e":"Vérifie dans les trois équations."},{"q":"2x + 4z = 0 et y − z = 3 (3 inconnues) :","o":["Aucune solution réelle","Une seule solution (x ; y ; z)","Une infinité de solutions","Impossible à dire sans calcul"],"a":2,"e":"Deux équations pour trois inconnues : z = r libre."},{"q":"Offre 35q − 2p + 250 = 0, demande 65q + p − 537,5 = 0. Équilibre :","o":["(5 ; 212,50)","(10 ; 300)","(5 ; 250)","(2,5 ; 375)"],"a":0,"e":"p = 537,5 − 65q puis 165q = 825."},{"q":"Offre p = √(q + 10), demande p = 20 − q. Équilibre :","o":["(15 ; 5)","(26 ; −6)","(10 ; 10)","(6 ; 14)"],"a":0,"e":"q = 26 donnerait un prix négatif."},{"q":"Subvention de 2,10 $ par unité dans l’exemple 1 p. 181 : le prix d’équilibre","o":["augmente de 0,98 $","baisse de 0,98 $","baisse de 2,10 $","ne change pas"],"a":1,"e":"Offre p = 0,08q + 47,90 : (114 ; 57,02)."},{"q":"y<sub>TR</sub> = 2q et y<sub>TC</sub> = 5q + 300 :","o":["Seuil de rentabilité q = 100","Seuil de rentabilité q = 60","Pas de seuil de rentabilité","Seuil de rentabilité q = 300"],"a":2,"e":"Chaque unité coûte plus qu’elle ne rapporte."},{"q":"Prix 105 $, coût fixe 375 $, coût variable 30 $, profit 6 000 $. Quantité :","o":["85","80","57","200"],"a":0,"e":"75q − 375 = 6 000."}]}],"maths-3":[{"name":"Série 2","desc":"Propriétés et équations","q":[{"q":"ln(x(x + 1)²) =","o":["ln x + 2 ln(x + 1)","2 ln x + ln(x + 1)","ln x × 2 ln(x + 1)","ln x + ln 2 + ln(x + 1)"],"a":0,"e":"Ex. 21 p. 215."},{"q":"ln(1/√e) =","o":["−1/2","1/2","−2","√e"],"a":0,"e":"ln e<sup>−1/2</sup>."},{"q":"e^(4 ln 3 − 3 ln 4) =","o":["81/64","12","4/3","64/81"],"a":0,"e":"Ex. 41 p. 215."},{"q":"Solution de e^(3x) = 11 :","o":["(ln 11)/3","ln(11/3)","3 ln 11","(ln 3)/11"],"a":0,"e":"3x = ln 11."},{"q":"Solution de log(7x + 2) = log(5x + 3) :","o":["1/2","5/7","1","2"],"a":0,"e":"7x + 2 = 5x + 3."},{"q":"Solution de ln(x + 3) + ln(x + 5) = 1 :","o":["−4 + √(1 + e)","−4 ± √(1 + e)","e − 15","−3"],"a":0,"e":"L’autre racine est hors du domaine x &gt; −3."},{"q":"Solution de ln(x + 7,5) + ln 2 = 2 ln x :","o":["5","−3","{−3 ; 5}","7,5"],"a":0,"e":"x² − 2x − 15 = 0 et x &gt; 0."},{"q":"Solution de (27)^(2x + 1) = 1/3 :","o":["−2/3","−1/3","2/3","0"],"a":0,"e":"3^(6x + 3) = 3^(−1)."}]},{"name":"Série 3","desc":"Base b, Cobb-Douglas, intérêts","q":[{"q":"log₅ 625 =","o":["4","5","125","3"],"a":0,"e":"5⁴ = 625."},{"q":"Solution de logₓ 8 = 3 :","o":["2","8/3","24","3"],"a":0,"e":"x³ = 8."},{"q":"Solution de log₂ x + 3 log₂ 2 = log₂(2/x) :","o":["1/2","{−1/2 ; 1/2}","2","1/4"],"a":0,"e":"x² = 1/4 et x &gt; 0."},{"q":"log₂(2x + 1) en logarithmes népériens :","o":["ln(2x + 1)/ln 2","ln 2/ln(2x + 1)","ln(2x + 1) − ln 2","2 ln(2x + 1)"],"a":0,"e":"Changement de base."},{"q":"Dans Y = A K^0,3 L^0,7, si K augmente de 1 % (L constant), Y augmente d’environ :","o":["0,3 %","0,7 %","1 %","30 %"],"a":0,"e":"α est l’élasticité de la production au capital."},{"q":"3 000 $ pendant 6 ans à 4 % composés trimestriellement :","o":["≈ 3 809,20 $","≈ 3 795,96 $","≈ 3 720 $","≈ 3 600 $"],"a":0,"e":"i = 1 %, n = 24."},{"q":"Valeur actuelle de 460 $ dus dans 4 ans à 11 % (annuel) :","o":["≈ 303,02 $","≈ 409,60 $","≈ 698,30 $","≈ 257,60 $"],"a":0,"e":"460 × 1,11<sup>−4</sup>."},{"q":"Années pour doubler un capital au taux effectif de 15 % :","o":["≈ 4,96","≈ 6,67","≈ 7,5","≈ 2"],"a":0,"e":"ln 2 / ln 1,15."}]}]},"finals":[{"name":"Examen 1","desc":"Chapitre 1 : les fonctions","q":[{"q":"Domaine de √((x + 5)/(x² + x − 6)) :","o":["[−5 ; −3[ ∪ ]2 ; +∞[","]−5 ; −3] ∪ [2 ; +∞[","ℝ ∖ {−3 ; 2}","[−5 ; +∞["],"a":0,"e":"Tableau de signes sur −5, −3, 2.","src":"Ch. 1"},{"q":"Domaine de (3 − x²)/(3x² − 5x − 2) :","o":["ℝ ∖ {−2 ; 1/3}","ℝ ∖ {−1/3 ; 2}","ℝ ∖ {±√3}","ℝ"],"a":1,"e":"Δ = 49, racines 2 et −1/3.","src":"Ch. 1"},{"q":"f(x) = (x² − 4x + 3)/(x − 3) si x ≠ 3, f(3) = 2 ; g(x) = x − 1 :","o":["f = g","f ≠ g (domaines)","f ≠ g (f(3) ≠ g(3))","f ≠ g partout"],"a":0,"e":"x² − 4x + 3 = (x − 1)(x − 3) et f(3) = 2 = g(3).","src":"Ch. 1"},{"q":"√(x²) est égal à :","o":["x","|x|","−x","x²"],"a":1,"e":"Pour x < 0, √(x²) = −x.","src":"Ch. 1"},{"q":"|2x − 3| pour x < 3/2 vaut :","o":["2x − 3","−2x + 3","2x + 3","3 − x"],"a":1,"e":"2x − 3 < 0, on prend l’opposé.","src":"Ch. 1"},{"q":"f(x) = x² − 1, g(x) = x² + x. (f ∘ g)(x) =","o":["x⁴ + 2x³ + x² − 1","x⁴ − x²","x⁴ + x³ − x² − x","2x² + x − 1"],"a":0,"e":"(x² + x)² − 1.","src":"Ch. 1"},{"q":"(g ∘ f)(p) avec f(p) = 4/p, g(p) = (p − 2)/3 :","o":["(4 − 2p)/(3p)","12/(p − 2)","(4 − 2p)/(3p − 6)","4/(3p − 6)"],"a":0,"e":"(4/p − 2)/3.","src":"Ch. 1"},{"q":"Une condition suffisante pour qu’une fonction soit one-to-one sur I :","o":["Être continue sur I","Être continue et strictement monotone","Être paire et dérivable","Être positive, dérivable et bornée sur I"],"a":1,"e":"Théorème 1.","src":"Ch. 1"},{"q":"Réciproque de A(r) = 4πr², r ≥ 0 :","o":["√(A/(4π))","√(A)/(4π)","√(4πA)/2","2√(πA)"],"a":0,"e":"r² = A/(4π), r ≥ 0.","src":"Ch. 1"},{"q":"f(x) = x² − 2x + 4 restreinte à x ≥ 1. f<sup>−1</sup>(x) =","o":["1 + √(x − 3)","1 − √(x − 3)","√(x − 4) + 2","(x − 4)/2"],"a":0,"e":"f(x) = (x − 1)² + 3.","src":"Ch. 1"},{"q":"Profit π(s) = −10s² + 1 620s − 18 000. Prix optimal :","o":["162 $","81 $","1 620 $","47 610 $"],"a":1,"e":"−b/(2a) = 81.","src":"Ch. 1"},{"q":"Demande p = −5q + 15 000. Quantité qui maximise le revenu :","o":["3 000","1 500","15 000","750"],"a":1,"e":"R(q) = −5q² + 15 000q.","src":"Ch. 1"}]},{"name":"Examen 2","desc":"Chapitre 2 : droites et systèmes","q":[{"q":"Pente de la droite passant par (−6 ; 1) et (1 ; 4) :","o":["3/7","7/3","−3/7","5/7"],"a":0,"e":"(4 − 1)/(1 + 6).","src":"Ch. 2"},{"q":"Droite perpendiculaire à y = 3x − 5 passant par (3 ; 4) :","o":["y = −x/3 + 5","y = 3x − 5","y = −3x + 13","y = x/3 + 3"],"a":0,"e":"Pente −1/3 et b = 5.","src":"Ch. 2"},{"q":"Droite passant par (2 ; 1) et parallèle à y = 2 :","o":["x = 2","y = 1","y = 2x − 3","y = 2"],"a":1,"e":"Horizontale passant par (2 ; 1).","src":"Ch. 2"},{"q":"x + 3y + 5 = 0 et y = −3x sont :","o":["Parallèles","Perpendiculaires","Ni l’un ni l’autre","Confondues"],"a":2,"e":"Pentes −1/3 et −3 : produit 1.","src":"Ch. 2"},{"q":"Si det(S) = 0, un système 2 × 2 a :","o":["une seule solution, toujours unique","aucune ou une infinité de solutions","toujours une infinité de solutions","deux solutions"],"a":1,"e":"On combine les lignes pour trancher.","src":"Ch. 2"},{"q":"Solution de x − 2y = −7 et 5x + 3y = −9 :","o":["(−3 ; 2)","(3 ; −2)","(1 ; 4)","(−1 ; 3)"],"a":0,"e":"Vérifie : −3 − 4 = −7 ; −15 + 6 = −9.","src":"Ch. 2"},{"q":"x + 3y + 2 = −x + 2y + 3 et 3x + y + 1 = x + 8 :","o":["Une seule solution","Aucune solution","Une infinité de solutions","(1 ; −1)"],"a":1,"e":"2x + y = 1 et 2x + y = 7.","src":"Ch. 2"},{"q":"Solution de x + 2y + z = 4, 2x − 4y − 5z = 26, 2x + 3y + z = 10 :","o":["(10 ; −4 ; 2)","(2 ; 1 ; 0)","(4 ; 0 ; 0)","(10 ; 4 ; −2)"],"a":0,"e":"L₃ − L₁ : x + y = 6.","src":"Ch. 2"},{"q":"Offre p = 0,08q + 50, demande p = −0,07q + 65. Équilibre :","o":["(100 ; 58)","(90 ; 58,70)","(100 ; 65)","(150 ; 62)"],"a":0,"e":"0,15q = 15.","src":"Ch. 2"},{"q":"Même exemple avec une taxe de 1,50 $ par unité :","o":["(90 ; 58,70)","(100 ; 59,50)","(110 ; 57,30)","(90 ; 57,30)"],"a":0,"e":"Offre p = 0,08q + 51,50.","src":"Ch. 2"},{"q":"Offre p = 2q + 20, demande p = 200 − 2q². Équilibre :","o":["(9 ; 38)","(−10 ; 0)","(10 ; 40)","(9 ; 162)"],"a":0,"e":"q² + q − 90 = 0, on garde q = 9.","src":"Ch. 2"},{"q":"Revenu 0,25q, coût 0,16q + 360. Seuil de rentabilité :","o":["4 000","1 440","2 250","400"],"a":0,"e":"0,09q = 360.","src":"Ch. 2"}]},{"name":"Examen 3","desc":"Chapitre 3 : logarithmes et exponentielles","q":[{"q":"Ensemble image de ln x :","o":["ℝ","]0 ; +∞[","[0 ; +∞[","]1 ; +∞["],"a":0,"e":"ln prend toutes les valeurs réelles.","src":"Ch. 3"},{"q":"ln(a/b) =","o":["ln a − ln b","ln a / ln b","ln(a − b)","ln b − ln a"],"a":0,"e":"Propriété du quotient.","src":"Ch. 3"},{"q":"ln ∛(x⁵(x − 2)⁸/(x − 3)) =","o":["(5/3) ln x + (8/3) ln(x − 2) − (1/3) ln(x − 3)","(1/3) ln x⁵ + ln(x − 2)⁸ − ln(x − 3)","(1/3) ln x + ln(x − 2)","(5/3) ln x × (8/3) ln(x − 2) ÷ (1/3) ln(x − 3)"],"a":0,"e":"Exercice 2 du cours.","src":"Ch. 3"},{"q":"Solution de e^(5x) = 7 :","o":["(ln 7)/5","ln(7/5)","5 ln 7","ln 35"],"a":0,"e":"Ex. 49 p. 209.","src":"Ch. 3"},{"q":"Solution de 2e^(5x + 2) = 17 :","o":["≈ 0,028","≈ 0,428","≈ 1,7","≈ −0,4"],"a":0,"e":"5x + 2 = ln 8,5.","src":"Ch. 3"},{"q":"Solution de ln(−x) = ln(x² − 6) :","o":["−3","2","{−3 ; 2}","Aucune"],"a":0,"e":"Domaine x &lt; −√6.","src":"Ch. 3"},{"q":"Solution de logₓ(12 − x) = 2 :","o":["3","{−4 ; 3}","√12","12"],"a":0,"e":"Base &gt; 0 et ≠ 1.","src":"Ch. 3"},{"q":"log<sub>1/2</sub> x est :","o":["croissante","décroissante","constante","non définie"],"a":1,"e":"Base entre 0 et 1.","src":"Ch. 3"},{"q":"Linéariser Y = A K<sup>α</sup> L<sup>β</sup> donne :","o":["ln Y = ln A + α ln K + β ln L","Y = A + αK + βL","ln Y = A α β","ln Y = ln A × α ln K × β ln L"],"a":0,"e":"Propriétés de ln.","src":"Ch. 3"},{"q":"200 $ à 2 % pendant 3 ans, capitalisation mensuelle :","o":["≈ 212,36 $","≈ 212,24 $","≈ 212,30 $","≈ 212,00 $"],"a":0,"e":"i = 0,02/12, n = 36.","src":"Ch. 3"},{"q":"Valeur actuelle de 6 000 $ dans 3 ans à 4 %, capitalisation mensuelle :","o":["≈ 5 322,58 $","≈ 5 333,98 $","≈ 6 763,74 $","≈ 5 280 $"],"a":0,"e":"6 000(1 + 0,04/12)<sup>−36</sup>.","src":"Ch. 3"},{"q":"Temps pour tripler un capital à 4 % par an, intérêts semestriels :","o":["≈ 27,74 ans","≈ 55,48 ans","≈ 75 ans","≈ 13,9 ans"],"a":0,"e":"55,48 semestres.","src":"Ch. 3"}]},{"name":"Examen 4","desc":"Problèmes sur les trois chapitres","q":[{"q":"Coût variable unitaire 2q − 44, coût fixe 600 $. Coût minimal :","o":["600 $","358 $","242 $","11 $"],"a":1,"e":"C(q) = 2q² − 44q + 600, minimum en q = 11.","src":"Ch. 1"},{"q":"Demande p = 1 000 − 2q. Revenu maximal :","o":["250 000 $","125 000 $","500 $","1 000 $"],"a":1,"e":"r = 1 000q − 2q², maximum en q = 250.","src":"Ch. 1"},{"q":"Plongeon h(t) = −5t² + 26t + 30. Hauteur maximale :","o":["30,0 m","63,8 m","52,0 m","26,0 m"],"a":1,"e":"t = 2,6 s.","src":"Ch. 1"},{"q":"Sommet de y = 3x² + 5x + 1 :","o":["(−5/6 ; −13/12)","(5/6 ; 13/12)","(−5/3 ; −13/12)","(0 ; 1)"],"a":0,"e":"−b/(2a) = −5/6.","src":"Ch. 1"},{"q":"Offre 2p − q − 400 = 0, demande 2p + 3q − 600 = 0, taxe de 2 $. Nouveau prix d’équilibre :","o":["225,00 $","226,50 $","227,00 $","224,50 $"],"a":1,"e":"Offre 2p − q − 404 = 0, q = 49.","src":"Ch. 2"},{"q":"Prix 5,50 $, coût fixe 1 000 $, coût variable 1,40 $. Seuil de rentabilité :","o":["≈ 182","≈ 244","≈ 714","≈ 902"],"a":1,"e":"4,1q = 1 000.","src":"Ch. 2"},{"q":"Même produit : production pour un profit de 2 700 $ :","o":["≈ 902","≈ 659","≈ 244","≈ 1 000"],"a":0,"e":"4,1q − 1 000 = 2 700.","src":"Ch. 2"},{"q":"Revenu 100√q, coût 2q + 1 200. Seuils de rentabilité :","o":["400 et 900","600 seulement","200 et 1 800","Aucun"],"a":0,"e":"q² − 1 300q + 360 000 = 0.","src":"Ch. 2"},{"q":"Revenu R(q) = 4q, coût C(q) = 2q + 5 000. Profit pour 3 000 unités :","o":["1 000 $","−1 000 $","7 000 $","12 000 $"],"a":0,"e":"π = 2q − 5 000.","src":"Ch. 2"},{"q":"La pente de la droite d’offre p = 0,08q + 50 signifie :","o":["Le prix minimal accepté par les vendeurs est 0,08 $","Le prix monte de 0,08 $ par unité supplémentaire","La quantité offerte baisse de 0,08 quand le prix monte","Le coût fixe est 50"],"a":1,"e":"Coefficient directeur.","src":"Ch. 2"},{"q":"Pour trouver un maximum de profit quadratique, puis un point d’équilibre, on utilise :","o":["−b/(2a) puis un système","un déterminant puis une réciproque","une composée puis −b/(2a)","un tableau de signes"],"a":0,"e":"Sommet de parabole, puis résolution d’un système.","src":"Ch. 1 et 2"},{"q":"Le profit est égal à :","o":["Revenu + coût total","Revenu − coût total","Prix × quantité","Coût fixe + coût variable"],"a":1,"e":"Le revenu moins le coût total.","src":"Ch. 1 et 2"},{"q":"3 500 $ placés 5 ans à 4,25 % composés trimestriellement :","o":["≈ 4 323,83 $","≈ 4 243,75 $","≈ 4 683,79 $","≈ 3 648,75 $"],"a":0,"e":"i = 0,010625, n = 20.","src":"Ch. 3"},{"q":"Combien de temps pour que 65 $ deviennent 6 500 $ à 11 % composés mensuellement ?","o":["≈ 42,06 ans","≈ 9,1 ans","≈ 504,7 ans","≈ 100 ans"],"a":0,"e":"n = ln 100 / ln(1 + 0,11/12) ≈ 504,7 mois.","src":"Ch. 3"},{"q":"Pour trouver la durée n dans S = P(1 + i)ⁿ, on utilise :","o":["un logarithme","le sommet d’une parabole","un déterminant","une réciproque affine"],"a":0,"e":"n = ln(S/P) / ln(1 + i).","src":"Ch. 3"}]}]}});
@@ -2267,6 +2298,415 @@ window.FICHE.flashcards=[];
 window.__SERIES=[];
 
 ;return window.FICHE;})();F.ess=ESS["droit-methodo"]||null;F.essMeta={"course": "Environnement juridique de l’entreprise", "label": "Méthodologie", "title": "Le cas pratique"};F.nb=NB["droit-methodo"]||null;F.qcmSeries=window.__SERIES;F.mixName="Mélange aléatoire";return F;};
+CH["excel-1"]=function(){const F=(function(){window.__SC=undefined;window.__TRI=undefined;window.FICHE=undefined;window.__SERIES=undefined;
+/* ---------- Outils communs au cours Excel : formules à paramètres colorés ---------- */
+(function(){
+if(window.XL) return;
+const P=i=>'p'+((i%6)+1);
+/* f = {n:'SUMIFS', a:[[nom, explication, optionnel?], ...], use:'…', ex:{a:[...], r:'…'}, trap:'…', rep:true si « … » (arguments répétables)} */
+function sig(f,withEq){
+  const parts=f.a.map((x,i)=>{const s='<span class="'+P(i)+'">'+x[0]+'</span>';return x[2]?'<span class="fo">['+s+']</span>':s});
+  if(f.rep) parts.push('<span class="dots">…</span>');
+  return '<code class="fx">'+(withEq===false?'':'=')+'<b>'+f.n+'</b>('+parts.join(', ')+')</code>';
+}
+function exf(f){
+  if(!f.ex) return '';
+  const parts=f.ex.a.map((x,i)=>'<span class="'+P(f.ex.map?f.ex.map[i]:i)+'">'+x+'</span>');
+  return '<div class="fex"><span class="fex-l">Exemple</span><code class="fx">=<b>'+f.n+'</b>('+parts.join(', ')+')</code>'+(f.ex.r?'<p>'+f.ex.r+'</p>':'')+'</div>';
+}
+function card(f){
+  return '<div class="fcard" id="f-'+f.n.replace(/\W/g,'')+'"><div class="fh">'+sig(f)+'</div><p class="fuse">'+f.use+'</p>'+
+   (f.a.length?'<table class="fargs"><tbody>'+f.a.map((x,i)=>'<tr><td><span class="pchip '+P(i)+'">'+x[0]+'</span>'+(x[2]?'<small>facultatif</small>':'')+'</td><td>'+x[1]+'</td></tr>').join('')+'</tbody></table>':'')+
+   exf(f)+(f.trap?'<p class="ftrap"><b>Piège</b> '+f.trap+'</p>':'')+'</div>';
+}
+function table(list,title){
+  return '<div class="tbl ftab"><table><thead><tr><th>Formule</th><th>À quoi elle sert</th></tr></thead><tbody>'+
+   list.map(f=>'<tr><td>'+sig(f)+'</td><td>'+f.use+'</td></tr>').join('')+'</tbody></table></div>';
+}
+/* Feuille miniature : cols = ['A','B',…] ; rows = [[…],[…]] ; first = numéro de la 1re ligne ; hl = {'B3':'p1'} */
+function sheet(cols,rows,first,hl){
+  first=first||1;hl=hl||{};
+  return '<div class="scroll"><table class="xsheet"><thead><tr><th></th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
+   rows.map((r,i)=>'<tr><th>'+(first+i)+'</th>'+r.map((v,j)=>{const k=cols[j]+(first+i);return '<td'+(hl[k]?' class="hl '+hl[k]+'"':'')+'>'+(v===undefined?'':v)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+/* Pour la fiche A4 (ESS) : signature en texte coloré compact */
+function ess(f){return sig(f)}
+window.XL={sig,card,table,sheet,ess,P};
+})();
+
+(function(){
+/* ---------- Compétences bureautiques (Excel) · Block 1 : les bases ---------- */
+const X=window.XL;
+const FS=[
+ {n:'SUM',a:[['number1','Le premier nombre, la première cellule ou la première <b>plage</b> à additionner (ex. <code>B2:B10</code>).'],['number2','D’autres nombres, cellules ou plages, séparés par des virgules (jusqu’à 255).',1]],
+  use:'Additionne des nombres. Les cellules vides et le texte d’une plage sont ignorés.',
+  ex:{a:['B2:B10'],r:'Total des ventes de B2 à B10. Raccourci : <b>AutoSum</b> (Σ, onglet Home) ou <kbd>Alt</kbd> + <kbd>=</kbd>.'}},
+ {n:'AVERAGE',a:[['number1','Première plage (ou nombre) dont on veut la moyenne.'],['number2','Autres plages ou nombres.',1]],
+  use:'Moyenne arithmétique : somme des nombres ÷ <b>nombre de cellules numériques</b>.',
+  ex:{a:['C2:C6'],r:'Prix moyen des 5 produits.'},
+  trap:'Une cellule <b>vide</b> est ignorée (elle ne compte pas dans le diviseur) mais une cellule qui contient <b>0</b> est comptée et fait baisser la moyenne.'},
+ {n:'XLOOKUP',a:[['lookup_value','La valeur <b>cherchée</b> (souvent une cellule, ex. le code produit tapé en G2).'],
+   ['lookup_array','La colonne (ou ligne) <b>où chercher</b> cette valeur.'],
+   ['return_array','La colonne (ou ligne) <b>d’où renvoyer</b> le résultat. Même taille que lookup_array.'],
+   ['if_not_found','Ce qu’Excel affiche si rien n’est trouvé (ex. <code>"Introuvable"</code>). Sans lui : erreur <code>#N/A</code>.',1],
+   ['match_mode','<b>0</b> = correspondance exacte (par défaut) · <b>−1</b> = exacte ou valeur immédiatement inférieure · <b>1</b> = exacte ou immédiatement supérieure · <b>2</b> = caractères génériques (* ?).',1],
+   ['search_mode','<b>1</b> = du premier au dernier (par défaut) · <b>−1</b> = du dernier au premier.',1]],
+  use:'Cherche une valeur dans une colonne et renvoie l’information correspondante d’une autre colonne (le « prix du produit P03 »).',
+  ex:{a:['G2','A2:A6','C2:C6','"Introuvable"'],r:'Cherche le code tapé en G2 dans les codes A2:A6 et renvoie le prix (colonne C) de la même ligne.'},
+  trap:'lookup_array et return_array doivent avoir le <b>même nombre de lignes</b> (A2:A6 avec C2:C6, pas C1:C6), sinon <code>#VALUE!</code>.'},
+ {n:'TODAY',a:[],use:'Renvoie la date du jour (mise à jour à chaque recalcul). Pour une date <b>figée</b> : <kbd>Ctrl</kbd> + <kbd>;</kbd>.',ex:{a:[],r:'<code>=TODAY()-B2</code> donne le nombre de jours écoulés depuis la date en B2.'}},
+ {n:'NOW',a:[],use:'Renvoie la date <b>et l’heure</b> actuelles. Heure figée : <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>;</kbd>.'}
+];
+const ARITH=`<div class="tbl"><table><thead><tr><th>Opérateur</th><th>Sens</th><th>Exemple</th><th>Résultat</th></tr></thead><tbody>
+<tr><td><code>+ − * /</code></td><td>addition, soustraction, multiplication, division</td><td><code>=B2*C2</code></td><td>prix × quantité</td></tr>
+<tr><td><code>^</code></td><td>puissance</td><td><code>=2^3</code></td><td>8</td></tr>
+<tr><td><code>%</code></td><td>pourcentage (÷ 100)</td><td><code>=200*15%</code></td><td>30</td></tr>
+<tr><td><code>&amp;</code></td><td>concaténation (colle du texte)</td><td><code>=A2&amp;" "&amp;B2</code></td><td>« P01 Stylo »</td></tr></tbody></table></div>`;
+window.FICHE={
+ id:'xl1',only:['fiche','synthese'],
+ sections:[
+ {id:'f',title:'1. Formules',html:`
+<p>Une formule commence par <code>=</code>. Opérateurs : <code>+ − * / ^</code>, <code>&amp;</code> pour coller du texte ; priorité : ( ) → ^ → * / → + −. Séparateur des arguments : <b>,</b> (Excel en anglais) ou <b>;</b> (réglages français).</p>
+${X.card(FS[0])}${X.card(FS[1])}${X.card(FS[2])}
+<p><code class="fx">=<b>TODAY</b>()</code> date du jour · <code class="fx">=<b>NOW</b>()</code> date et heure. Une date est un nombre de jours, une heure une fraction de jour (12:00 = 0,5).</p>`},
+ {id:'m',title:'2. Manipulations à connaître',html:`
+<ul><li><b>Recopier</b> une formule : poignée de recopie (double-clic = jusqu’en bas).</li>
+<li><b>Raccourcis</b> : Ctrl+Z / Ctrl+Y, Ctrl+S / F12 (Save As), Ctrl+H (Replace), Ctrl+; (date figée), Alt+= (AutoSum), F2 (modifier).</li>
+<li><b>Mise en forme</b> : Home ▸ Format ▸ Column Width (valeur exacte), Hide / Unhide, Insert / Delete, bordures et remplissage.</li>
+<li><b>Impression</b> : Page Layout view, Page Break Preview, Print Area, Print Titles (en-tête répété), orientation, Fit on one page.</li>
+<li>Toujours rendre un <b>Excel Workbook (*.xlsx)</b> et faire exactement ce qui est demandé.</li></ul>`}],
+ diagrams:'',extraTabs:[]
+};
+})();
+
+(function(){const F=window.FICHE;F.flashcards=[];F.qcm=[];window.__SERIES=[];})();
+
+;return window.FICHE;})();F.ess=ESS["excel-1"]||null;F.essMeta={"course": "Compétences bureautiques (Excel)", "label": "Block 1", "title": "Les bases : saisie, SUM, AVERAGE, XLOOKUP, mise en forme, impression"};F.nb=NB["excel-1"]||null;F.qcmSeries=window.__SERIES;F.mixName="Mélange aléatoire";return F;};
+CH["excel-2"]=function(){const F=(function(){window.__SC=undefined;window.__TRI=undefined;window.FICHE=undefined;window.__SERIES=undefined;
+/* ---------- Outils communs au cours Excel : formules à paramètres colorés ---------- */
+(function(){
+if(window.XL) return;
+const P=i=>'p'+((i%6)+1);
+/* f = {n:'SUMIFS', a:[[nom, explication, optionnel?], ...], use:'…', ex:{a:[...], r:'…'}, trap:'…', rep:true si « … » (arguments répétables)} */
+function sig(f,withEq){
+  const parts=f.a.map((x,i)=>{const s='<span class="'+P(i)+'">'+x[0]+'</span>';return x[2]?'<span class="fo">['+s+']</span>':s});
+  if(f.rep) parts.push('<span class="dots">…</span>');
+  return '<code class="fx">'+(withEq===false?'':'=')+'<b>'+f.n+'</b>('+parts.join(', ')+')</code>';
+}
+function exf(f){
+  if(!f.ex) return '';
+  const parts=f.ex.a.map((x,i)=>'<span class="'+P(f.ex.map?f.ex.map[i]:i)+'">'+x+'</span>');
+  return '<div class="fex"><span class="fex-l">Exemple</span><code class="fx">=<b>'+f.n+'</b>('+parts.join(', ')+')</code>'+(f.ex.r?'<p>'+f.ex.r+'</p>':'')+'</div>';
+}
+function card(f){
+  return '<div class="fcard" id="f-'+f.n.replace(/\W/g,'')+'"><div class="fh">'+sig(f)+'</div><p class="fuse">'+f.use+'</p>'+
+   (f.a.length?'<table class="fargs"><tbody>'+f.a.map((x,i)=>'<tr><td><span class="pchip '+P(i)+'">'+x[0]+'</span>'+(x[2]?'<small>facultatif</small>':'')+'</td><td>'+x[1]+'</td></tr>').join('')+'</tbody></table>':'')+
+   exf(f)+(f.trap?'<p class="ftrap"><b>Piège</b> '+f.trap+'</p>':'')+'</div>';
+}
+function table(list,title){
+  return '<div class="tbl ftab"><table><thead><tr><th>Formule</th><th>À quoi elle sert</th></tr></thead><tbody>'+
+   list.map(f=>'<tr><td>'+sig(f)+'</td><td>'+f.use+'</td></tr>').join('')+'</tbody></table></div>';
+}
+/* Feuille miniature : cols = ['A','B',…] ; rows = [[…],[…]] ; first = numéro de la 1re ligne ; hl = {'B3':'p1'} */
+function sheet(cols,rows,first,hl){
+  first=first||1;hl=hl||{};
+  return '<div class="scroll"><table class="xsheet"><thead><tr><th></th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
+   rows.map((r,i)=>'<tr><th>'+(first+i)+'</th>'+r.map((v,j)=>{const k=cols[j]+(first+i);return '<td'+(hl[k]?' class="hl '+hl[k]+'"':'')+'>'+(v===undefined?'':v)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+/* Pour la fiche A4 (ESS) : signature en texte coloré compact */
+function ess(f){return sig(f)}
+window.XL={sig,card,table,sheet,ess,P};
+})();
+
+(function(){
+/* ---------- Compétences bureautiques (Excel) · Block 2 ---------- */
+const X=window.XL;
+const IF={n:'IF',a:[['logical_test','Une <b>condition</b> qui vaut TRUE ou FALSE, écrite avec un opérateur de comparaison (ex. <code>C2&gt;=10</code>).'],
+  ['value_if_true','Ce que la cellule affiche (ou calcule) si la condition est <b>vraie</b>. Du texte se met entre guillemets.'],
+  ['value_if_false','Ce qu’elle affiche si la condition est <b>fausse</b>. Si on l’omet, Excel affiche FALSE.',1]],
+  use:'Affiche une valeur ou une autre selon qu’une condition est vraie ou fausse.',
+  ex:{a:['C2&gt;=10','"Admis"','"Ajourné"'],r:'Si la note en C2 vaut au moins 10 : « Admis », sinon « Ajourné ».'},
+  trap:'Le texte va entre <b>guillemets droits</b> ("Admis") ; un nombre ou une cellule, sans guillemets. <code>"10"</code> est du texte, pas le nombre 10.'};
+const IF2={n:'IF',a:IF.a,use:IF.use,ex:{a:['D2&gt;1000','D2*5%','0'],r:'Prime de 5 % du montant D2 s’il dépasse 1 000, sinon 0 : value_if_true peut être un <b>calcul</b>.'}};
+const SUB={n:'SUBTOTAL',a:[['function_num','Le calcul à faire : <b>9</b> ou <b>109</b> = somme, <b>1</b>/<b>101</b> = moyenne, <b>2</b>/<b>102</b> = nombre… (avec 101 à 111, les lignes masquées à la main sont aussi ignorées).'],['ref1','La plage à calculer.'],['ref2','Autres plages.',1]],
+  use:'Calcule seulement sur les lignes <b>visibles</b> après un filtre. C’est la formule que crée la <b>Total Row</b> d’un tableau (Format as Table).',
+  ex:{a:['109','[Montant]'],r:'Dans la ligne Total d’un tableau : somme de la colonne Montant, lignes filtrées exclues.'}};
+const LIST=[
+ {n:'IF',a:IF.a,use:IF.use},
+ {n:'SUBTOTAL',a:SUB.a,use:'Somme, moyenne ou comptage des seules lignes visibles (filtre, Total Row). <i>Complément.</i>'}];
+window.FICHE={
+ id:'xl2',only:['fiche','synthese'],
+ sections:[
+ {id:'f',title:'1. Formules',html:`
+<p>Opérateurs de comparaison : <code>=</code> <code>&lt;&gt;</code> (différent) <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code>. Une comparaison renvoie <b>TRUE</b> ou <b>FALSE</b>.</p>
+${X.card(IF)}${X.card(IF2)}`},
+ {id:'m',title:'2. Manipulations à connaître',html:`
+<ul><li><b>Freeze Panes</b> (View) : fige au-dessus et à gauche de la cellule active (B2 → ligne 1 et colonne A). <b>Split</b> : volets séparés.</li>
+<li><b>Feuilles</b> : renommer (double-clic), Move or Copy + <i>Create a copy</i>, grouper (Ctrl+clic : la saisie vaut pour toutes), référence <code>=North!B5</code>.</li>
+<li><b>Tri</b> : Data ▸ Sort ▸ Add Level. <b>Filtre</b> : Ctrl+Shift+L, Number Filters ▸ Top 10.</li>
+<li><b>Format as Table</b> (Ctrl+T) : s’étend seul, références <code>[@Prix]</code>, Total Row.</li>
+<li><b>PivotTable</b> : Insert ▸ PivotTable ; zones Rows, Columns, Values, Filters ; <b>Value Field Settings</b> (Sum, Count, Average, Max, Min) ; <b>Refresh</b> (Alt+F5) si la source change.</li></ul>`}],
+ diagrams:'',extraTabs:[]
+};
+})();
+
+(function(){const F=window.FICHE;F.flashcards=[];F.qcm=[];window.__SERIES=[];})();
+
+;return window.FICHE;})();F.ess=ESS["excel-2"]||null;F.essMeta={"course": "Compétences bureautiques (Excel)", "label": "Block 2", "title": "Feuilles, tri, filtres, opérateurs, IF et tableaux croisés dynamiques"};F.nb=NB["excel-2"]||null;F.qcmSeries=window.__SERIES;F.mixName="Mélange aléatoire";return F;};
+CH["excel-3"]=function(){const F=(function(){window.__SC=undefined;window.__TRI=undefined;window.FICHE=undefined;window.__SERIES=undefined;
+/* ---------- Outils communs au cours Excel : formules à paramètres colorés ---------- */
+(function(){
+if(window.XL) return;
+const P=i=>'p'+((i%6)+1);
+/* f = {n:'SUMIFS', a:[[nom, explication, optionnel?], ...], use:'…', ex:{a:[...], r:'…'}, trap:'…', rep:true si « … » (arguments répétables)} */
+function sig(f,withEq){
+  const parts=f.a.map((x,i)=>{const s='<span class="'+P(i)+'">'+x[0]+'</span>';return x[2]?'<span class="fo">['+s+']</span>':s});
+  if(f.rep) parts.push('<span class="dots">…</span>');
+  return '<code class="fx">'+(withEq===false?'':'=')+'<b>'+f.n+'</b>('+parts.join(', ')+')</code>';
+}
+function exf(f){
+  if(!f.ex) return '';
+  const parts=f.ex.a.map((x,i)=>'<span class="'+P(f.ex.map?f.ex.map[i]:i)+'">'+x+'</span>');
+  return '<div class="fex"><span class="fex-l">Exemple</span><code class="fx">=<b>'+f.n+'</b>('+parts.join(', ')+')</code>'+(f.ex.r?'<p>'+f.ex.r+'</p>':'')+'</div>';
+}
+function card(f){
+  return '<div class="fcard" id="f-'+f.n.replace(/\W/g,'')+'"><div class="fh">'+sig(f)+'</div><p class="fuse">'+f.use+'</p>'+
+   (f.a.length?'<table class="fargs"><tbody>'+f.a.map((x,i)=>'<tr><td><span class="pchip '+P(i)+'">'+x[0]+'</span>'+(x[2]?'<small>facultatif</small>':'')+'</td><td>'+x[1]+'</td></tr>').join('')+'</tbody></table>':'')+
+   exf(f)+(f.trap?'<p class="ftrap"><b>Piège</b> '+f.trap+'</p>':'')+'</div>';
+}
+function table(list,title){
+  return '<div class="tbl ftab"><table><thead><tr><th>Formule</th><th>À quoi elle sert</th></tr></thead><tbody>'+
+   list.map(f=>'<tr><td>'+sig(f)+'</td><td>'+f.use+'</td></tr>').join('')+'</tbody></table></div>';
+}
+/* Feuille miniature : cols = ['A','B',…] ; rows = [[…],[…]] ; first = numéro de la 1re ligne ; hl = {'B3':'p1'} */
+function sheet(cols,rows,first,hl){
+  first=first||1;hl=hl||{};
+  return '<div class="scroll"><table class="xsheet"><thead><tr><th></th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
+   rows.map((r,i)=>'<tr><th>'+(first+i)+'</th>'+r.map((v,j)=>{const k=cols[j]+(first+i);return '<td'+(hl[k]?' class="hl '+hl[k]+'"':'')+'>'+(v===undefined?'':v)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+/* Pour la fiche A4 (ESS) : signature en texte coloré compact */
+function ess(f){return sig(f)}
+window.XL={sig,card,table,sheet,ess,P};
+})();
+
+(function(){
+/* ---------- Compétences bureautiques (Excel) · Block 3 ---------- */
+const X=window.XL;
+const DATA=[['Nord','Stylos',120],['Sud','Cahiers',340],['Nord','Cahiers',200],['Est','Stylos',90],['Sud','Stylos',150],['Nord','Classeurs',410],['Est','Cahiers',260],['Sud','Classeurs',180]];
+const SH=(hl)=>X.sheet(['A','B','C'],[['<b>Région</b>','<b>Produit</b>','<b>Montant</b>']].concat(DATA),1,hl);
+const rng=(c,cls)=>{const o={};for(let i=2;i<=9;i++)o[c+i]=cls;return o};
+const CRIT='Le <b>critère</b> : un texte <code>"Nord"</code>, un nombre <code>100</code>, une comparaison entre guillemets <code>"&gt;150"</code>, une cellule <code>F1</code>, ou une comparaison avec une cellule <code>"&gt;"&amp;F1</code>.';
+const FS={
+ COUNT:{n:'COUNT',a:[['value1','Première plage dans laquelle compter les cellules qui contiennent un <b>nombre</b> (les dates comptent, ce sont des nombres).'],['value2','Autres plages.',1]],
+  use:'Compte les cellules qui contiennent des <b>nombres</b>. Le texte et les cellules vides ne comptent pas.',ex:{a:['C2:C9'],r:'8 montants. <code>=COUNT(A2:A9)</code> donnerait 0 (que du texte).'}},
+ COUNTA:{n:'COUNTA',a:[['value1','Plage dans laquelle compter les cellules <b>non vides</b>.'],['value2','Autres plages.',1]],use:'Compte les cellules non vides (nombres, texte, erreurs). <i>Complément utile pour comparer avec COUNT.</i>',ex:{a:['A2:A9'],r:'8 régions saisies.'}},
+ COUNTIF:{n:'COUNTIF',a:[['range','La plage où l’on <b>teste</b> le critère (et que l’on compte).'],['criteria',CRIT]],
+  use:'Compte les cellules d’une plage qui remplissent <b>une</b> condition.',ex:{a:['A2:A9','"Nord"'],r:'Nombre de ventes de la région Nord : 3.'}},
+ SUMIF:{n:'SUMIF',a:[['range','La plage où l’on teste le critère (ex. les régions).'],['criteria',CRIT],['sum_range','La plage des nombres à <b>additionner</b> (ex. les montants). Si on l’omet, Excel additionne range.',1]],
+  use:'Additionne les nombres dont la ligne remplit <b>une</b> condition.',ex:{a:['A2:A9','"Nord"','C2:C9'],r:'Total des ventes du Nord : 120 + 200 + 410 = 730.'},
+  trap:'Dans SUMIF, la plage à additionner est <b>en dernier</b> ; dans SUMIFS, elle est <b>en premier</b>.'},
+ AVERAGEIF:{n:'AVERAGEIF',a:[['range','La plage où l’on teste le critère.'],['criteria',CRIT],['average_range','Les nombres dont on fait la moyenne (sinon range).',1]],
+  use:'Moyenne des nombres dont la ligne remplit <b>une</b> condition.',ex:{a:['A2:A9','"Nord"','C2:C9'],r:'Vente moyenne du Nord : 730 / 3 ≈ 243,33.'}},
+ SUMIFS:{n:'SUMIFS',a:[['sum_range','La plage des nombres à <b>additionner</b> — en <b>premier</b>.'],['criteria_range1','La plage où l’on teste le 1<sup>er</sup> critère.'],['criteria1','Le 1<sup>er</sup> critère.'],['criteria_range2','La plage du 2<sup>e</sup> critère (même taille).',1],['criteria2','Le 2<sup>e</sup> critère. On peut continuer par paires.',1]],rep:1,
+  use:'Additionne les nombres dont la ligne remplit <b>toutes</b> les conditions (ET).',ex:{a:['C2:C9','A2:A9','"Sud"','B2:B9','"Stylos"'],r:'Ventes de stylos dans le Sud : 150.'}},
+ COUNTIFS:{n:'COUNTIFS',a:[['criteria_range1','La plage du 1<sup>er</sup> critère.'],['criteria1','Le 1<sup>er</sup> critère.'],['criteria_range2','La plage du 2<sup>e</sup> critère.',1],['criteria2','Le 2<sup>e</sup> critère.',1]],rep:1,
+  use:'Compte les lignes qui remplissent <b>toutes</b> les conditions. (Pas de plage à additionner : on compte.)',ex:{a:['A2:A9','"Nord"','C2:C9','"&gt;150"'],r:'Ventes du Nord de plus de 150 : 200 et 410, donc 2.'}},
+ AVERAGEIFS:{n:'AVERAGEIFS',a:[['average_range','Les nombres dont on fait la moyenne — en <b>premier</b>.'],['criteria_range1','La plage du 1<sup>er</sup> critère.'],['criteria1','Le 1<sup>er</sup> critère.'],['criteria_range2','La plage du 2<sup>e</sup> critère.',1],['criteria2','Le 2<sup>e</sup> critère.',1]],rep:1,
+  use:'Moyenne des nombres dont la ligne remplit <b>toutes</b> les conditions.',ex:{a:['C2:C9','B2:B9','"Cahiers"','C2:C9','"&gt;=250"'],r:'Moyenne des ventes de cahiers d’au moins 250 : (340 + 260) / 2 = 300.'}},
+ SUMPRODUCT:{n:'SUMPRODUCT',a:[['array1','Première plage (ex. les prix unitaires).'],['array2','Deuxième plage de <b>même taille</b> (ex. les quantités). Excel multiplie ligne à ligne.',1],['array3','Autres plages éventuelles.',1]],
+  use:'Multiplie les plages élément par élément puis additionne les produits : Σ prix × quantité, sans colonne intermédiaire.',ex:{a:['B2:B4','C2:C4'],r:'Chiffre d’affaires : 2×10 + 5×4 + 3×6 = 58.'},trap:'Plages de tailles différentes → <code>#VALUE!</code>.'},
+ AND:{n:'AND',a:[['logical1','Première condition.'],['logical2','Deuxième condition (jusqu’à 255).',1]],rep:1,use:'TRUE seulement si <b>toutes</b> les conditions sont vraies.',ex:{a:['A2="Nord"','C2&gt;200'],r:'TRUE pour la ligne 7 (Nord, 410).'}},
+ OR:{n:'OR',a:[['logical1','Première condition.'],['logical2','Deuxième condition.',1]],rep:1,use:'TRUE si <b>au moins une</b> condition est vraie.',ex:{a:['A2="Nord"','A2="Est"'],r:'TRUE pour les ventes du Nord ou de l’Est.'}},
+ NOT:{n:'NOT',a:[['logical','Une condition à inverser.']],use:'Inverse : TRUE devient FALSE et inversement.',ex:{a:['A2="Sud"'],r:'TRUE pour toutes les régions sauf le Sud (comme <code>A2&lt;&gt;"Sud"</code>).'}},
+ IFAND:{n:'IF',a:[['logical_test','Ici une fonction AND / OR / NOT qui renvoie TRUE ou FALSE.'],['value_if_true','Valeur si vrai.'],['value_if_false','Valeur si faux.',1]],use:'IF combinée à AND, OR ou NOT pour tester plusieurs conditions à la fois.',
+  ex:{a:['AND(A2="Nord",C2&gt;200)','"Prime"','""'],r:'« Prime » si la vente est au Nord <b>et</b> supérieure à 200 ; sinon cellule vide (<code>""</code>).'}},
+ IFS:{n:'IFS',a:[['logical_test1','1<sup>re</sup> condition testée.'],['value_if_true1','Valeur renvoyée si elle est vraie (Excel s’arrête là).'],['logical_test2','2<sup>e</sup> condition, testée seulement si la 1<sup>re</sup> est fausse.',1],['value_if_true2','Valeur correspondante.',1]],rep:1,
+  use:'Teste des conditions <b>dans l’ordre</b> et renvoie la valeur de la <b>première vraie</b>. Remplace les IF imbriqués.',ex:{a:['C2&gt;=16','"Très bien"','C2&gt;=12','"Bien"','TRUE','"Passable"'],r:'Le dernier couple <code>TRUE,"Passable"</code> sert de « sinon ».'},
+  trap:'Sans ce TRUE final, si aucune condition n’est vraie, IFS renvoie <code>#N/A</code>. Et l’ordre compte : tester <code>&gt;=12</code> avant <code>&gt;=16</code> donnerait « Bien » à un 17.'}
+};
+const NEST=`<code class="fx">=<b>IF</b>(<span class="p1">C2&gt;=16</span>, <span class="p2">"Très bien"</span>, <b>IF</b>(<span class="p3">C2&gt;=12</span>, <span class="p4">"Bien"</span>, <span class="p5">"Passable"</span>))</code>`;
+window.FICHE={
+ id:'xl3',only:['fiche','synthese'],
+ sections:[
+ {id:'d',title:'1. Références $',html:`
+<div class="tbl"><table><thead><tr><th>Référence</th><th>Copiée vers le bas</th><th>Copiée à droite</th></tr></thead><tbody>
+<tr><td><code>B2</code> relative</td><td>B3</td><td>C2</td></tr><tr><td><code>$B$2</code> absolue</td><td>$B$2</td><td>$B$2</td></tr>
+<tr><td><code>B$2</code> ligne bloquée</td><td>B$2</td><td>C$2</td></tr><tr><td><code>$B2</code> colonne bloquée</td><td>$B3</td><td>$B2</td></tr></tbody></table></div>
+<p><b>F4</b> fait tourner les 4 types. Taux unique : <code>=B3*$B$1</code>. Table de multiplication : <code>=$A2*B$1</code>.</p>`},
+ {id:'c',title:'2. Compter, additionner, moyenner sous conditions',html:`
+<p>Exemples sur ce tableau :</p>${SH({})}
+<p><b>Critères</b> : <code>"Nord"</code>, <code>"&gt;150"</code>, <code>"&gt;"&amp;F1</code>, <code>"&lt;&gt;Nord"</code>, <code>"N*"</code>, <code>""</code> (vide).</p>
+${X.card(FS.COUNT)}${X.card(FS.COUNTIF)}${X.card(FS.SUMIF)}${X.card(FS.AVERAGEIF)}${X.card(FS.SUMIFS)}${X.card(FS.COUNTIFS)}${X.card(FS.AVERAGEIFS)}${X.card(FS.SUMPRODUCT)}`},
+ {id:'l',title:'3. Fonctions logiques',html:`
+<p>IF imbriqués : ${NEST}</p>
+${X.card(FS.AND)}${X.card(FS.OR)}${X.card(FS.NOT)}${X.card(FS.IFAND)}${X.card(FS.IFS)}`},
+ {id:'p',title:'4. Collage spécial',html:`<p><b>Ctrl+Alt+V</b> : Values (figer les résultats), Formulas, Formats, Column widths, Transpose, Paste Link, Operations (Multiply…), Skip blanks. Double-clic sur la poignée = recopie jusqu’en bas.</p>`}],
+ diagrams:'',extraTabs:[]
+};
+})();
+
+(function(){const F=window.FICHE;F.flashcards=[];F.qcm=[];window.__SERIES=[];})();
+
+;return window.FICHE;})();F.ess=ESS["excel-3"]||null;F.essMeta={"course": "Compétences bureautiques (Excel)", "label": "Block 3", "title": "Références $, collage spécial, COUNT, SUMIFS et fonctions logiques"};F.nb=NB["excel-3"]||null;F.qcmSeries=window.__SERIES;F.mixName="Mélange aléatoire";return F;};
+CH["excel-4"]=function(){const F=(function(){window.__SC=undefined;window.__TRI=undefined;window.FICHE=undefined;window.__SERIES=undefined;
+/* ---------- Outils communs au cours Excel : formules à paramètres colorés ---------- */
+(function(){
+if(window.XL) return;
+const P=i=>'p'+((i%6)+1);
+/* f = {n:'SUMIFS', a:[[nom, explication, optionnel?], ...], use:'…', ex:{a:[...], r:'…'}, trap:'…', rep:true si « … » (arguments répétables)} */
+function sig(f,withEq){
+  const parts=f.a.map((x,i)=>{const s='<span class="'+P(i)+'">'+x[0]+'</span>';return x[2]?'<span class="fo">['+s+']</span>':s});
+  if(f.rep) parts.push('<span class="dots">…</span>');
+  return '<code class="fx">'+(withEq===false?'':'=')+'<b>'+f.n+'</b>('+parts.join(', ')+')</code>';
+}
+function exf(f){
+  if(!f.ex) return '';
+  const parts=f.ex.a.map((x,i)=>'<span class="'+P(f.ex.map?f.ex.map[i]:i)+'">'+x+'</span>');
+  return '<div class="fex"><span class="fex-l">Exemple</span><code class="fx">=<b>'+f.n+'</b>('+parts.join(', ')+')</code>'+(f.ex.r?'<p>'+f.ex.r+'</p>':'')+'</div>';
+}
+function card(f){
+  return '<div class="fcard" id="f-'+f.n.replace(/\W/g,'')+'"><div class="fh">'+sig(f)+'</div><p class="fuse">'+f.use+'</p>'+
+   (f.a.length?'<table class="fargs"><tbody>'+f.a.map((x,i)=>'<tr><td><span class="pchip '+P(i)+'">'+x[0]+'</span>'+(x[2]?'<small>facultatif</small>':'')+'</td><td>'+x[1]+'</td></tr>').join('')+'</tbody></table>':'')+
+   exf(f)+(f.trap?'<p class="ftrap"><b>Piège</b> '+f.trap+'</p>':'')+'</div>';
+}
+function table(list,title){
+  return '<div class="tbl ftab"><table><thead><tr><th>Formule</th><th>À quoi elle sert</th></tr></thead><tbody>'+
+   list.map(f=>'<tr><td>'+sig(f)+'</td><td>'+f.use+'</td></tr>').join('')+'</tbody></table></div>';
+}
+/* Feuille miniature : cols = ['A','B',…] ; rows = [[…],[…]] ; first = numéro de la 1re ligne ; hl = {'B3':'p1'} */
+function sheet(cols,rows,first,hl){
+  first=first||1;hl=hl||{};
+  return '<div class="scroll"><table class="xsheet"><thead><tr><th></th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
+   rows.map((r,i)=>'<tr><th>'+(first+i)+'</th>'+r.map((v,j)=>{const k=cols[j]+(first+i);return '<td'+(hl[k]?' class="hl '+hl[k]+'"':'')+'>'+(v===undefined?'':v)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+/* Pour la fiche A4 (ESS) : signature en texte coloré compact */
+function ess(f){return sig(f)}
+window.XL={sig,card,table,sheet,ess,P};
+})();
+
+(function(){
+/* ---------- Compétences bureautiques (Excel) · Block 4 : statistiques et graphiques ---------- */
+const X=window.XL;
+const N=[8,12,15,9,14,12,17,6,11,13],G=['A','B','A','B','A','B','A','B','A','B'];
+const SH=(hl)=>X.sheet(['A','B','C'],[['<b>Étudiant</b>','<b>Groupe</b>','<b>Note</b>']].concat(N.map((v,i)=>['E'+(i+1),G[i],v])),1,hl);
+const rng=(c,cls)=>{const o={};for(let i=2;i<=11;i++)o[c+i]=cls;return o};
+const FS={
+ MIN:{n:'MIN',a:[['number1','Plage (ou nombres) dont on veut la plus petite valeur.'],['number2','Autres plages.',1]],use:'Plus petite valeur.',ex:{a:['C2:C11'],r:'6'}},
+ MAX:{n:'MAX',a:[['number1','Plage dont on veut la plus grande valeur.'],['number2','Autres plages.',1]],use:'Plus grande valeur.',ex:{a:['C2:C11'],r:'17'}},
+ LARGE:{n:'LARGE',a:[['array','La plage de nombres.'],['k','Le <b>rang</b> voulu en partant du plus grand : 1 = le plus grand (= MAX), 2 = le deuxième plus grand…']],use:'La k-ième plus grande valeur (« le 2<sup>e</sup> meilleur score »).',ex:{a:['C2:C11','2'],r:'15 (deuxième meilleure note).'}},
+ SMALL:{n:'SMALL',a:[['array','La plage de nombres.'],['k','Le rang en partant du plus petit : 1 = le plus petit (= MIN).']],use:'La k-ième plus petite valeur.',ex:{a:['C2:C11','2'],r:'8 (deuxième plus faible note).'}},
+ MAXIFS:{n:'MAXIFS',a:[['max_range','La plage dont on veut le maximum — en <b>premier</b>, comme SUMIFS.'],['criteria_range1','La plage du 1<sup>er</sup> critère.'],['criteria1','Le 1<sup>er</sup> critère ("A", "&gt;10", F1…).'],['criteria_range2','Plage du 2<sup>e</sup> critère.',1],['criteria2','2<sup>e</sup> critère.',1]],rep:1,
+  use:'Maximum des valeurs dont la ligne remplit toutes les conditions.',ex:{a:['C2:C11','B2:B11','"A"'],r:'Meilleure note du groupe A : 17.'}},
+ MINIFS:{n:'MINIFS',a:[['min_range','La plage dont on veut le minimum — en premier.'],['criteria_range1','La plage du 1<sup>er</sup> critère.'],['criteria1','Le 1<sup>er</sup> critère.'],['criteria_range2','Plage du 2<sup>e</sup> critère.',1],['criteria2','2<sup>e</sup> critère.',1]],rep:1,
+  use:'Minimum des valeurs dont la ligne remplit toutes les conditions.',ex:{a:['C2:C11','B2:B11','"B"'],r:'Plus faible note du groupe B : 6.'},trap:'Si aucune ligne ne remplit les critères, MINIFS et MAXIFS renvoient <b>0</b> (pas une erreur).'},
+ FREQUENCY:{n:'FREQUENCY',a:[['data_array','Les données à répartir (les notes).'],['bins_array','Les <b>bornes supérieures</b> des classes (« bins »), triées par ordre croissant, ex. 9, 12, 15.']],
+  use:'Compte combien de valeurs tombent dans chaque classe : ≤ 9, de 10 à 12, de 13 à 15, puis &gt; 15. Renvoie <b>une valeur de plus</b> que le nombre de bornes.',
+  ex:{a:['C2:C11','E2:E4'],r:'Renvoie 3 ; 3 ; 3 ; 1 dans 4 cellules. Dans Excel 365, le résultat « déborde » (spill) tout seul ; dans les anciennes versions, sélectionner les 4 cellules et valider par <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd>.'},
+  trap:'Chaque classe compte les valeurs <b>supérieures à la borne précédente et inférieures ou égales</b> à sa borne : 12 tombe dans « ≤ 12 », pas dans la classe suivante.'},
+ MEDIAN:{n:'MEDIAN',a:[['number1','Plage de nombres.'],['number2','Autres plages.',1]],use:'Valeur du milieu des données triées (moyenne des deux du milieu si leur nombre est pair). Peu sensible aux valeurs extrêmes.',ex:{a:['C2:C11'],r:'Triées : 6 8 9 11 <b>12 12</b> 13 14 15 17 → 12.'}},
+ MODE:{n:'MODE.SNGL',a:[['number1','Plage de nombres.'],['number2','Autres plages.',1]],use:'Valeur la plus fréquente. <i>Complément.</i>',ex:{a:['C2:C11'],r:'12 (apparaît deux fois).'}},
+ PINC:{n:'PERCENTILE.INC',a:[['array','La plage de nombres.'],['k','Le percentile voulu, entre <b>0 et 1</b> inclus : 0,9 = 90<sup>e</sup> percentile.']],use:'Valeur sous laquelle se trouvent k × 100 % des données (bornes 0 et 1 incluses).',ex:{a:['C2:C11','0.9'],r:'15,2 : 90 % des notes sont ≤ 15,2.'}},
+ PEXC:{n:'PERCENTILE.EXC',a:[['array','La plage de nombres.'],['k','Entre 0 et 1 <b>exclus</b> ; trop près de 0 ou 1 → <code>#NUM!</code>.']],use:'Variante « exclusive » du percentile (résultat un peu différent).',ex:{a:['C2:C11','0.9'],r:'16,8.'}},
+ QINC:{n:'QUARTILE.INC',a:[['array','La plage de nombres.'],['quart','<b>0</b> = minimum · <b>1</b> = 1<sup>er</sup> quartile (25 %) · <b>2</b> = médiane · <b>3</b> = 3<sup>e</sup> quartile (75 %) · <b>4</b> = maximum.']],
+  use:'Quartiles : découpe les données triées en 4 parts égales.',ex:{a:['C2:C11','1'],r:'Q1 = 9,5 ; avec quart = 3 : Q3 = 13,75.'}},
+ QEXC:{n:'QUARTILE.EXC',a:[['array','La plage de nombres.'],['quart','1, 2 ou 3 seulement (0 et 4 → #NUM!).']],use:'Variante exclusive des quartiles.',ex:{a:['C2:C11','1'],r:'Q1 = 8,75.'}},
+ VARS:{n:'VAR.S',a:[['number1','Les données d’un <b>échantillon</b>.'],['number2','Autres plages.',1]],use:'Variance d’un <b>échantillon</b> : divise par <b>n − 1</b>.',ex:{a:['C2:C11'],r:'≈ 11,12'}},
+ VARP:{n:'VAR.P',a:[['number1','Les données de <b>toute la population</b>.'],['number2','Autres plages.',1]],use:'Variance de la <b>population entière</b> : divise par <b>n</b>.',ex:{a:['C2:C11'],r:'10,01'}},
+ SDS:{n:'STDEV.S',a:[['number1','Les données d’un échantillon.'],['number2','Autres plages.',1]],use:'Écart type d’un échantillon = √VAR.S. Mesure la dispersion autour de la moyenne, dans l’unité des données.',ex:{a:['C2:C11'],r:'≈ 3,33 points'}},
+ SDP:{n:'STDEV.P',a:[['number1','Les données de toute la population.'],['number2','Autres plages.',1]],use:'Écart type de la population = √VAR.P.',ex:{a:['C2:C11'],r:'≈ 3,16 points'}},
+ CORREL:{n:'CORREL',a:[['array1','Première série (ex. heures de révision).'],['array2','Deuxième série, <b>même taille</b>, mêmes individus dans le même ordre (ex. notes).']],
+  use:'Coefficient de corrélation linéaire, entre <b>−1 et +1</b> : proche de +1 = les deux séries montent ensemble ; proche de −1 = l’une monte quand l’autre baisse ; proche de 0 = pas de lien linéaire.',ex:{a:['D2:D11','C2:C11'],r:'Un résultat proche de +1 indiquerait que plus d’heures va avec de meilleures notes (corrélation n’est pas causalité).'}}
+};
+const ALL=[FS.MIN,FS.MAX,FS.LARGE,FS.SMALL,FS.MINIFS,FS.MAXIFS,FS.FREQUENCY,FS.MEDIAN,FS.PINC,FS.QINC,FS.VARS,FS.VARP,FS.SDS,FS.SDP,FS.CORREL];
+window.FICHE={
+ id:'xl4',only:['fiche','synthese'],
+ sections:[
+ {id:'f',title:'1. Formules',html:`
+<p>Exemples sur ces 10 notes :</p>${SH({})}
+${[FS.MIN,FS.MAX,FS.LARGE,FS.SMALL,FS.MAXIFS,FS.MINIFS,FS.FREQUENCY,FS.MEDIAN,FS.PINC,FS.QINC,FS.VARS,FS.VARP,FS.SDS,FS.SDP,FS.CORREL].map(X.card).join('')}
+<p><b>.S</b> = échantillon (divise par n − 1) ; <b>.P</b> = population entière (divise par n).</p>`},
+ {id:'g',title:'2. Graphiques',html:`
+<ul><li><b>Column / Bar</b> : comparer des catégories.</li><li><b>Pie</b> : part d’un total (une série).</li>
+<li><b>Histogram</b> : distribution ; Format Axis ▸ Bin width / Number of bins.</li><li><b>Pareto</b> : barres décroissantes + % cumulé.</li>
+<li><b>Line</b> : évolution dans le temps ; Trendline (équation, R²).</li></ul>`}],
+ diagrams:'',extraTabs:[]
+};
+})();
+
+(function(){const F=window.FICHE;F.flashcards=[];F.qcm=[];window.__SERIES=[];})();
+
+;return window.FICHE;})();F.ess=ESS["excel-4"]||null;F.essMeta={"course": "Compétences bureautiques (Excel)", "label": "Block 4", "title": "Statistiques et graphiques"};F.nb=NB["excel-4"]||null;F.qcmSeries=window.__SERIES;F.mixName="Mélange aléatoire";return F;};
+CH["excel-5"]=function(){const F=(function(){window.__SC=undefined;window.__TRI=undefined;window.FICHE=undefined;window.__SERIES=undefined;
+/* ---------- Outils communs au cours Excel : formules à paramètres colorés ---------- */
+(function(){
+if(window.XL) return;
+const P=i=>'p'+((i%6)+1);
+/* f = {n:'SUMIFS', a:[[nom, explication, optionnel?], ...], use:'…', ex:{a:[...], r:'…'}, trap:'…', rep:true si « … » (arguments répétables)} */
+function sig(f,withEq){
+  const parts=f.a.map((x,i)=>{const s='<span class="'+P(i)+'">'+x[0]+'</span>';return x[2]?'<span class="fo">['+s+']</span>':s});
+  if(f.rep) parts.push('<span class="dots">…</span>');
+  return '<code class="fx">'+(withEq===false?'':'=')+'<b>'+f.n+'</b>('+parts.join(', ')+')</code>';
+}
+function exf(f){
+  if(!f.ex) return '';
+  const parts=f.ex.a.map((x,i)=>'<span class="'+P(f.ex.map?f.ex.map[i]:i)+'">'+x+'</span>');
+  return '<div class="fex"><span class="fex-l">Exemple</span><code class="fx">=<b>'+f.n+'</b>('+parts.join(', ')+')</code>'+(f.ex.r?'<p>'+f.ex.r+'</p>':'')+'</div>';
+}
+function card(f){
+  return '<div class="fcard" id="f-'+f.n.replace(/\W/g,'')+'"><div class="fh">'+sig(f)+'</div><p class="fuse">'+f.use+'</p>'+
+   (f.a.length?'<table class="fargs"><tbody>'+f.a.map((x,i)=>'<tr><td><span class="pchip '+P(i)+'">'+x[0]+'</span>'+(x[2]?'<small>facultatif</small>':'')+'</td><td>'+x[1]+'</td></tr>').join('')+'</tbody></table>':'')+
+   exf(f)+(f.trap?'<p class="ftrap"><b>Piège</b> '+f.trap+'</p>':'')+'</div>';
+}
+function table(list,title){
+  return '<div class="tbl ftab"><table><thead><tr><th>Formule</th><th>À quoi elle sert</th></tr></thead><tbody>'+
+   list.map(f=>'<tr><td>'+sig(f)+'</td><td>'+f.use+'</td></tr>').join('')+'</tbody></table></div>';
+}
+/* Feuille miniature : cols = ['A','B',…] ; rows = [[…],[…]] ; first = numéro de la 1re ligne ; hl = {'B3':'p1'} */
+function sheet(cols,rows,first,hl){
+  first=first||1;hl=hl||{};
+  return '<div class="scroll"><table class="xsheet"><thead><tr><th></th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
+   rows.map((r,i)=>'<tr><th>'+(first+i)+'</th>'+r.map((v,j)=>{const k=cols[j]+(first+i);return '<td'+(hl[k]?' class="hl '+hl[k]+'"':'')+'>'+(v===undefined?'':v)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+/* Pour la fiche A4 (ESS) : signature en texte coloré compact */
+function ess(f){return sig(f)}
+window.XL={sig,card,table,sheet,ess,P};
+})();
+
+(function(){
+/* ---------- Compétences bureautiques (Excel) · Block 5 : Goal Seek, Solver, import ---------- */
+const X=window.XL;
+/* Boîte de dialogue à champs colorés : d = {t, path, f:[[champ, explication, facultatif?]], use, ex:[valeurs…], r} */
+const DLG=d=>'<div class="fcard"><div class="fh"><code class="fx"><b>'+d.t+'</b> · '+d.path+'</code></div><p class="fuse">'+d.use+'</p><table class="fargs"><tbody>'+
+ d.f.map((x,i)=>'<tr><td><span class="pchip '+X.P(i)+'">'+x[0]+'</span>'+(x[2]?'<small>facultatif</small>':'')+'</td><td>'+x[1]+'</td></tr>').join('')+'</tbody></table>'+
+ (d.ex?'<div class="fex"><span class="fex-l">Exemple</span>'+d.ex.map((v,i)=>v?'<div><span class="'+X.P(i)+'"><b>'+d.f[i][0]+'</b></span> : <code>'+v+'</code></div>':'').join('')+(d.r?'<p>'+d.r+'</p>':'')+'</div>':'')+(d.trap?'<p class="ftrap"><b>Piège</b> '+d.trap+'</p>':'')+'</div>';
+const GS={t:'Goal Seek',path:'Data ▸ What-If Analysis ▸ Goal Seek',use:'Trouve la valeur d’<b>une seule</b> cellule d’entrée pour qu’une cellule de résultat (une formule) atteigne une <b>valeur cible</b>.',
+ f:[['Set cell','La cellule <b>résultat</b>, qui doit contenir une <b>formule</b> (ex. le bénéfice en B5).'],['To value','La valeur à atteindre, tapée comme un <b>nombre</b> (ex. 0 pour le seuil de rentabilité). Pas de référence de cellule ici.'],['By changing cell','La cellule d’entrée qu’Excel fait varier, qui doit contenir une <b>valeur</b> (pas une formule) et dont dépend la formule de Set cell.']],
+ ex:['$B$5','0','$B$3'],r:'Excel trouve B3 = 1 000 unités : c’est le seuil de rentabilité. Cliquer <b>OK</b> pour garder la valeur, <b>Cancel</b> pour revenir.',
+ trap:'Set cell sur une cellule qui contient une simple valeur → erreur « Cell must contain a formula ». By changing cell sur une formule → erreur aussi.'};
+const SV={t:'Solver',path:'Data ▸ Analyze ▸ Solver',use:'Trouve les valeurs de <b>plusieurs</b> cellules pour <b>maximiser</b>, <b>minimiser</b> ou atteindre une valeur dans une cellule objectif, en respectant des <b>contraintes</b>.',
+ f:[['Set Objective','La cellule objectif, qui contient une <b>formule</b> (ex. le bénéfice total, souvent un SUMPRODUCT).'],['To','<b>Max</b>, <b>Min</b> ou <b>Value Of</b> (une valeur précise).'],['By Changing Variable Cells','Les cellules de décision qu’Excel peut modifier (ex. les quantités à produire B2:C2).'],['Subject to the Constraints','Les limites, ajoutées avec <b>Add</b> : <code>&lt;=</code>, <code>=</code>, <code>&gt;=</code>, <b>int</b> (entier), <b>bin</b> (0 ou 1).'],['Make Unconstrained Variables Non-Negative','Case cochée par défaut : interdit les quantités négatives.',1],['Select a Solving Method','<b>Simplex LP</b> si le modèle est linéaire ; <b>GRG Nonlinear</b> s’il ne l’est pas ; <b>Evolutionary</b> pour les cas plus difficiles.',1]],
+ ex:['$D$5','Max','$B$2:$C$2','$D$3 &lt;= 120 ; $D$4 &lt;= 50 ; $B$2:$C$2 = integer','coché','Simplex LP'],r:'Solution : 30 A et 20 B, bénéfice de 1 700. Puis <b>Keep Solver Solution</b> (et éventuellement un Answer Report).'};
+const ACT={t:'Activer le Solveur',path:'File ▸ Options ▸ Add-ins',use:'Le Solveur est un <b>complément</b> (add-in) à activer une fois.',
+ f:[['Manage','En bas de la fenêtre, choisir <b>Excel Add-ins</b> puis <b>Go…</b>'],['Solver Add-in','Cocher la case puis OK. Le bouton <b>Solver</b> apparaît dans Data ▸ Analyze.']],
+ trap:'Si l’activation ne marche pas (conseil du cours) : décocher le Solveur, fermer Excel, rouvrir Excel et réactiver le Solveur.'};
+const IMP={t:'Importer un .csv ou .txt',path:'Data ▸ Get Data ▸ From Text/CSV',use:'Fait entrer dans Excel des données reçues en texte (valeurs séparées par des virgules, points-virgules ou tabulations).',
+ f:[['File Origin','L’encodage (ex. 65001 : Unicode UTF-8) : si les accents s’affichent mal, changer ici.'],['Delimiter','Le séparateur des colonnes : Comma, Semicolon, Tab…'],['Data Type Detection','Comment Excel devine le type de chaque colonne (nombre, date, texte).'],['Load / Transform Data','<b>Load</b> place les données dans une feuille ; <b>Transform Data</b> ouvre Power Query pour les nettoyer avant.']],
+ trap:'Après l’import, <b>File ▸ Save As ▸ Excel Workbook (*.xlsx)</b>. Enregistrer en .csv ou .txt fait perdre formules, mise en forme et autres feuilles.'};
+window.FICHE={
+ id:'xl5',only:['fiche','synthese'],
+ sections:[
+ {id:'g',title:'1. Goal Seek',html:`
+${X.sheet(['A','B'],[['Prix unitaire','25'],['Coût variable unitaire','15'],['Quantité','800'],['Coûts fixes','10 000'],['<b>Bénéfice</b>','=(B1-B2)*B3-B4']],1,{B5:'p1',B3:'p3'})}
+${DLG(GS)}`},
+ {id:'s',title:'2. Solver',html:`${DLG(ACT)}${DLG(SV)}`},
+ {id:'i',title:'3. Import .csv / .txt',html:`${DLG(IMP)}`}],
+ diagrams:'',extraTabs:[]
+};
+})();
+
+(function(){const F=window.FICHE;F.flashcards=[];F.qcm=[];window.__SERIES=[];})();
+
+;return window.FICHE;})();F.ess=ESS["excel-5"]||null;F.essMeta={"course": "Compétences bureautiques (Excel)", "label": "Block 5", "title": "Valeur cible, Solveur et import de données"};F.nb=NB["excel-5"]||null;F.qcmSeries=window.__SERIES;F.mixName="Mélange aléatoire";return F;};
 CH["droit-final"]=function(){const pool=[];M.courses.find(c=>c.id==="droit").chapters.forEach(x=>{if(x.final)return;const F=CH[x.id]();(F.qcmSeries||[]).forEach(s=>s.q.forEach(q=>pool.push(q.src?q:{...q,src:x.label})))});const fin=QX["droit"].finals;fin.forEach(s=>s.q.forEach(q=>pool.push(q)));return {id:"final-droit",onlyQuiz:true,flashcards:[],qcm:[],qcmSeries:fin,mixPool:pool,mixName:'Examen blanc aléatoire',mixDesc:'20 questions tirées parmi les '+pool.length+' du cours'}};
 CH["eco-0"]=function(){const F=(function(){window.__SC=undefined;window.__TRI=undefined;window.FICHE=undefined;
 function __filt(p,ch){if(!ch)return;const w=p.firstElementChild;let keep=true;[...w.children].forEach(el=>{if(el.classList.contains('ex-h'))keep=el.textContent.trim().startsWith(ch);if(!keep)el.remove();});}
@@ -6468,7 +6908,7 @@ const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 const NQ=(D.qcmSeries||[{q:D.qcm}]).reduce((n,s)=>n+s.q.length,0);
 const tabs = D.onlyQuiz?[{id:'qcm',label:'Examens blancs',count:NQ}]:(D.ess?[{id:'fiche',label:'Fiche de révision',cls:'tab-fiche'}]:[]).concat([{id:'synthese',label:'Synthèse'},{id:'schemas',label:'Schémas'}])
   .concat(D.extraTabs||[])
-  .concat(D.noDrill?[]:[{id:'flash',label:'Flashcards',count:D.flashcards.length},{id:'qcm',label:'QCM',count:NQ}]);
+  .concat(D.noDrill?[]:[{id:'flash',label:'Flashcards',count:D.flashcards.length},{id:'qcm',label:'QCM',count:NQ}]).filter(t=>!D.only||D.only.includes(t.id));
 const nav = ROOT.querySelector('.tabs'), panels = ROOT.querySelector('.panels');
 tabs.forEach(t=>{
   const b=h('button',{role:'tab',id:'tab-'+t.id,'aria-controls':'p-'+t.id},t.label+(t.count?`<span class="count">${t.count}</span>`:''));
@@ -6708,6 +7148,8 @@ const META={"droit-1": {"fid": "l1", "fc": 23, "q": 30, "q1": 14, "series": [{"k
 M.courses.push({"id": "maths", "name": "Méthodes quantitatives et mathématiques", "short": "Maths", "accent": "maths", "unit": "Chapitre", "footer": "Fiche réalisée à partir des notes de cours et du livre Haeussler, Paul & Wood, Introductory Mathematical Analysis for Business, Economics, and the Life and Social Sciences (15e éd., Global Edition, Pearson, 2021). Les numéros d’exercices et de pages renvoient à cette édition ; les encadrés « Correction de tes notes » signalent les erreurs repérées dans les notes.", "chapters": [{"id": "maths-1", "num": "1", "label": "Chapitre 1", "file": "../maths/m1.js", "title": "Les fonctions", "lede": "Familles de fonctions, domaine de définition, égalité, valeur absolue, combinaisons et composée, fonction réciproque, fonctions quadratiques et applications à l’économie. Avec un outil d’étude du trinôme et des pistes d’exercices du livre."}, {"id": "maths-2", "num": "2", "label": "Chapitre 2", "file": "../maths/m2.js", "title": "Droites et systèmes d’équations", "lede": "Pente et équation d’une droite, droites parallèles et perpendiculaires, systèmes à 2 et 3 inconnues (déterminant, addition, substitution), point d’équilibre, effet d’une taxe et seuil de rentabilité. Avec un outil de résolution des systèmes et des pistes d’exercices du livre."}, {"id": "maths-3", "num": "3", "label": "Chapitre 3", "file": "../maths/m3.js", "title": "Logarithmes et exponentielles", "lede": "Fonctions ln et eˣ, propriétés, équations, logarithme de base b, fonctions de production Cobb-Douglas, taux d’intérêt et capitalisation. Avec une calculatrice d’intérêts composés et des pistes d’exercices du livre."}, {"id": "maths-final", "final": true, "num": "★", "label": "QCM finaux", "title": "Examens blancs · Maths", "lede": "Des séries de questions qui mélangent tous les chapitres du cours, comme le jour de l’examen. Chaque question indique de quel chapitre elle vient."}], "book": {"title": "Introductory Mathematical Analysis for Business, Economics, and the Life and Social Sciences", "authors": "Haeussler, Paul & Wood", "ed": "15ᵉ édition, Global Edition (Pearson, 2021)", "url": "https://www.swisstransfer.com/dl/01a14777-0877-71e3-aa70-2f82b25c6191", "note": "Chapitres 2 à 5 du livre. Les numéros d’exercices et de pages des fiches renvoient à cette édition."}});
 M.courses.push({"id": "business", "name": "Business exploration", "short": "Business", "accent": "business", "unit": "Chapter", "footer": "Revision sheets based on the textbook Exploring Business (FlatWorld, version 5.0.3), chapters 7, 8, 10 and 11. Sections marked “not for the MCQ” are labeled “NOT FOR THE MCQ” in the course material; worked answers are suggestions.", "chapters": [{"id": "business-7", "num": "7", "label": "Chapter 7", "title": "From Product Design and Development…", "lede": "Products and types of new products, ideas and opportunities, utilities, industry, market, segment and niche, demand forecasting, breakeven analysis (not for the MCQ), the 7-step development process, AI and patents."}, {"id": "business-8", "num": "8", "label": "Chapter 8", "title": "… To Operations Management in Manufacturing and Service Industries", "lede": "Transforming resources, production methods, site and capacity, purchasing and inventory (JIT, MRP), Gantt and PERT charts, services (Burger King), total quality management, ISO and outsourcing."}, {"id": "business-10", "num": "10", "label": "Chapter 10", "file": "../business/b10.js", "title": "Marketing 1: Providing Value to Customers", "lede": "What marketing is, target markets and segmentation, the marketing mix (product, price, place, promotion), customer relationships and social media, the product life cycle, the marketing environment and consumer behavior."}, {"id": "business-11", "num": "11", "label": "Chapter 11", "file": "../business/b11.js", "title": "Marketing 2: Digital Marketing, Big Data and Privacy", "lede": "The four Ps in a digital world: technology-based products, online and dynamic pricing, selling online and new supply chain tools, digital ads, product vs content marketing, social media, Big Data and privacy."}, {"id": "business-final", "final": true, "num": "★", "label": "Mock exams", "title": "Mock exams · Business", "lede": "Question series mixing every chapter of the course, just like on exam day. Each question shows which chapter it comes from."}]});
 Object.assign(META,{"business-7": {"fid": "biz7", "fc": 36, "q": 48, "q1": 22, "series": [{"key": "best", "n": 22}, {"key": "best1", "n": 12}, {"key": "best2", "n": 14}], "tabs": ["Synthèse", "Schémas", "Sorting exercises", "Breakeven calculator", "Applications corrigées", "Flashcards", "QCM"]}, "business-8": {"fid": "biz8", "fc": 40, "q": 53, "q1": 26, "series": [{"key": "best", "n": 26}, {"key": "best1", "n": 13}, {"key": "best2", "n": 14}], "tabs": ["Synthèse", "Schémas", "Gantt and PERT", "Sorting exercises", "Applications corrigées", "Flashcards", "QCM"]}, "business-final": {"fid": "final-business", "fc": 0, "q": 30, "final": true, "series": [{"key": "best", "n": 15}, {"key": "best1", "n": 15}], "tabs": ["Mock exams"]}, "business-10": {"fc": 87, "q": 95, "q1": 10, "series": [{"key": "best", "n": 10}, {"key": "best1", "n": 10}, {"key": "best2", "n": 8}, {"key": "best3", "n": 10}, {"key": "best4", "n": 7}, {"key": "best5", "n": 8}, {"key": "best6", "n": 7}, {"key": "best7", "n": 10}, {"key": "best8", "n": 25}, {"key": "bestmix", "n": 20}], "fid": "biz10", "tabs": []}, "business-11": {"fc": 29, "q": 64, "q1": 8, "series": [{"key": "best", "n": 8}, {"key": "best1", "n": 9}, {"key": "best2", "n": 8}, {"key": "best3", "n": 10}, {"key": "best4", "n": 9}, {"key": "best5", "n": 20}, {"key": "bestmix", "n": 20}], "fid": "biz11", "tabs": []}});
+M.courses.push({"id": "excel", "name": "Compétences bureautiques (Excel)", "short": "Excel", "accent": "excel", "unit": "Block", "footer": "Fiches réalisées à partir de la page du cours Compétences bureautiques (liste des compétences et vidéos LinkedIn Learning) et de la documentation Microsoft d’Excel 365 pour le détail des fonctions.", "chapters": [{"id": "excel-1", "num": "1", "label": "Block 1", "title": "Les bases : saisie, SUM, AVERAGE, XLOOKUP, mise en forme, impression", "lede": "Prise en main, saisie et dates, formules SUM, AVERAGE et XLOOKUP, mise en forme, lignes et colonnes, impression."}, {"id": "excel-2", "num": "2", "label": "Block 2", "title": "Feuilles, tri, filtres, opérateurs, IF et tableaux croisés dynamiques", "lede": "Figer les volets, gérer plusieurs feuilles, trier et filtrer, opérateurs arithmétiques et de comparaison, IF, Format as Table et tableaux croisés dynamiques."}, {"id": "excel-3", "num": "3", "label": "Block 3", "title": "Références $, collage spécial, COUNT, SUMIFS et fonctions logiques", "lede": "Références relatives, absolues et mixtes, collage spécial, COUNT, COUNTIF(S), SUMIF(S), AVERAGEIF(S), SUMPRODUCT, IF imbriqués, AND, OR, NOT et IFS."}, {"id": "excel-4", "num": "4", "label": "Block 4", "title": "Statistiques et graphiques", "lede": "MIN, MAX, LARGE, SMALL, MINIFS, MAXIFS, FREQUENCY, percentiles et quartiles, médiane, variance, écart type, corrélation et graphiques."}, {"id": "excel-5", "num": "5", "label": "Block 5", "title": "Valeur cible, Solveur et import de données", "lede": "Goal Seek, activation et paramétrage du Solveur, import de fichiers .csv et .txt et enregistrement en .xlsx."}]});
+Object.assign(META,{"excel-1": {"fid": "xl1", "fc": 0, "q": 0, "q1": 0, "series": [], "tabs": ["Fiche de révision", "Synthèse"], "sheet": true}, "excel-2": {"fid": "xl2", "fc": 0, "q": 0, "q1": 0, "series": [], "tabs": ["Fiche de révision", "Synthèse"], "sheet": true}, "excel-3": {"fid": "xl3", "fc": 0, "q": 0, "q1": 0, "series": [], "tabs": ["Fiche de révision", "Synthèse"], "sheet": true}, "excel-4": {"fid": "xl4", "fc": 0, "q": 0, "q1": 0, "series": [], "tabs": ["Fiche de révision", "Synthèse"], "sheet": true}, "excel-5": {"fid": "xl5", "fc": 0, "q": 0, "q1": 0, "series": [], "tabs": ["Fiche de révision", "Synthèse"], "sheet": true}});
 Object.assign(META,{"maths-1":{"fid":"maths-ch1","fc":26,"q":31,"q1":15,"series":[{"key":"best","n":15},{"key":"best1","n":8},{"key":"best2","n":8}],"tabs":["Synthèse","Schémas","Étude d’un trinôme","Exercices de tri","Applications corrigées","Exercices du livre","Flashcards","QCM"]},"maths-2":{"fid":"maths-ch2","fc":20,"q":30,"q1":14,"series":[{"key":"best","n":14},{"key":"best1","n":8},{"key":"best2","n":8}],"tabs":["Synthèse","Schémas","Résoudre un système 2 × 2","Exercices de tri","Applications corrigées","Exercices du livre","Flashcards","QCM"]},"maths-3":{"fid":"maths-ch3","fc":22,"q":31,"q1":15,"series":[{"key":"best","n":15},{"key":"best1","n":8},{"key":"best2","n":8}],"tabs":["Synthèse","Schémas","Calculatrice d’intérêts","Exercices de tri","Applications corrigées","Exercices du livre","Flashcards","QCM"]},"maths-final":{"fid":"final-maths","fc":0,"q":51,"final":true,"series":[{"key":"best","n":12},{"key":"best1","n":12},{"key":"best2","n":12},{"key":"best3","n":15}],"tabs":["Examens blancs"]}});
 const ALL=[];M.courses.forEach(c=>c.chapters.forEach((ch,i)=>ALL.push({c,ch,i})));
 const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -6718,12 +7160,13 @@ function prog(id){const m=META[id];const kn=S.get('fiche-'+m.fid+'-known',[]),ex
 function done01(id){const p=prog(id),f=p.fc?Math.min(1,p.k/p.fc):null,q=p.ns?Math.min(1,p.done/p.ns):null;
   if(ALL.find(x=>x.ch.id===id).ch.final)return q===null?0:q;
   if(f===null&&q===null)return 0;if(f===null)return q;if(q===null)return f;return (f+q)/2}
-function cdone01(c){const a=c.chapters.filter(ch=>!(META[ch.id]&&META[ch.id].method)).map(ch=>done01(ch.id));return a.length?a.reduce((x,y)=>x+y,0)/a.length:0}
+const noProg=id=>!!(META[id]&&(META[id].method||META[id].sheet));
+function cdone01(c){const a=c.chapters.filter(ch=>!noProg(ch.id)).map(ch=>done01(ch.id));if(!a.length)return null;return a.length?a.reduce((x,y)=>x+y,0)/a.length:0}
 const pc=x=>Math.floor(x*100+1e-9);
-function gprog(){const AL=ALL.filter(x=>!(META[x.ch.id]&&META[x.ch.id].method));const all=AL.map(x=>done01(x.ch.id)),g=all.length?all.reduce((a,b)=>a+b,0)/all.length:0;
+function gprog(){const AL=ALL.filter(x=>!noProg(x.ch.id));const all=AL.map(x=>done01(x.ch.id)),g=all.length?all.reduce((a,b)=>a+b,0)/all.length:0;
   const full=AL.filter(x=>done01(x.ch.id)>=1).length;
   return '<section class="gprog" aria-label="Ma progression"><div class="gp-main"><div class="gp-ring" style="--p:'+pc(g)+'"><b>'+pc(g)+'<small>%</small></b></div><div class="gp-t"><h2>Ma progression globale</h2><p>'+full+' / '+AL.length+' chapitres et examens blancs terminés à 100 %. Un chapitre est terminé quand toutes ses flashcards sont maîtrisées <i>et</i> toutes ses séries de QCM faites.</p></div></div>'+
-   '<ul class="gp-list">'+M.courses.map(c=>{const v=cdone01(c);return '<li style="--cc:var(--c-'+c.accent+')"><span class="gp-n">'+esc(c.short)+'</span><span class="gp-b"><i style="width:'+pc(v)+'%"></i></span><span class="gp-v">'+pc(v)+' %</span></li>'}).join('')+'</ul></section>'}
+   '<ul class="gp-list">'+M.courses.filter(c=>cdone01(c)!==null).map(c=>{const v=cdone01(c);return '<li style="--cc:var(--c-'+c.accent+')"><span class="gp-n">'+esc(c.short)+'</span><span class="gp-b"><i style="width:'+pc(v)+'%"></i></span><span class="gp-v">'+pc(v)+' %</span></li>'}).join('')+'</ul></section>'}
 /* ---------- Statut des chapitres : seul l'utilisateur le change (gris → bleu → jaune → vert) ---------- */
 const ST=[{k:'',l:'Pas de statut'},{k:'todo',l:'À faire'},{k:'doing',l:'En cours'},{k:'done',l:'Complété'},{k:'redo',l:'À repasser'}];
 function stGet(id){const o=S.get('hub-status',{});return (o&&o[id])||''}
@@ -6763,7 +7206,7 @@ function home(){
   main.innerHTML='<div class="hero"><div class="eyebrow">Révisions</div><h1>Admifreeble</h1><p class="lede">Toutes tes matières au même endroit, rangées par cours puis par chapitre. Chaque chapitre garde sa synthèse, ses schémas, ses outils interactifs, ses corrigés et ses flashcards, avec plusieurs séries de QCM pour s’entraîner. Chaque matière se termine par des QCM finaux (examens blancs).</p>'+
    '<div class="stats"><span><b>'+M.courses.length+'</b>cours</span><span><b>'+nch+'</b>chapitres</span><span><b>'+nfc+'</b>flashcards</span><span><b>'+nq+'</b>questions de QCM</span><span><b>'+nser+'</b>séries d’entraînement</span><span><b>'+nfin+'</b>examens blancs</span><span><b>'+known+'</b>cartes maîtrisées</span></div>'+
    gprog()+(lastC?'<a class="resume" href="#'+lastC.ch.id+'">Reprendre : '+esc(lastC.ch.label+' · '+lastC.ch.title)+' →</a>':'')+'</div>'+(window.EXTRA?EXTRA.home():'')+
-   '<p class="st-legend">Clique sur le rond d’un chapitre pour indiquer où tu en es :'+ST.slice(1).concat(ST[0]).map(x=>'<span><button type="button" class="st" data-st="'+x.k+'" tabindex="-1" aria-hidden="true"><i></i></button>'+x.l+'</span>').join('')+'</p><div class="courses">'+M.courses.map(c=>'<section class="ccard" style="--cc:var(--c-'+c.accent+')"><header><h2>'+esc(c.name)+'</h2><span>'+(c.chapters.length?c.chapters.filter(x=>!x.final&&!x.extra).length+' '+esc(c.unit.toLowerCase())+(c.chapters.filter(x=>!x.final&&!x.extra).length>1?'s':'')+(c.chapters.some(x=>x.extra)?' + '+c.chapters.filter(x=>x.extra).map(x=>x.label.toLowerCase()).join(' + '):''):'Nouveau cours')+(c.teacher?' · '+esc(c.teacher):'')+'</span><span class="cc-p" title="Avancement du cours"><span class="bar"><i style="width:'+pc(cdone01(c))+'%"></i></span><b>'+pc(cdone01(c))+' %</b></span>'+stBar(c)+'</header>'+bookBar(c)+(c.id==='eco'&&window.NOTA?NOTA.homeLink():'')+'<ol class="chlist">'+(c.chapters.length?'':'<li class="ch-soon">Les chapitres de ce cours arrivent bientôt.</li>')+c.chapters.map(ch=>{const p=prog(ch.id),d=done01(ch.id);return '<li>'+stBtn(ch.id)+'<a href="#'+ch.id+'"><span class="lab">'+esc(ch.label)+'</span><span class="ti">'+esc(ch.title)+'</span>'+(META[ch.id]&&META[ch.id].method?'<span class="pr pr-m"><span class="pr-t">Méthode · exemple et exercice corrigés</span></span>':'<span class="pr'+(d>=1?' full':'')+'"><span class="pr-t">'+(ch.final?p.done+' / '+p.ns+' examens faits':p.k+' / '+p.fc+' cartes · QCM '+p.done+'/'+p.ns)+(p.pct!==null?'<span class="pr-s" title="Moyenne de tes meilleurs scores aux QCM">score '+p.pct+' %</span>':'')+'</span><span class="pr-l"><span class="bar"><i style="width:'+pc(d)+'%"></i></span><b>'+(d>=1?'✓ 100 %':pc(d)+' %')+'</b></span></span>')+'</a></li>'}).join('')+'</ol></section>').join('')+'</div>'+
+   '<p class="st-legend">Clique sur le rond d’un chapitre pour indiquer où tu en es :'+ST.slice(1).concat(ST[0]).map(x=>'<span><button type="button" class="st" data-st="'+x.k+'" tabindex="-1" aria-hidden="true"><i></i></button>'+x.l+'</span>').join('')+'</p><div class="courses">'+M.courses.map(c=>'<section class="ccard" style="--cc:var(--c-'+c.accent+')"><header><h2>'+esc(c.name)+'</h2><span>'+(c.chapters.length?c.chapters.filter(x=>!x.final&&!x.extra).length+' '+esc(c.unit.toLowerCase())+(c.chapters.filter(x=>!x.final&&!x.extra).length>1?'s':'')+(c.chapters.some(x=>x.extra)?' + '+c.chapters.filter(x=>x.extra).map(x=>x.label.toLowerCase()).join(' + '):''):'Nouveau cours')+(c.teacher?' · '+esc(c.teacher):'')+'</span>'+(cdone01(c)===null?'':'<span class="cc-p" title="Avancement du cours"><span class="bar"><i style="width:'+pc(cdone01(c))+'%"></i></span><b>'+pc(cdone01(c))+' %</b></span>')+stBar(c)+'</header>'+bookBar(c)+(c.id==='eco'&&window.NOTA?NOTA.homeLink():'')+'<ol class="chlist">'+(c.chapters.length?'':'<li class="ch-soon">Les chapitres de ce cours arrivent bientôt.</li>')+c.chapters.map(ch=>{const p=prog(ch.id),d=done01(ch.id);return '<li>'+stBtn(ch.id)+'<a href="#'+ch.id+'"><span class="lab">'+esc(ch.label)+'</span><span class="ti">'+esc(ch.title)+'</span>'+(noProg(ch.id)?'<span class="pr pr-m"><span class="pr-t">'+(META[ch.id].method?'Méthode · exemple et exercice corrigés':'Fiche de formules et synthèse')+'</span></span>':'<span class="pr'+(d>=1?' full':'')+'"><span class="pr-t">'+(ch.final?p.done+' / '+p.ns+' examens faits':p.k+' / '+p.fc+' cartes · QCM '+p.done+'/'+p.ns)+(p.pct!==null?'<span class="pr-s" title="Moyenne de tes meilleurs scores aux QCM">score '+p.pct+' %</span>':'')+'</span><span class="pr-l"><span class="bar"><i style="width:'+pc(d)+'%"></i></span><b>'+(d>=1?'✓ 100 %':pc(d)+' %')+'</b></span></span>')+'</a></li>'}).join('')+'</ol></section>').join('')+'</div>'+
    '<p class="howto">La progression d’un chapitre compte pour moitié les flashcards maîtrisées et pour moitié les séries de QCM faites : elle n’atteint 100 % que quand tout est fait. Le « score » est la moyenne de tes meilleurs résultats aux QCM. Tout est enregistré sur ton compte : tu la retrouves sur n’importe quel appareil. Les encadrés « Complément » signalent ce qui ne vient pas des diapositives ; les corrigés sont des propositions sauf mention contraire.</p>';
   buildSide(null); window.scrollTo(0,0);
 }
