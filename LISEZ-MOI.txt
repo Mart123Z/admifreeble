@@ -85,6 +85,9 @@ ANNOTATIONS AU STYLET (compte admin uniquement)
     pour dessiner aussi au doigt).
   - Chaque trait est accroché au bloc du cours où il commence (paragraphe, ligne de
     tableau, schéma) : il suit ce bloc si la page change de largeur.
+  - Flashcards : en mode Annoter, on écrit directement sur la carte (pas autour).
+    Recto et verso ont chacun leurs annotations, mémorisées par carte : on les
+    retrouve en revenant sur la carte. Bouton ↺ ou appui au doigt pour retourner.
   - Enregistré sur le compte dans users/{uid}/boards/ink-{chapitre} : même
     emplacement que les tableaux blancs, donc AUCUNE règle Firebase à changer.
 

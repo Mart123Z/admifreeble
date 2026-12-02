@@ -7,6 +7,8 @@
      tableau, schéma…) : il suit ce bloc si la page change de largeur (iPad tourné, colonnes
      de la fiche qui se réorganisent). Sur un schéma, une image ou un tableau, il est aussi
      mis à l'échelle.
+   Flashcards : un calque par face (recto / verso), mémorisé par carte ; les coordonnées
+   sont proportionnelles à la largeur de la carte. Un appui au doigt retourne toujours la carte.
    Sauvegarde : localStorage (cache de l'appareil) + Firestore users/{uid}/boards/ink-{chapitre}
    (même emplacement que les tableaux blancs : aucune règle Firebase à changer). */
 (function () {
@@ -91,6 +93,10 @@
     return { x: r.left - ref.left, y: r.top - ref.top, s: a.w0 ? r.width / a.w0 : 1 };
   }
 
+  /* Clé de stockage d'un calque : l'onglet, ou « fc|carte|face » pour une flashcard */
+  function skey(L) { if (!L.card) return L.tab; const k = L.getKey(); return k ? "fc|" + k + "|" + L.side : null; }
+  const isHidden = L => !!L.panel.closest("[hidden]");
+
   /* ---------- Rendu ---------- */
   function pathD(p) {
     if (p.length <= 4) return "M" + p[0] + " " + p[1] + "L" + (p[2] ?? p[0] + .01) + " " + (p[3] ?? p[1]);
@@ -98,26 +104,28 @@
     for (let i = 2; i < p.length - 2; i += 2) d += "Q" + p[i] + " " + p[i + 1] + " " + r1((p[i] + p[i + 2]) / 2) + " " + r1((p[i + 1] + p[i + 3]) / 2);
     return d + "L" + p[p.length - 2] + " " + p[p.length - 1];
   }
-  const colorAttr = c => c === "ink" ? 'style="stroke:var(--ink,#1F2328)"' : 'stroke="' + c + '"';
+  const colorAttr = c => c === "ink" ? 'style="stroke:currentColor"' : 'stroke="' + c + '"';
   function pathEl(t, c, w) {
     const el = document.createElementNS(NS, "path");
     el.setAttribute("class", t === "hl" ? "ink-h" : "ink-p"); el.setAttribute("stroke-width", w);
-    if (c === "ink") el.style.stroke = "var(--ink,#1F2328)"; else el.setAttribute("stroke", c);
+    if (c === "ink") el.style.stroke = "currentColor"; else el.setAttribute("stroke", c);
     return el;
   }
   function draw(tab) {
     const L = layers.get(tab); if (!L) return;
     if (!L.panel.isConnected) { drop(tab); return; }
     if (!L.panel.contains(L.svg)) L.panel.appendChild(L.svg);   /* un onglet a réécrit son contenu */
-    const live = on && pref.show;
+    /* sur une flashcard, seule la face visible reçoit le stylet */
+    const live = on && pref.show && (!L.card || L.side === (L.card.classList.contains("flip") ? "back" : "front"));
     L.svg.classList.toggle("ink-live", live); L.svg.classList.toggle("ink-strict", live && (strict || pref.finger));
-    L.panel.classList.toggle("ink-on", live);
+    if (!L.card) L.panel.classList.toggle("ink-on", live);
     L.cache = [];
-    if (L.panel.hidden || !pref.show || !D) { L.svg.innerHTML = ""; return; }
-    const ref = L.svg.getBoundingClientRect(), list = anchors(L), sigs = new Map();
+    const key = skey(L);
+    if (isHidden(L) || !pref.show || !D || !key) { L.svg.innerHTML = ""; return; }
+    const ref = L.svg.getBoundingClientRect(), list = L.card ? [] : anchors(L), sigs = new Map(), W = L.panel.offsetWidth || 1;
     let h = "", p = "";
-    for (const it of (D.tabs[tab] || [])) {
-      const o = resolve(it.a, list, sigs, ref); if (!o) continue;
+    for (const it of (D.tabs[key] || [])) {
+      const o = it.a.c ? { x: 0, y: 0, s: W / 1000 } : resolve(it.a, list, sigs, ref); if (!o) continue;
       const pts = it.p.map((v, k) => r1((k % 2 ? o.y : o.x) + v * o.s)), w = r1(it.w * o.s);
       L.cache.push({ id: it.id, p: pts, w });
       const s = '<path data-id="' + it.id + '" class="' + (it.t === "hl" ? "ink-h" : "ink-p") + '" d="' + pathD(pts) + '" stroke-width="' + w + '" ' + colorAttr(it.c) + "/>";
@@ -130,7 +138,7 @@
   function schedule(tab) {
     if (tab) queued.add(tab); else layers.forEach((_, t) => queued.add(t));
     if (raf) return;
-    raf = requestAnimationFrame(() => { raf = 0; const q = [...queued]; queued.clear(); q.forEach(draw); });
+    raf = requestAnimationFrame(() => { raf = 0; const q = [...queued]; queued.clear(); q.forEach(draw); syncUI(); });
   }
   function drawAll() { layers.forEach((_, t) => draw(t)); syncUI(); }
 
@@ -187,12 +195,13 @@
       act = { t: "scroll", id: e.pointerId, L, x: e.clientX, y: e.clientY }; return;
     }
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (!skey(L)) return;
     e.preventDefault();
     try { L.svg.setPointerCapture(e.pointerId); } catch (er) {}
     const ref = L.svg.getBoundingClientRect(), x = r1(e.clientX - ref.left), y = r1(e.clientY - ref.top);
     if (pref.tool === "eraser") { snap(); act = { t: "erase", id: e.pointerId, L, n: 0 }; erase(L, x, y); return; }
     const t = pref.tool === "hl" ? "hl" : "pen";
-    const it = { id: newId(), t, c: pref.c[t], w: WIDTHS[t][pref.wi[t]], a: makeAnchor(L, e.clientX, e.clientY, ref) };
+    const it = { id: newId(), t, c: pref.c[t], w: WIDTHS[t][pref.wi[t]], a: L.card ? { c: 1, x: 0, y: 0 } : makeAnchor(L, e.clientX, e.clientY, ref) };
     const live = pathEl(t, it.c, it.w); L.svg.appendChild(live);
     act = { t: "draw", id: e.pointerId, L, it, pts: [x, y], live };
     live.setAttribute("d", pathD(act.pts));
@@ -212,12 +221,15 @@
   }
   function up(e) {
     const A = act; if (!A || A.id !== e.pointerId) return; act = null;
+    if (A.t !== "scroll") lastInk = Date.now();
     if (e.type === "pointercancel" && A.t === "draw" && e.pointerType === "pen" && !strict) { strict = true; drawAll(); }
     if (A.t === "draw") {
       A.live.remove();
       const p = A.pts; if (p.length === 2) p.push(p[0] + .1, p[1]);
-      const it = A.it; it.p = p.map((v, k) => r1(v - (k % 2 ? it.a.y : it.a.x)));
-      snap(); (D.tabs[A.L.tab] = D.tabs[A.L.tab] || []).push(it); changed(); draw(A.L.tab); syncUI();
+      const it = A.it, key = skey(A.L); if (!key) return;
+      if (it.a.c) { const k = 1000 / (A.L.panel.offsetWidth || 1); it.p = p.map(v => r1(v * k)); it.w = r1(it.w * k); }
+      else it.p = p.map((v, k) => r1(v - (k % 2 ? it.a.y : it.a.x)));
+      snap(); (D.tabs[key] = D.tabs[key] || []).push(it); changed(); draw(A.L.tab); syncUI();
     } else if (A.t === "erase") { if (!A.n) D.undo.pop(); else { changed(); syncUI(); } }
   }
   function segD(px, py, ax, ay, bx, by) { const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy; let t = l ? ((px - ax) * dx + (py - ay) * dy) / l : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(px - ax - t * dx, py - ay - t * dy); }
@@ -227,11 +239,12 @@
       const p = c.p, m = tol + c.w / 2;
       for (let i = 0; i < p.length - 2; i += 2) if (segD(x, y, p[i], p[i + 1], p[i + 2], p[i + 3]) <= m) { gone.add(c.id); break; }
     }
-    if (!gone.size) return;
-    D.tabs[L.tab] = (D.tabs[L.tab] || []).filter(it => !gone.has(it.id));
-    if (!D.tabs[L.tab].length) delete D.tabs[L.tab];
+    const key = skey(L); if (!gone.size || !key) return;
+    D.tabs[key] = (D.tabs[key] || []).filter(it => !gone.has(it.id));
+    if (!D.tabs[key].length) delete D.tabs[key];
     act.n += gone.size; draw(L.tab);
   }
+  let lastInk = 0;
   window.addEventListener("pointermove", move);
   window.addEventListener("pointerup", up);
   window.addEventListener("pointercancel", up);
@@ -241,7 +254,7 @@
   /* ---------- Calques par onglet ---------- */
   function drop(tab) {
     const L = layers.get(tab); if (!L) return;
-    if (L.ro) L.ro.disconnect(); L.svg.remove(); L.panel.classList.remove("ink-host", "ink-on");
+    if (L.ro) L.ro.disconnect(); if (L.mo) L.mo.disconnect(); L.svg.remove(); if (!L.card) L.panel.classList.remove("ink-host", "ink-on");
     if (act && act.L === L) act = null;
     layers.delete(tab);
   }
@@ -254,13 +267,34 @@
     if (old) drop(tab);
     const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "ink-layer"); svg.setAttribute("aria-hidden", "true");
     p.classList.add("ink-host"); p.appendChild(svg);
-    const L = { tab, panel: p, svg, cache: [] };
-    layers.set(tab, L);
-    svg.addEventListener("pointerdown", e => down(e, L));
-    svg.addEventListener("touchstart", stylusGuard, { passive: false });
-    svg.addEventListener("touchmove", stylusGuard, { passive: false });
-    if ("ResizeObserver" in window) { L.ro = new ResizeObserver(() => schedule(tab)); L.ro.observe(p); }
+    wire({ tab, panel: p, svg, cache: [] });
     ensureDock(); dock.hidden = false; syncUI(); schedule(tab);
+  }
+  function wire(L) {
+    layers.set(L.tab, L);
+    L.svg.addEventListener("pointerdown", e => down(e, L));
+    L.svg.addEventListener("touchstart", stylusGuard, { passive: false });
+    L.svg.addEventListener("touchmove", stylusGuard, { passive: false });
+    /* un trait au stylet ne doit pas retourner la carte ; un appui au doigt, si */
+    L.svg.addEventListener("click", e => { if (on && pref.show && Date.now() - lastInk < 500) e.stopPropagation(); });
+    if ("ResizeObserver" in window) { L.ro = new ResizeObserver(() => schedule(L.tab)); L.ro.observe(L.panel); }
+  }
+  /* Flashcards : card = .card (contient .face.front et .face.back), getKey() = identifiant de la carte affichée */
+  function flash(card, getKey) {
+    if (!isAdmin() || !card) return;
+    const id = curId(); if (!id) return;
+    if (!D || D.id !== id) openChapter(id);
+    for (const side of ["front", "back"]) {
+      const face = card.querySelector(".face." + side); if (!face) continue;
+      const tab = "fc-" + side; drop(tab);
+      const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "ink-layer ink-card"); svg.setAttribute("aria-hidden", "true");
+      face.appendChild(svg);
+      wire({ tab, panel: face, svg, cache: [], card, side, getKey });
+    }
+    /* carte retournée → l'autre face prend le relais */
+    const L0 = layers.get("fc-front");
+    if (L0 && "MutationObserver" in window) { L0.mo = new MutationObserver(() => schedule()); L0.mo.observe(card, { attributes: true, attributeFilter: ["class"] }); }
+    ensureDock(); dock.hidden = false; syncUI(); schedule();
   }
   window.addEventListener("resize", () => schedule());
   document.addEventListener("scroll", e => {           /* tableaux qui défilent horizontalement, etc. */
@@ -271,7 +305,10 @@
   window.addEventListener("load", () => schedule());
 
   /* ---------- Barre d'outils (admin) ---------- */
-  function visibleTab() { for (const [t, L] of layers) if (!L.panel.hidden && L.panel.isConnected) return t; return null; }
+  function visibleTab() { for (const [t, L] of layers) if (!L.card && !isHidden(L) && L.panel.isConnected) return t; return null; }
+  /* Flashcard affichée ? → ses deux faces */
+  function cardLayers() { const F = layers.get("fc-front"); return F && F.panel.isConnected && !isHidden(F) ? [F, layers.get("fc-back")].filter(Boolean) : null; }
+  const clearLabel = () => cardLayers() ? "Effacer la carte" : "Effacer l’onglet";
   function setOn(v) {
     on = !!v; if (on && !pref.show) { pref.show = true; savePrefs(); }
     if (!on && act) { if (act.live) act.live.remove(); act = null; }
@@ -292,6 +329,7 @@
         '<button type="button" class="ink-b" data-a="undo" title="Annuler (Ctrl/⌘ Z)" aria-label="Annuler">' + ico("undo") + "</button>" +
         '<button type="button" class="ink-b" data-a="redo" title="Rétablir" aria-label="Rétablir">' + ico("redo") + "</button>" +
         '<button type="button" class="ink-b" data-a="finger" title="Dessiner aussi au doigt (sinon le doigt fait défiler la page)" aria-label="Dessiner au doigt">' + ico("finger") + "</button>" +
+        '<button type="button" class="ink-b ink-flip" data-a="flip" title="Retourner la carte (Espace)" hidden>↺<span>Retourner</span></button>' +
         '<button type="button" class="ink-b ink-clear" data-a="clear" title="Effacer toutes les annotations de cet onglet">' + ico("trash") + "<span>Effacer l’onglet</span></button>" +
         '<button type="button" class="ink-b" data-a="off" title="Arrêter d’annoter (Échap)" aria-label="Arrêter d’annoter">' + ico("close") + "</button>" +
       "</div><span class=\"ink-st\"></span>";
@@ -308,12 +346,14 @@
       else if (a === "show") { pref.show = !pref.show; if (!pref.show) on = false; savePrefs(); drawAll(); }
       else if (a === "undo") undo(); else if (a === "redo") redo();
       else if (a === "finger") { pref.finger = !pref.finger; savePrefs(); drawAll(); }
+      else if (a === "flip") { const C = cardLayers(); if (C) C[0].card.click(); }
       else if (a === "clear") {
-        const t = visibleTab(); if (!t || !D || !(D.tabs[t] || []).length) return;
+        const C = cardLayers(), keys = C ? C.map(skey).filter(Boolean) : [visibleTab()].filter(Boolean);
+        if (!D || !keys.some(k => (D.tabs[k] || []).length)) return;
         const lab = b.querySelector("span");
-        if (!b.dataset.armed) { b.dataset.armed = "1"; lab.textContent = "Confirmer ?"; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; lab.textContent = "Effacer l’onglet"; } }, 3000); return; }
-        delete b.dataset.armed; lab.textContent = "Effacer l’onglet";
-        snap(); delete D.tabs[t]; changed(); drawAll();
+        if (!b.dataset.armed) { b.dataset.armed = "1"; lab.textContent = "Confirmer ?"; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; lab.textContent = clearLabel(); } }, 3000); return; }
+        delete b.dataset.armed; lab.textContent = clearLabel();
+        snap(); keys.forEach(k => delete D.tabs[k]); changed(); drawAll();
       }
     });
   }
@@ -321,7 +361,7 @@
     if (!dock) return;
     const n = D ? Object.values(D.tabs).reduce((s, a) => s + a.length, 0) : 0;
     dock.classList.toggle("on", on);
-    const main = dock.querySelector(".ink-main"); main.setAttribute("aria-pressed", on); main.querySelector("span").textContent = on ? "Annotation active" : "Annoter";
+    const main = dock.querySelector(".ink-main"); main.setAttribute("aria-pressed", on); main.querySelector("span").textContent = "Annoter";
     const sb = dock.querySelector('[data-a="show"]');
     sb.innerHTML = ico(pref.show ? "eye" : "eyeoff") + (n ? "<b>" + n + "</b>" : "");
     sb.setAttribute("aria-pressed", !pref.show);
@@ -329,6 +369,8 @@
     sb.setAttribute("aria-label", sb.title + (n ? " (" + n + " traits sur ce chapitre)" : ""));
     dock.querySelectorAll("[data-tool]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tool === pref.tool));
     dock.querySelector('[data-a="finger"]').setAttribute("aria-pressed", pref.finger);
+    const onCard = !!cardLayers(); dock.querySelector('[data-a="flip"]').hidden = !onCard;
+    const cl = dock.querySelector('[data-a="clear"]'); if (!cl.dataset.armed) { cl.querySelector("span").textContent = clearLabel(); cl.title = onCard ? "Effacer ce qui est écrit sur cette carte (recto et verso)" : "Effacer toutes les annotations de cet onglet"; }
     dock.querySelector('[data-a="undo"]').disabled = !(D && D.undo.length);
     dock.querySelector('[data-a="redo"]').disabled = !(D && D.redo.length);
     const k = pref.tool === "hl" ? "hl" : "pen", box = dock.querySelector(".ink-opts");
@@ -355,5 +397,5 @@
   window.addEventListener("pagehide", () => { if (D && D.dirty) save(); });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && D && D.dirty) save(); });
 
-  window.INK = { attach, refresh: () => schedule() };
+  window.INK = { attach, flash, refresh: () => schedule() };
 })();

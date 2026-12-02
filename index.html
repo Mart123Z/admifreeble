@@ -623,7 +623,7 @@ html.locked .shell{display:none}
 .acct-out{border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;padding:0;margin-left:auto;font-size:13px}
 .mnav .acct{padding:0 0 12px;margin-bottom:12px}
 </style>
-<link rel="stylesheet" href="extras.css?v=20261202h">
+<link rel="stylesheet" href="extras.css?v=20261202i">
 </head><body>
 <div id="gate" data-state="loading"><div class="g-card">
 <div class="eyebrow">Révisions</div><h1>Admifreeble</h1>
@@ -7721,7 +7721,7 @@ function renderSynth(p){
 function renderFlash(p){
   const base=D.flashcards.map((c,i)=>({...c,id:i,own:false}));
   let custom=store.get('custom',[]), excl=new Set(store.get('excluded',[])), known=new Set(store.get('known',[]));
-  let mode='all', view=store.get('fcview','cards')==='table'?'table':'cards', tfilter='all', idx=0, flipped=false, editing=null, order=null;
+  let mode='all', view=store.get('fcview','cards')==='table'?'table':'cards', tfilter='all', idx=0, flipped=false, editing=null, order=null, inkKey=null;
   const txt=s=>esc(s||'').replace(/\n/g,'<br>');
   const all=()=>base.concat(custom.map(c=>({id:c.id,tag:c.tag||'Ma carte',q:txt(c.q),a:txt(c.a),own:true})));
   const byId=id=>all().find(c=>c.id===id);
@@ -7759,6 +7759,8 @@ function renderFlash(p){
     <div class="fc-twrap"><table class="fc-t"><thead><tr><th>Statut</th><th>Question</th><th>Réponse</th><th></th></tr></thead><tbody></tbody></table></div>
   </div>`;
   const card=$('#fcCard',p), form=$('#fcForm',p);
+  const hashStr=s=>{let h=5381;s=String(s||'');for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+  if(window.INK)INK.flash(card,()=>inkKey);
   /* ----- vue Cartes ----- */
   function list(){const d=deck();return mode==='all'?d:d.filter(id=>!known.has(id))}
   function stat(){const A=active(),k=A.filter(c=>known.has(c.id)).length;$('#fcMeter',p).style.width=(A.length?k/A.length*100:0)+'%';$('#fcStat',p).textContent=k+' / '+A.length+' maîtrisées';
@@ -7768,12 +7770,15 @@ function renderFlash(p){
     stat(); const L=list();
     card.classList.remove('flip');flipped=false;
     const dis=!L.length;['#fcExcl','#fcYes','#fcNo'].forEach(s=>$(s,p).disabled=dis);
-    if(!L.length){$('#fcTag',p).textContent=active().length?'Bravo':'Aucune carte';$('#fcQ',p).innerHTML=active().length?'Toutes les cartes sont maîtrisées. Passe sur « Toutes » pour réviser à nouveau.':'Toutes les cartes sont exclues. Réintègre-les depuis le tableau ou ajoute les tiennes.';$('#fcA',p).innerHTML='';$('#fcPos',p).textContent='';$('#fcPos2',p).textContent='';return}
+    inkKey=null;
+    if(!L.length){if(window.INK)INK.refresh();$('#fcTag',p).textContent=active().length?'Bravo':'Aucune carte';$('#fcQ',p).innerHTML=active().length?'Toutes les cartes sont maîtrisées. Passe sur « Toutes » pour réviser à nouveau.':'Toutes les cartes sont exclues. Réintègre-les depuis le tableau ou ajoute les tiennes.';$('#fcA',p).innerHTML='';$('#fcPos',p).textContent='';$('#fcPos2',p).textContent='';return}
     if(idx>=L.length)idx=0; if(idx<0)idx=L.length-1;
     const c=byId(L[idx]);
     $('#fcTag',p).innerHTML=esc(c.tag||'')+(c.own?' · <span class="own-badge">ma carte</span>':'')+(known.has(c.id)?' · <span class="known-badge">maîtrisée</span>':'');
     $('#fcQ',p).innerHTML=c.q; $('#fcA',p).innerHTML=c.a;
     $('#fcPos',p).textContent=$('#fcPos2',p).textContent=(idx+1)+' / '+L.length;
+    inkKey=c.own?String(c.id):'q'+hashStr(D.flashcards[c.id]?D.flashcards[c.id].q:c.q);
+    if(window.INK)INK.refresh();
   }
   function flip(){flipped=!flipped;card.classList.toggle('flip',flipped)}
   card.onclick=flip;
@@ -8081,7 +8086,7 @@ window.__appStart=function(){NOTES.reload();if(!window.__appStarted){window.__ap
 <script src="i18n-biz.js?v=2"></script>
 <script src="synth-figs.js"></script>
 <script src="wb.js?v=2"></script>
-<script src="ink.js?v=1"></script>
+<script src="ink.js?v=2"></script>
 <script src="firebase-config.js"></script>
 <script type="module" src="auth.js"></script>
 </body></html>
