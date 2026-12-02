@@ -8,6 +8,9 @@ Contenu du dossier
   regles-firestore.txt  règles de sécurité à coller dans Firebase
   extras.js / extras.css annonces, calendrier, tickets et centre admin
   pdf/                  les PDF téléchargeables
+  global-history.js     cours Global History (version anglaise par défaut + bouton EN/FR)
+  global-history-fr.js  version française du cours, chargée quand on choisit FR
+  img/                  images du cours Global History
 
 Deux services gratuits, sans carte bancaire :
   - Firebase (Google) : comptes + sauvegarde (offre « Spark » gratuite)

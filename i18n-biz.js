@@ -1,4 +1,4 @@
-/* Interface en anglais pour les chapitres du cours Business exploration (contenu en anglais).
+/* Interface en anglais pour les chapitres en anglais : Business exploration et Global History (version EN).
    Traduit à la volée les libellés de l'interface (onglets, flashcards, QCM, notes) dans la page du chapitre. */
 (function () {
   const W = {
@@ -39,7 +39,8 @@
     "Mes notes": "My notes", "Mes notes ↓": "My notes ↓", "+ Post-it": "+ Note", "Écris ta note…": "Write your note…", "Supprimer la note": "Delete note",
     "Notes enregistrées sur ton compte.": "Notes saved to your account.", "Annuler la suppression": "Undo",
     "Aucune note pour ce chapitre. Ajoute un post-it pour garder une question, un exemple du prof ou un point à revoir. Tu peux aussi sélectionner un passage de la synthèse ou de la fiche pour le surligner.": "No notes for this chapter yet. Add a note to keep a question, an example from class or a point to review. You can also select a passage of the summary or the sheet to highlight it.",
-    "Sections du chapitre": "Chapter sections", "Tableau blanc": "Whiteboard", "Schéma": "Diagram", "Graphique animé": "Animated graph", "Accueil": "Home"
+    "Sections du chapitre": "Chapter sections", "Tableau blanc": "Whiteboard", "Schéma": "Diagram", "Graphique animé": "Animated graph", "Accueil": "Home",
+    "Pas de statut": "No status", "À faire": "To do", "En cours": "In progress", "Complété": "Done", "À repasser": "To redo"
   };
   const RX = [
     [/^(\d+) bonne\(s\) réponse\(s\) sur (\d+) — (\d+) restant\(s\)$/, "$1 correct out of $2 — $3 left"],
@@ -50,7 +51,9 @@
     [/^La bonne réponse est : /, "The correct answer is: "],
     [/^Meilleur score sur cette série : /, "Best score on this series: "], [/^Meilleur score : /, "Best score: "], [/^Meilleur : /, "Best: "],
     [/^Score : /, "Score: "], [/^Série suivante : /, "Next series: "], [/^Série (\d+)/, "Series $1"], [/^Thème (\d*)/, "Topic $1"],
-    [/^Ce chapitre n’a pas pu s’afficher : /, "This chapter could not be displayed: "]
+    [/^Ce chapitre n’a pas pu s’afficher : /, "This chapter could not be displayed: "],
+    [/^Statut : (.+) \(clique pour changer\)$/, "Status: $1 (click to change)"],
+    [/^(.*) Ta progression est enregistrée sur ton compte\.$/, "$1 Your progress is saved to your account."]
   ];
   const ATTR = ["placeholder", "aria-label", "title"];
   function tx(v) {
@@ -68,7 +71,8 @@
     todo.forEach(([n, r]) => { n.nodeValue = r; });
     root.querySelectorAll("[placeholder],[aria-label],[title]").forEach(e => ATTR.forEach(a => { const v = e.getAttribute(a); if (v) { const r = tx(v); if (r !== null) e.setAttribute(a, r); } }));
   }
-  const on = () => document.documentElement.dataset.course === "business" && /^#business-/.test(location.hash);
+  const on = () => (document.documentElement.dataset.course === "business" && /^#business-/.test(location.hash)) ||
+    (document.documentElement.dataset.course === "global" && /^#global-/.test(location.hash) && !!window.GHB && GHB.cur() === "en");
   let obs = null, busy = false;
   function run() {
     if (busy) return; busy = true;
