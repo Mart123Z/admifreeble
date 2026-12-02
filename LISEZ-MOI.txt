@@ -11,6 +11,7 @@ Contenu du dossier
   global-history.js     cours Global History (version anglaise par défaut + bouton EN/FR)
   global-history-fr.js  version française du cours, chargée quand on choisit FR
   img/                  images du cours Global History
+  ink.js                annotations au stylet sur le cours (compte admin uniquement)
 
 Deux services gratuits, sans carte bancaire :
   - Firebase (Google) : comptes + sauvegarde (offre « Spark » gratuite)
@@ -72,3 +73,17 @@ CENTRE ADMIN (annonces, calendrier, tickets)
     bricolant la page, un autre compte ne peut pas publier.
   - Pour changer de compte admin : remplace « mat » dans regles-firestore.txt
     (republie les règles) ET dans auth.js (const ADMIN).
+
+---------------------------------------------------------------
+ANNOTATIONS AU STYLET (compte admin uniquement)
+  - Sur une page de chapitre, une barre « Annoter » apparaît en bas de l'écran.
+    Annoter : active l'écriture sur le cours (stylo, surligneur, gomme, couleurs,
+    épaisseurs, annuler/rétablir). Échap ou × pour arrêter : le surlignage par
+    sélection et les post-its refonctionnent normalement.
+    Œil : affiche ou masque les annotations (le chiffre = nombre de traits du chapitre).
+  - Apple Pencil : le stylet écrit, le doigt fait défiler la page (bouton « main »
+    pour dessiner aussi au doigt).
+  - Chaque trait est accroché au bloc du cours où il commence (paragraphe, ligne de
+    tableau, schéma) : il suit ce bloc si la page change de largeur.
+  - Enregistré sur le compte dans users/{uid}/boards/ink-{chapitre} : même
+    emplacement que les tableaux blancs, donc AUCUNE règle Firebase à changer.
