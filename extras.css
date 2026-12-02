@@ -516,6 +516,8 @@ html.wb-lock,html.wb-lock body{overflow:hidden;overscroll-behavior:none}
 .ink-layer.ink-strict{touch-action:none}
 .ink-layer path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .ink-layer .ink-h{stroke-opacity:.42}
+.ink-layer.ink-card{mix-blend-mode:normal;z-index:2;border-radius:inherit;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ink-dock .ink-flip{font-size:17px}.ink-dock .ink-flip span{font-size:13px}
 .ink-on{outline:2px dashed color-mix(in srgb,var(--accent,#3A4A6B) 45%,transparent);outline-offset:6px;border-radius:6px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ink-layer{mix-blend-mode:normal}:root:not([data-theme="light"]) .ink-layer .ink-h{stroke-opacity:.34}}
 :root[data-theme="dark"] .ink-layer{mix-blend-mode:normal}
@@ -549,5 +551,6 @@ html.wb-lock,html.wb-lock body{overflow:hidden;overscroll-behavior:none}
 .ink-st:empty{display:none}
 .ink-st.warn{color:#B06000}.ink-st.ko{color:#C5221F}
 .ink-dock:not(.on) .ink-st{display:none}
+@media (max-width:1180px){.ink-dock .ink-flip span,.ink-dock .ink-clear span{display:none}}
 @media (max-width:760px){.ink-dock{flex-wrap:wrap;justify-content:center;border-radius:20px;width:max-content;overflow:visible}.ink-dock.on .ink-tools{flex-wrap:wrap;justify-content:center}.ink-tools>.ink-sep:first-child{display:none}.ink-dock .ink-clear span{display:none}.ink-dock .ink-main span{display:none}.ink-dock .ink-main{padding:0 9px}}
 @media print{.ink-dock{display:none}.ink-layer{mix-blend-mode:normal}}
