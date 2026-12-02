@@ -1,4 +1,4 @@
-/* Tableau blanc par fiche : texte, dessin (Apple Pencil, doigt, souris), surligneur, formes, sélection, gomme, zoom.
+/* Tableau blanc par fiche (compte admin uniquement) : texte, dessin (Apple Pencil, doigt, souris), surligneur, formes, sélection, gomme, zoom.
    Sauvegarde : localStorage (cache de l'appareil) + Firestore users/{uid}/boards/{fiche}. */
 (function () {
   const NS = "http://www.w3.org/2000/svg";
@@ -301,6 +301,7 @@
 
   /* ---------- Ouverture / fermeture ---------- */
   function open(id, title) {
+    if (!(window.FB && FB.isAdmin)) return;   /* tableau blanc réservé au compte admin */
     if (S) close();
     const root = document.createElement("div"); root.className = "wb"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", "Tableau blanc");
     root.innerHTML = '<div class="wb-top"><div class="wb-title"><small>Tableau blanc</small><b>' + esc(title || id) + '</b></div>' +

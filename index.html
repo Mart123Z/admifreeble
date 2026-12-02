@@ -8004,7 +8004,7 @@ function chapter(id){
   document.documentElement.dataset.course=c.accent; document.title=ch.title+' · '+c.short;
   const prev=c.chapters[i-1], next=c.chapters[i+1];
   CUR=id;
-  main.innerHTML='<div class="chgrid"><div class="chmain"><div class="crumbs"><a href="#accueil">Accueil</a><span>›</span><span>'+esc(c.name)+'</span><span>›</span><span>'+esc(ch.label)+'</span>'+stBtn(id,true)+(c.id==='global'&&window.GHB?GHB.btn():'')+(c.id==='eco'&&window.NOTA?NOTA.btn(id):'')+(window.WB?WB.btn(id,ch.title):'')+'<button type="button" class="tonotes">Mes notes ↓</button></div>'+
+  main.innerHTML='<div class="chgrid"><div class="chmain"><div class="crumbs"><a href="#accueil">Accueil</a><span>›</span><span>'+esc(c.name)+'</span><span>›</span><span>'+esc(ch.label)+'</span>'+stBtn(id,true)+(c.id==='global'&&window.GHB?GHB.btn():'')+(c.id==='eco'&&window.NOTA?NOTA.btn(id):'')+(window.WB&&window.FB&&FB.isAdmin?WB.btn(id,ch.title):'')+'<button type="button" class="tonotes">Mes notes ↓</button></div>'+
    '<header class="top"><div class="numeral">'+esc(ch.num)+'</div><div class="eyebrow">'+esc(c.name+' · '+ch.label)+'</div><h1>'+esc(ch.title)+'</h1><p class="lede">'+esc(ch.lede)+'</p></header>'+
    '<nav class="tabs" role="tablist" aria-label="Sections du chapitre"></nav><div class="panels"></div>'+
    '<div class="pager">'+(prev?'<a href="#'+prev.id+'"><small>← '+esc(prev.label)+'</small>'+esc(prev.title)+'</a>':'<span></span>')+(next?'<a class="next" href="#'+next.id+'"><small>'+esc(next.label)+' →</small>'+esc(next.title)+'</a>':'<span></span>')+'</div>'+
@@ -8080,7 +8080,7 @@ window.__appStart=function(){NOTES.reload();if(!window.__appStarted){window.__ap
 <script src="notations.js"></script>
 <script src="i18n-biz.js?v=2"></script>
 <script src="synth-figs.js"></script>
-<script src="wb.js"></script>
+<script src="wb.js?v=2"></script>
 <script src="ink.js?v=1"></script>
 <script src="firebase-config.js"></script>
 <script type="module" src="auth.js"></script>

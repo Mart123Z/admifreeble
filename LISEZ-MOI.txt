@@ -87,3 +87,9 @@ ANNOTATIONS AU STYLET (compte admin uniquement)
     tableau, schéma) : il suit ce bloc si la page change de largeur.
   - Enregistré sur le compte dans users/{uid}/boards/ink-{chapitre} : même
     emplacement que les tableaux blancs, donc AUCUNE règle Firebase à changer.
+
+---------------------------------------------------------------
+TABLEAU BLANC (compte admin uniquement)
+  - Le bouton « Tableau blanc » d'un chapitre n'apparaît que pour le compte admin.
+    Les tableaux déjà créés par les élèves restent stockés dans Firebase
+    (users/{uid}/boards) mais ne sont plus accessibles depuis le site.
