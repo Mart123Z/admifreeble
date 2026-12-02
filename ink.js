@@ -115,8 +115,12 @@
     const L = layers.get(tab); if (!L) return;
     if (!L.panel.isConnected) { drop(tab); return; }
     if (!L.panel.contains(L.svg)) L.panel.appendChild(L.svg);   /* un onglet a réécrit son contenu */
-    /* sur une flashcard, seule la face visible reçoit le stylet */
-    const live = on && pref.show && (!L.card || L.side === (L.card.classList.contains("flip") ? "back" : "front"));
+    /* Flashcard : seule la face tournée vers soi montre et reçoit l'encre. On ne se fie pas à
+       backface-visibility (Safari laisse voir l'encre du recto, à l'envers, à travers le verso) :
+       la face cachée est masquée, et les deux le sont pendant la rotation. */
+    const away = L.card && (L.side !== (L.card.classList.contains("flip") ? "back" : "front") || Date.now() - flipAt < 280);
+    L.svg.classList.toggle("ink-away", !!away);
+    const live = on && pref.show && !away;
     L.svg.classList.toggle("ink-live", live); L.svg.classList.toggle("ink-strict", live && (strict || pref.finger));
     if (!L.card) L.panel.classList.toggle("ink-on", live);
     L.cache = [];
@@ -244,7 +248,7 @@
     if (!D.tabs[key].length) delete D.tabs[key];
     act.n += gone.size; draw(L.tab);
   }
-  let lastInk = 0;
+  let lastInk = 0, flipAt = 0, flipTm = 0;
   window.addEventListener("pointermove", move);
   window.addEventListener("pointerup", up);
   window.addEventListener("pointercancel", up);
@@ -254,7 +258,7 @@
   /* ---------- Calques par onglet ---------- */
   function drop(tab) {
     const L = layers.get(tab); if (!L) return;
-    if (L.ro) L.ro.disconnect(); if (L.mo) L.mo.disconnect(); L.svg.remove(); if (!L.card) L.panel.classList.remove("ink-host", "ink-on");
+    if (L.ro) L.ro.disconnect(); if (L.mo) L.mo.disconnect(); if (L.row) L.row.remove(); L.svg.remove(); if (!L.card) L.panel.classList.remove("ink-host", "ink-on");
     if (act && act.L === L) act = null;
     layers.delete(tab);
   }
@@ -293,7 +297,32 @@
     }
     /* carte retournée → l'autre face prend le relais */
     const L0 = layers.get("fc-front");
-    if (L0 && "MutationObserver" in window) { L0.mo = new MutationObserver(() => schedule()); L0.mo.observe(card, { attributes: true, attributeFilter: ["class"] }); }
+    if (L0 && "MutationObserver" in window) {
+      let was = card.classList.contains("flip");
+      L0.mo = new MutationObserver(() => {
+        const f = card.classList.contains("flip"); if (f === was) return; was = f;
+        flipAt = Date.now(); layers.forEach(L => { if (L.card) L.svg.classList.add("ink-away"); });
+        clearTimeout(flipTm); flipTm = setTimeout(() => schedule(), 300);
+      });
+      L0.mo.observe(card, { attributes: true, attributeFilter: ["class"] });
+    }
+    /* Boutons sous la carte : effacer l'écriture de cette carte / de toutes les cartes */
+    const stage = card.parentElement;
+    if (stage && L0) {
+      const row = document.createElement("div"); row.className = "fc-actions ink-fc-row";
+      row.innerHTML = '<button type="button" class="btn" data-ic="one">' + ico("eraser") + '<span>Effacer l’écriture de cette carte</span></button>' +
+        '<button type="button" class="btn" data-ic="all">' + ico("trash") + '<span>Effacer l’écriture de toutes les cartes</span></button>';
+      stage.appendChild(row); L0.row = row;
+      row.addEventListener("click", e => {
+        const b = e.target.closest("button"); if (!b || b.disabled || !D) return;
+        const keys = b.dataset.ic === "one" ? ["fc-front", "fc-back"].map(t => layers.get(t)).filter(Boolean).map(skey).filter(Boolean) : Object.keys(D.tabs).filter(k => k.startsWith("fc|"));
+        if (!keys.some(k => (D.tabs[k] || []).length)) return;
+        const lab = b.querySelector("span"), txt = b.dataset.ic === "one" ? "Effacer l’écriture de cette carte" : "Effacer l’écriture de toutes les cartes";
+        if (!b.dataset.armed) { b.dataset.armed = "1"; lab.textContent = "Confirmer ?"; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; lab.textContent = txt; } }, 3000); return; }
+        delete b.dataset.armed; lab.textContent = txt;
+        snap(); keys.forEach(k => delete D.tabs[k]); changed(); drawAll();
+      });
+    }
     ensureDock(); dock.hidden = false; syncUI(); schedule();
   }
   window.addEventListener("resize", () => schedule());
@@ -369,6 +398,13 @@
     sb.setAttribute("aria-label", sb.title + (n ? " (" + n + " traits sur ce chapitre)" : ""));
     dock.querySelectorAll("[data-tool]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tool === pref.tool));
     dock.querySelector('[data-a="finger"]').setAttribute("aria-pressed", pref.finger);
+    const F = layers.get("fc-front");
+    if (F && F.row) {
+      const one = ["fc-front", "fc-back"].map(t => layers.get(t)).filter(Boolean).map(skey).some(k => k && D && (D.tabs[k] || []).length);
+      const all = !!D && Object.keys(D.tabs).some(k => k.startsWith("fc|") && D.tabs[k].length);
+      F.row.querySelector('[data-ic="one"]').disabled = !one; F.row.querySelector('[data-ic="all"]').disabled = !all;
+      F.row.hidden = !all;
+    }
     const onCard = !!cardLayers(); dock.querySelector('[data-a="flip"]').hidden = !onCard;
     const cl = dock.querySelector('[data-a="clear"]'); if (!cl.dataset.armed) { cl.querySelector("span").textContent = clearLabel(); cl.title = onCard ? "Effacer ce qui est écrit sur cette carte (recto et verso)" : "Effacer toutes les annotations de cet onglet"; }
     dock.querySelector('[data-a="undo"]').disabled = !(D && D.undo.length);

@@ -517,6 +517,8 @@ html.wb-lock,html.wb-lock body{overflow:hidden;overscroll-behavior:none}
 .ink-layer path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .ink-layer .ink-h{stroke-opacity:.42}
 .ink-layer.ink-card{mix-blend-mode:normal;z-index:2;border-radius:inherit;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ink-layer.ink-away{visibility:hidden;pointer-events:none}
+.ink-fc-row .btn{display:inline-flex;align-items:center;gap:7px}.ink-fc-row svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ink-fc-row[hidden]{display:none}
 .ink-dock .ink-flip{font-size:17px}.ink-dock .ink-flip span{font-size:13px}
 .ink-on{outline:2px dashed color-mix(in srgb,var(--accent,#3A4A6B) 45%,transparent);outline-offset:6px;border-radius:6px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ink-layer{mix-blend-mode:normal}:root:not([data-theme="light"]) .ink-layer .ink-h{stroke-opacity:.34}}
