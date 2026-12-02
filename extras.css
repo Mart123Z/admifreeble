@@ -486,3 +486,25 @@ html.wb-lock,html.wb-lock body{overflow:hidden;overscroll-behavior:none}
 .side ol .gitem.gch>a{flex:1;min-width:0}
 .side .gmd .gitem>a[aria-current="page"]{color:var(--ink);background:var(--paper);font-weight:600}
 .chlist .gitem.gch>a{grid-template-columns:78px minmax(0,1fr) 110px}
+/* QCM à plusieurs réponses */
+.opt.sel{border-color:var(--accent)!important;background:var(--accent-soft)!important;box-shadow:inset 0 0 0 1px var(--accent)}
+.q-multi{margin:6px 0 0;font-size:13px;color:var(--muted);font-style:italic}
+/* Blocs Scratch dessinés (Computing Logic) */
+.sbs{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-start;margin:12px 0 4px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#F9F9FB;overflow-x:auto;font-style:normal}
+.sb-stack{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.sb{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px 10px;margin-top:-1px;border-radius:4px;color:#fff;font:600 12.5px/1.35 var(--f-sans,system-ui),sans-serif;border:1px solid rgba(0,0,0,.15);white-space:normal;max-width:100%}
+.sb-hat{border-radius:16px 16px 4px 4px;padding-top:9px}
+.sb-c{display:flex;flex-direction:column;align-items:flex-start;margin-top:-1px}
+.sb-c>.sb{border-bottom-left-radius:0}
+.sb-inner{display:flex;flex-direction:column;align-items:flex-start;border-left:14px solid;padding:2px 0 2px 0;min-height:14px}
+.sb-mid{border-radius:0}
+.sb-foot{width:64px;height:12px;border-radius:0 0 4px 4px;margin-top:-1px}
+.sb-in{background:#fff;color:#575E75;border-radius:10px;padding:1px 8px;font-weight:500}
+.sb-dd{background:rgba(0,0,0,.14);border-radius:4px;padding:1px 7px;font-weight:500}
+.sb-rep,.sb-op{border-radius:12px;padding:2px 8px;display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(0,0,0,.18)}
+.sb-op{border-radius:4px}
+.sb-flag{color:#3FBC4E;text-shadow:0 0 1px #fff}
+.sb-motion{background:#4C97FF}.sb-looks{background:#9966FF}.sb-sound{background:#CF63CF}.sb-events{background:#FFBF00}.sb-control{background:#FFAB19}.sb-sensing{background:#5CB1D6}.sb-operators{background:#59C059}.sb-variables{background:#FF8C1A}.sb-myblocks{background:#FF6680}
+.sb-c.sb-control>.sb-inner{border-color:#FFAB19}.sb-foot.sb-control{background:#FFAB19}
+.q-text .sbs{margin-top:10px}
+.sb-c.sb-control,.sb-c.sb-myblocks{background:none;border:0}

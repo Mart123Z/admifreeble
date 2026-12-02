@@ -55,10 +55,13 @@
     [/^Statut : (.+) \(clique pour changer\)$/, "Status: $1 (click to change)"],
     [/^(.*) Ta progression est enregistrée sur ton compte\.$/, "$1 Your progress is saved to your account."]
   ];
+  /* Computing Logic (Scratch) : onglets Summary / Course / MCQ, questions à plusieurs réponses */
+  const OV = { "Fiche de révision": "Summary", "Synthèse": "Course", "Télécharger le cours (PDF)": "Download the course (PDF)", "Télécharger la fiche (PDF)": "Download the summary (PDF)" };
+  W["Valider"] = "Check my answer"; W["Plusieurs réponses possibles"] = "Several answers may be correct: select all of them, then check.";
   const ATTR = ["placeholder", "aria-label", "title"];
   function tx(v) {
     const t = v.trim(); if (!t) return null;
-    let o = W[t];
+    let o = (scr() && OV[t] !== undefined) ? OV[t] : W[t];
     if (o === undefined) { for (const [r, b] of RX) if (r.test(t)) { o = t.replace(r, b); break; } }
     if (o === undefined || o === t) return null;
     return v.replace(t, o);
@@ -71,7 +74,8 @@
     todo.forEach(([n, r]) => { n.nodeValue = r; });
     root.querySelectorAll("[placeholder],[aria-label],[title]").forEach(e => ATTR.forEach(a => { const v = e.getAttribute(a); if (v) { const r = tx(v); if (r !== null) e.setAttribute(a, r); } }));
   }
-  const on = () => (document.documentElement.dataset.course === "business" && /^#business-/.test(location.hash)) ||
+  const scr = () => document.documentElement.dataset.course === "scratch" && /^#scratch-/.test(location.hash);
+  const on = () => scr() || (document.documentElement.dataset.course === "business" && /^#business-/.test(location.hash)) ||
     (document.documentElement.dataset.course === "global" && /^#global-/.test(location.hash) && !!window.GHB && GHB.cur() === "en");
   let obs = null, busy = false;
   function run() {
