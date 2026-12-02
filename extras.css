@@ -428,3 +428,13 @@ html.wb-lock,html.wb-lock body{overflow:hidden;overscroll-behavior:none}
 .sy-anim-box .sc-pick{display:none}
 .sy-anim-box{background:none;border:0;padding:0}
 .sy-anim-box .sc-body{margin-top:0}
+/* LV1 : sous-catégories par langue */
+.chlist .lang{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 12px;border-radius:10px}
+.chlist .lang .flag{font-size:22px;line-height:1}
+.chlist .lang .ti{font-weight:500;font-size:15px}
+.grp .lang{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 30px;font-size:14px;list-style:none}
+.grp .lang .flag{font-size:16px;line-height:1}
+.lang .na,.lang .soon{font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap}
+.lang .na{margin-left:auto;padding:2px 8px;border:1px solid var(--line);border-radius:999px}
+.lang.off>span:not(.flag){color:var(--muted)}
+.lang.off .flag{opacity:.55;filter:grayscale(.4)}
