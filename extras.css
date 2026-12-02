@@ -473,3 +473,16 @@ html.wb-lock,html.wb-lock body{overflow:hidden;overscroll-behavior:none}
 .side .gmd .gitem .gi-x{flex:none;font-size:11px}
 @media (max-width:640px){.chlist .gm{grid-template-columns:minmax(0,1fr)}.chlist .gsub-l{margin-left:16px}.chlist .gitem>a,.chlist .gitem>.gi-in{grid-template-columns:62px minmax(0,1fr) auto;gap:4px 8px}}
 .side .gmd:not([open])>summary .chev{transform:none}
+/* APTB : séances internes avec progression */
+.chlist .gitem.gch{display:flex;align-items:center;gap:2px}
+.chlist .gitem.gch>button.st{margin-left:-11px;background:var(--surface)}
+.chlist .gitem.gch>a{flex:1;min-width:0}
+.gitem .gi-p{justify-self:end;display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gitem .gi-p .bar{width:60px;height:5px;border-radius:999px;background:var(--line);overflow:hidden}
+.gitem .gi-p .bar i{display:block;height:100%;background:var(--cc,var(--accent))}
+.gitem .gi-p.full b{color:var(--ok)}
+.side ol .gitem.gch{display:flex;align-items:flex-start}
+.side ol .gitem.gch>button.st{margin-top:2px;transform:scale(.85)}
+.side ol .gitem.gch>a{flex:1;min-width:0}
+.side .gmd .gitem>a[aria-current="page"]{color:var(--ink);background:var(--paper);font-weight:600}
+.chlist .gitem.gch>a{grid-template-columns:78px minmax(0,1fr) 110px}

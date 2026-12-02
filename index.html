@@ -623,7 +623,7 @@ html.locked .shell{display:none}
 .acct-out{border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;padding:0;margin-left:auto;font-size:13px}
 .mnav .acct{padding:0 0 12px;margin-bottom:12px}
 </style>
-<link rel="stylesheet" href="extras.css?v=20261202d">
+<link rel="stylesheet" href="extras.css?v=20261202e">
 </head><body>
 <div id="gate" data-state="loading"><div class="g-card">
 <div class="eyebrow">Révisions</div><h1>Admifreeble</h1>
@@ -6917,6 +6917,731 @@ F.qcm=FINAL;
 
 ;return window.FICHE;})();F.ess=ESS["business-11"]||null;F.essMeta={"course": "Business exploration", "label": "Chapter 11", "title": "Marketing 2: Digital Marketing, Big Data and Privacy"};F.nb=NB["business-11"]||null;F.qcmSeries=window.__SERIES;F.mixName="Random mix";return F;};
 CH["business-final"]=function(){const pool=[];M.courses.find(c=>c.id==="business").chapters.forEach(x=>{if(x.final)return;const F=CH[x.id]();(F.qcmSeries||[]).forEach(s=>s.q.forEach(q=>pool.push(q.src?q:{...q,src:x.label})))});const fin=QX["business"].finals;fin.forEach(s=>s.q.forEach(q=>pool.push(q)));return {id:"final-business",onlyQuiz:true,flashcards:[],qcm:[],qcmSeries:fin,mixPool:pool,mixName:'Random mock exam',mixDesc:'20 questions drawn from the '+pool.length+' in the course'}};
+/* ---------- APTB · Com Orga : séances 1 à 5 + examen final ---------- */
+CH["aptb-1"]=function(){const F=(function(){window.__SC=undefined;window.__TRI=undefined;window.FICHE=undefined;window.__SERIES=undefined;
+window.FICHE={id:'aptb1',
+sections:[
+{id:'cadre',title:'1. Le cours APTB 1 et la séance',html:`
+<p><b>Academic &amp; Professional ToolBox 1</b> (sept.–déc. 2026) réunit plusieurs blocs : <b>Com Orga</b> (5 séances de 1 h 50 + e-learning), <b>Philo</b> (2 séances de 2 h 40), <b>Career</b> (1 séance), le <b>Projet Voltaire</b> (plateforme en autonomie) et l’oral d’<b>Investigating Business</b>.</p>
+<div class="tbl"><table><thead><tr><th>Poids</th><th>Évaluation</th><th>Correcteur</th></tr></thead><tbody>
+<tr><td>10 %</td><td>Projet Voltaire</td><td>Automatique</td></tr>
+<tr><td>15 %</td><td>Career : CV + profil LinkedIn</td><td>Career</td></tr>
+<tr><td>15 %</td><td>CC individuel : moyenne des 2 notes de présentation / débat Philo</td><td>Philo</td></tr>
+<tr><td>15 %</td><td>CC présentation orale (50 % note d’équipe / 50 % note individuelle)</td><td>Com Orga</td></tr>
+<tr><td>5 %</td><td>CC participation / engagement (devoirs + participation)</td><td>Com Orga</td></tr>
+<tr><td><b>40 %</b></td><td><b>Examen final sur table : 30 % Com Orga + 10 % Philo</b></td><td>Com Orga + Philo</td></tr>
+</tbody></table></div>
+<p>Séance 1 : <mark class="k">Organiser une réunion</mark> — maîtriser les <b>7 étapes</b> pour conduire une réunion efficace, réparties en trois temps : <b>AVANT</b>, <b>PENDANT</b> et <b>APRÈS</b> la réunion.</p>
+<div class="box retenir"><b class="t">Pré-requis de la séance</b><ul><li>E-learning <b>Outlook</b> (agenda : enregistrer les dates importantes) et <b>Teams</b> (créer une réunion Teams).</li><li>Être inscrit·e aux bibliothèques universitaires <b>Vauban</b>, <b>Harvard</b> et <b>Cairn</b>.</li><li>Connaître son <b>équipe de 5 étudiants</b> du groupe de TD (répartition sur MyCourses).</li></ul></div>`},
+{id:'etapes',title:'2. Les 7 étapes clés d’une réunion efficace',html:`
+<div class="box plus"><b class="t">Complément</b>Le support ne détaille pas les 7 étapes : elles sont données à l’oral (prise de notes manuscrite, « aucune slide ») et complétées sur les 3 fiches « AVANT, PENDANT, APRÈS » de MyCourses. La structure ci-dessous est une reconstruction fidèle aux <b>16 notions</b> de la séance 3 (liste officielle de l’activité « Organiser une réunion »). <b>Vérifie-la avec tes notes et tes fiches.</b></div>
+<h3>AVANT la réunion</h3>
+<ol class="steps">
+<li><b>Clarifier l’objectif.</b> Pourquoi se réunir ? Informer, décider, résoudre un problème, produire des idées… Sans objectif clair, pas de réunion. Le type de réunion en découle : <b>réunion de lancement (kick-off)</b>, <b>revue de projet / réunion d’équipe</b>, <b>comité de pilotage</b>, séance de <b>brainstorming</b>.</li>
+<li><b>Choisir les participants et le moment.</b> <mark class="k">Limiter le nombre de participants</mark> aux personnes utiles ; <mark class="k">choisir le bon moment</mark> (disponibilités communes, éviter les créneaux impossibles) ; <b>préparer le lieu et le matériel</b> (salle, écran, lien Teams, documents) ; choisir le <b>format</b> : présentiel, visioconférence, <b>stand-up</b> (debout, court), <b>walking meeting</b> (en marchant).</li>
+<li><b>Préparer l’ordre du jour et l’invitation.</b> <mark class="k">Prioriser les sujets</mark> de l’ordre du jour (le plus important d’abord, une durée par point) et <b>rédiger une invitation claire</b> : objet, objectif, date, heure, durée, lieu ou lien, ordre du jour, documents à lire, ce qu’on attend de chacun.</li>
+</ol>
+<h3>PENDANT la réunion</h3>
+<ol class="steps" start="4">
+<li><b>Ouvrir et cadrer.</b> Rappeler l’objectif et l’ordre du jour ; <mark class="k">définir les rôles</mark> : animateur (fait avancer), secrétaire (prend les notes), maître du temps (gardien du chrono).</li>
+<li><b>Conduire efficacement.</b> Faire parler chacun, recentrer les digressions, <b>respecter le temps imparti</b> par point, <mark class="k">gérer les désaccords</mark> (reformuler, revenir aux faits et à l’objectif, chercher un compromis ou trancher), utiliser le <b>brainstorming et les méthodes créatives</b> pour produire des idées.</li>
+<li><b>Conclure.</b> Récapituler les <b>décisions</b> et le <b>plan d’action</b> : qui fait quoi, pour quand ; fixer la prochaine échéance.</li>
+</ol>
+<h3>APRÈS la réunion</h3>
+<ol class="steps" start="7">
+<li><b>Diffuser le compte rendu et suivre.</b> <mark class="k">Diffuser un compte rendu</mark> rapidement (participants, décisions, actions, responsables, échéances) et suivre la réalisation des actions jusqu’à la réunion suivante.</li>
+</ol>`},
+{id:'outils',title:'3. Les outils : Outlook et Teams',html:`
+<p>Le module e-learning Outlook (18 capsules, ≈ 41 min) et Teams (≈ 3 min) fait « gagner du temps et limiter les erreurs ». Les 4 réflexes du mail professionnel :</p>
+<div class="tbl"><table><thead><tr><th>Réflexe</th><th>Ce qu’on attend</th></tr></thead><tbody>
+<tr><td><b>Signature personnelle</b></td><td>Avec numéro de groupe, année et campus.</td></tr>
+<tr><td><b>Objet significatif</b></td><td>Le destinataire comprend le sujet sans ouvrir le mail.</td></tr>
+<tr><td><b>CC / CCI</b></td><td>Qui est-il important d’informer ? <b>CC</b> (copie carbone) : destinataire en copie, visible de tous. <b>CCI</b> (copie carbone invisible) : en copie cachée, les autres ne le voient pas.</td></tr>
+<tr><td><b>Pièce jointe</b></td><td>Inclure correctement le document (et vérifier qu’il est bien joint).</td></tr>
+</tbody></table></div>
+<h3>Live demo en binôme</h3>
+<ul><li>Étudiant 1 : envoyer un <b>mail complet</b> ; à réception, vérifier signature, objet clair, CC/CCI, pièce jointe.</li><li>Étudiant 2 : trouver un <b>créneau de disponibilité commun</b> (agenda Outlook) et <b>planifier une réunion</b> de travail.</li><li>Teams : <b>créer une équipe</b> et utiliser le <b>canal de discussion</b>.</li></ul>
+<div class="box piege"><b class="t">Piège</b>CC et CCI ne sont pas interchangeables : mettre en CCI, c’est cacher l’adresse aux autres destinataires (utile pour un envoi groupé à des personnes qui ne se connaissent pas).</div>`},
+{id:'atelier',title:'4. Déroulé de la séance et travail à faire',html:`
+<ul><li><b>Atelier collaboratif (40 min)</b> : 6 groupes de 6 à 7 ; 1 thème par groupe (2 groupes AVANT, 2 PENDANT, 2 APRÈS) ; 15–20 min de réflexion ; <b>2 min 30</b> de restitution par un rapporteur (bonus participation).</li><li><b>Synthèse (20 min)</b> : les 7 étapes, en prise de notes manuscrite, sans PC.</li><li><b>Live demo (20 min)</b> : Outlook et Teams.</li></ul>
+<div class="box retenir"><b class="t">Pour la séance 2</b><ul><li>E-learning <b>Word</b> (des incontournables à la formation complète de 5 h).</li><li>Construire ses fiches de révision à partir des 3 fiches AVANT / PENDANT / APRÈS.</li><li><b>QCM en séance 2</b> sur les apports théoriques (compte dans le contrôle continu).</li></ul></div>
+<p>Pour aller plus loin : vidéos « La réunion » et « Le brainstorming » (liens sur le support et MyCourses).</p>`}
+],
+diagrams:`<div class="dg"><h3>Les 7 étapes en 3 temps</h3><div class="cols">
+<div class="node acc">AVANT<small>1. Objectif · 2. Participants, moment, lieu, format · 3. Ordre du jour + invitation</small></div>
+<div class="node">PENDANT<small>4. Ouvrir et cadrer (rôles) · 5. Conduire (temps, désaccords, créativité) · 6. Conclure (décisions, actions)</small></div>
+<div class="node dark">APRÈS<small>7. Compte rendu + suivi des actions</small></div></div><p class="hint">Reconstruction (voir Complément) : vérifie l’intitulé exact des étapes dans tes notes.</p></div>
+<div class="dg"><h3>Les rôles en réunion</h3><div class="cols"><div class="node">Animateur<small>fait avancer l’ordre du jour, distribue la parole</small></div><div class="node">Secrétaire<small>note décisions et actions → compte rendu</small></div><div class="node">Maître du temps<small>fait respecter la durée de chaque point</small></div></div></div>
+<div class="dg"><h3>Quel type de réunion ?</h3><div class="cols"><div class="node">Kick-off<small>lancer un projet : objectifs, équipe, planning</small></div><div class="node">Revue de projet / réunion d’équipe<small>faire le point régulièrement</small></div><div class="node">Comité de pilotage<small>décideurs : arbitrer, valider les grandes étapes</small></div><div class="node">Brainstorming<small>produire un maximum d’idées sans juger</small></div></div></div>
+<div class="dg"><h3>Le mail professionnel</h3><div class="cols"><div class="node">Objet<small>clair et significatif</small></div><div class="node">À / CC / CCI<small>qui agit · qui est informé · copie cachée</small></div><div class="node">Corps + PJ<small>message court, pièce jointe vérifiée</small></div><div class="node acc">Signature<small>nom, n° de groupe, année, campus</small></div></div></div>`,
+extraTabs:[
+TRI([
+{title:'Avant, pendant ou après la réunion ?',cats:['Avant','Pendant','Après'],items:[
+{t:'Clarifier l’objectif de la réunion',c:0},{t:'Rédiger une invitation claire',c:0},{t:'Prioriser les sujets de l’ordre du jour',c:0,w:'L’ordre du jour se prépare et s’envoie avant.'},{t:'Préparer lieu et matériel',c:0},{t:'Limiter le nombre de participants',c:0},{t:'Choisir le bon moment',c:0},
+{t:'Définir les rôles (animateur, secrétaire, maître du temps)',c:1,w:'On les annonce à l’ouverture (ils peuvent être prévus avant).'},{t:'Respecter le temps imparti',c:1},{t:'Gérer les désaccords',c:1},{t:'Animer un brainstorming',c:1},{t:'Conduire efficacement la réunion',c:1},
+{t:'Diffuser un compte rendu',c:2},{t:'Suivre la réalisation des actions décidées',c:2}]},
+{title:'Quel type ou format de réunion ?',cats:['Kick-off','Revue de projet','Comité de pilotage','Brainstorming','Stand-up'],items:[
+{t:'Premier rendez-vous de l’équipe pour lancer le projet',c:0},{t:'Point régulier sur l’avancement et les difficultés',c:1},{t:'Les décideurs valident une étape et arbitrent le budget',c:2},{t:'Trouver un maximum d’idées de nom pour un produit',c:3,w:'Quantité d’abord, pas de critique.'},{t:'Réunion très courte, debout, chaque matin',c:4}]},
+{title:'CC ou CCI ?',cats:['CC','CCI'],items:[
+{t:'Informer ton manager d’un échange avec un client, visiblement',c:0},{t:'Envoyer un même mail à 40 participants qui ne se connaissent pas',c:1,w:'On protège les adresses : copie cachée.'},{t:'Tenir au courant un collègue sans que le destinataire le voie',c:1},{t:'Mettre ton binôme en copie d’un mail au professeur',c:0}]}
+],'Exercices de tri'),
+APPTAB('Proposition de corrigé : plusieurs formulations sont acceptables tant que les éléments attendus y figurent.',`
+<h3 class="ex-h">Exercice 1 · Rédiger une invitation</h3><p>Ton équipe de 5 doit préparer la présentation orale de la séance 5. Rédige l’invitation Outlook à la réunion de lancement.</p>
+${SOL('Corrigé proposé',`<p><b>Objet</b> : Réunion de lancement – présentation orale APTB (séance 5) – mardi 14 h</p><p>Bonjour à tous,<br>Je vous propose une réunion de lancement <b>mardi de 14 h à 14 h 45</b>, sur Teams (lien ci-dessous).<br><b>Objectif</b> : répartir les 5 thèmes et fixer notre fil rouge.<br><b>Ordre du jour</b> : 1. thèmes et répartition (15 min) · 2. ton et storytelling (15 min) · 3. planning et prochaines étapes (15 min).<br><b>À préparer</b> : relire le brief de la séance 4.<br>Rôles : Léa anime, Tom prend les notes, Inès gère le temps.<br>Bonne journée,<br><i>Prénom Nom – Groupe X – 1re année – Campus</i></p>`)}
+<h3 class="ex-h">Exercice 2 · Le compte rendu</h3><p>Quels éléments un compte rendu efficace doit-il contenir ?</p>
+${SOL('Corrigé proposé',`<ul><li>Date, participants (présents / absents), objet de la réunion.</li><li>Points abordés (brièvement) et <b>décisions prises</b>.</li><li><b>Plan d’action</b> : qui fait quoi, pour quand.</li><li>Date de la prochaine réunion.</li><li>Envoi <b>rapide</b> (24–48 h) à tous les participants et aux personnes concernées.</li></ul><div class="box plus"><b class="t">Complément</b>Le délai de 24–48 h est une bonne pratique courante, pas une règle du support.</div>`)}`)
+]};
+(function(){
+const F=window.FICHE;
+F.flashcards=[
+{tag:'Évaluation',q:'Combien pèse l’examen final sur table dans APTB 1, et comment se répartit-il ?',a:'<b>40 %</b> : <b>30 % Com Orga</b> + <b>10 % Philo</b>.'},
+{tag:'Évaluation',q:'Combien pèse la présentation orale Com Orga et comment est-elle notée ?',a:'<b>15 %</b> : 50 % note d’équipe, 50 % note individuelle.'},
+{tag:'Évaluation',q:'Poids du Projet Voltaire dans APTB 1 ?',a:'<b>10 %</b>, correction automatique.'},
+{tag:'Évaluation',q:'Que recouvre la note de participation / engagement (5 %) ?',a:'La <b>livraison des devoirs</b> et la <b>participation en séance</b>.'},
+{tag:'Évaluation',q:'Que contient la note Career (15 %) ?',a:'Le <b>CV</b> et le <b>profil LinkedIn</b>.'},
+{tag:'Réunion',q:'Quels sont les trois temps d’une réunion efficace ?',a:'<b>Avant</b>, <b>pendant</b>, <b>après</b>.'},
+{tag:'Réunion',q:'Quelle est la toute première étape avant d’organiser une réunion ?',a:'<b>Clarifier l’objectif</b> : sans objectif clair, pas de réunion.'},
+{tag:'Réunion',q:'Pourquoi limiter le nombre de participants ?',a:'Pour n’inviter que les personnes <b>utiles</b> : réunion plus courte, échanges plus efficaces.'},
+{tag:'Réunion',q:'Que doit contenir une invitation claire ?',a:'Objet, <b>objectif</b>, date, heure, <b>durée</b>, lieu ou lien, <b>ordre du jour</b>, documents à préparer.'},
+{tag:'Réunion',q:'Comment prioriser l’ordre du jour ?',a:'Classer les sujets du <b>plus important</b> au moins important et donner une <b>durée</b> à chacun.'},
+{tag:'Réunion',q:'Quels sont les trois rôles classiques en réunion ?',a:'<b>Animateur</b>, <b>secrétaire</b> (notes), <b>maître du temps</b>.'},
+{tag:'Réunion',q:'Qu’est-ce qu’une réunion de lancement (kick-off) ?',a:'La réunion qui <b>lance un projet</b> : objectifs, équipe, rôles, planning.'},
+{tag:'Réunion',q:'Qu’est-ce qu’un comité de pilotage ?',a:'Une réunion des <b>décideurs</b> qui suivent le projet, arbitrent et valident les grandes étapes.'},
+{tag:'Réunion',q:'Qu’est-ce qu’une revue de projet / réunion d’équipe ?',a:'Un <b>point régulier</b> sur l’avancement, les difficultés et les prochaines étapes.'},
+{tag:'Réunion',q:'Cite trois formats modernes de réunion.',a:'<b>Stand-up</b> (debout, court), <b>walking meeting</b> (en marchant), <b>visioconférence</b>.'},
+{tag:'Réunion',q:'Comment gérer un désaccord en réunion ?',a:'Écouter, <b>reformuler</b>, revenir aux <b>faits</b> et à l’<b>objectif</b>, chercher un compromis ou faire trancher.'},
+{tag:'Réunion',q:'À quoi sert un brainstorming ?',a:'Produire un <b>maximum d’idées</b> en groupe, sans les juger dans un premier temps.'},
+{tag:'Réunion',q:'Comment conclure une réunion ?',a:'Récapituler les <b>décisions</b> et le <b>plan d’action</b> (qui fait quoi, pour quand).'},
+{tag:'Réunion',q:'Que fait-on après la réunion ?',a:'On <b>diffuse le compte rendu</b> et on <b>suit</b> la réalisation des actions.'},
+{tag:'Outlook',q:'Que doit contenir la signature personnelle d’un étudiant IÉSEG ?',a:'Nom, <b>numéro de groupe</b>, <b>année</b> et <b>campus</b>.'},
+{tag:'Outlook',q:'Différence entre CC et CCI ?',a:'<b>CC</b> : copie visible de tous. <b>CCI</b> : copie <b>cachée</b>, les autres destinataires ne la voient pas.'},
+{tag:'Outlook',q:'Pourquoi soigner l’objet d’un mail ?',a:'Pour que le destinataire comprenne le <b>sujet sans ouvrir</b> le mail (et le retrouve facilement).'},
+{tag:'Teams',q:'Quelles fonctions Teams pratique-t-on en séance 1 ?',a:'<b>Créer une équipe</b> et utiliser le <b>canal de discussion</b> (et créer une réunion Teams).'},
+{tag:'Séance',q:'Quelles bibliothèques universitaires faut-il avoir rejointes ?',a:'<b>Vauban</b>, <b>Harvard</b> et <b>Cairn</b>.'}
+];
+const Q=(q,o,a,e)=>({q,o,a,e});
+const S=[
+{name:'Partie 1',desc:'Le cours APTB 1 et son évaluation',q:[
+Q('Quelle part de la note d’APTB 1 représente l’examen final sur table ?',['40 %, dont 30 % Com Orga et 10 % Philo','30 %, réparti à parts égales entre Com Orga et Philo','50 %, dont 40 % Com Orga et 10 % de Projet Voltaire','15 %, uniquement sur les notions vues en Com Orga'],0,'40 % = 30 % Com Orga + 10 % Philo.'),
+Q('La présentation orale Com Orga compte pour :',['5 %, au titre de la note de participation et d’engagement en séance','15 %, moitié note d’équipe et moitié note individuelle','10 %, notée de façon automatique par la plateforme','40 %, sous forme de contrôle sur table en décembre'],1,'15 % : 50 % équipe / 50 % individuel.'),
+Q('Quelle évaluation est corrigée automatiquement ?',['Le CV et le profil LinkedIn rendus au service Career','Le Projet Voltaire','La présentation orale réalisée en équipe en séance 5','Le débat de philosophie noté par l’enseignant'],1,'Voltaire : 10 %, automatique.'),
+Q('La note de participation / engagement (5 %) porte sur :',['La seule présence aux cours, relevée par feuille d’émargement','La livraison des devoirs et la participation en séance','Le nombre de connexions mensuelles à MyCourses','La qualité des slides de la présentation finale'],1,'Devoirs + participation.'),
+Q('Combien de séances compte le coaching Com Orga ?',['3 séances de 2 h 40, avec un e-learning facultatif','5 séances de 1 h 50 + e-learning','2 séances de philosophie suivies d’un débat noté','8 séances de 1 h 30 réparties sur toute l’année'],1,'5 × 1 h 50 + e-learning.'),
+Q('Avant la séance 1, il fallait s’inscrire aux bibliothèques :',['Vauban, Harvard et Cairn','Gallica, JSTOR et la BnF','Cairn, Europresse et Scopus','Harvard, Yale et la BU de Lille'],0,'Vauban, Harvard, Cairn.')]},
+{name:'Partie 2',desc:'Les 7 étapes de la réunion',q:[
+Q('Quelle est la première étape pour organiser une réunion efficace ?',['Réserver la salle et vérifier le matériel','Clarifier l’objectif de la réunion','Envoyer le compte rendu de la réunion précédente','Désigner un maître du temps et un secrétaire'],1,'L’objectif conditionne tout le reste.'),
+Q('« Prioriser les sujets à l’ordre du jour » se fait :',['Avant la réunion','Pendant la réunion, au fil des échanges','Après la réunion, dans le compte rendu','Uniquement lors d’un comité de pilotage'],0,'L’ordre du jour se prépare et s’envoie avant.'),
+Q('Le rôle du secrétaire de séance est de :',['Distribuer la parole et faire avancer l’ordre du jour','Noter les décisions et actions pour le compte rendu','Surveiller la durée consacrée à chaque point','Trancher en cas de désaccord entre participants'],1,'Animateur = parole ; maître du temps = chrono.'),
+Q('Une réunion qui réunit les décideurs pour valider une étape et arbitrer est :',['Un stand-up quotidien','Un comité de pilotage','Un brainstorming de créativité','Une réunion de lancement'],1,'Comité de pilotage.'),
+Q('Le « walking meeting » est :',['Une réunion menée en marchant','Une visioconférence organisée sur Teams','Une réunion d’accueil des nouveaux arrivants','Une réunion tenue debout pendant cinq minutes'],0,'Le stand-up se tient debout.'),
+Q('Face à un désaccord en réunion, la bonne attitude est de :',['Reporter tous les sujets qui fâchent à plus tard','Reformuler et revenir aux faits et à l’objectif','Laisser parler celui qui parle le plus fort','Interrompre la réunion et la reprogrammer'],1,'Reformuler, revenir aux faits, chercher un compromis ou trancher.'),
+Q('Pour conclure une réunion, on récapitule :',['Les décisions et le plan d’action (qui, quoi, quand)','La liste détaillée de toutes les interventions de chaque participant','Uniquement la date de la prochaine réunion','Les points qui n’ont pas pu être abordés'],0,'Décisions + actions.'),
+Q('Quelle action relève de l’APRÈS réunion ?',['Choisir le bon moment, le bon format et la bonne salle de réunion','Diffuser un compte rendu et suivre les actions','Définir les rôles de chaque participant','Limiter le nombre de participants invités'],1,'Compte rendu + suivi.')]},
+{name:'Partie 3',desc:'Outlook et Teams',q:[
+Q('La signature personnelle attendue contient :',['Nom, numéro de groupe, année et campus','Uniquement le prénom et un smiley','Le logo de l’IÉSEG et le numéro de sécurité sociale','La date de naissance et l’adresse personnelle'],0,'N° de groupe, année, campus.'),
+Q('Mettre un destinataire en CCI signifie que :',['Il reçoit le mail sans que les autres le voient','Il est le destinataire principal qui doit agir','Il reçoit une version chiffrée et confidentielle','Il ne peut pas répondre au mail reçu'],0,'Copie carbone invisible.'),
+Q('Un objet de mail significatif permet :',['De comprendre le sujet sans ouvrir le mail','De garantir que le mail ne sera pas classé','D’ajouter automatiquement une pièce jointe','D’envoyer le mail en copie cachée à tous'],0,'Lisibilité et recherche.'),
+Q('En live demo, le 2e étudiant du binôme devait :',['Créer une présentation PowerPoint commune pour la séance suivante','Trouver un créneau commun et planifier une réunion','Rédiger le compte rendu de la séance 1','Envoyer un mail à toute la promotion en CC'],1,'Agenda Outlook : créneau commun + réunion.'),
+Q('Dans Teams, l’exercice consistait à :',['Créer une équipe et utiliser le canal de discussion','Partager son écran pendant une heure de cours','Enregistrer une vidéo de présentation individuelle','Programmer un mail d’absence automatique'],0,'Équipe + canal.')]}
+];
+const FINAL=[
+Q('L’examen final sur table représente :',['15 % de la note, entièrement sur la philosophie','40 % de la note : 30 % Com Orga + 10 % Philo','30 % de la note, entièrement sur la partie Com Orga','25 % de la note, en plus de la note du Projet Voltaire'],1,''),
+Q('Que faut-il faire en premier ?',['Envoyer l’invitation à tous les membres du service','Clarifier l’objectif de la réunion','Préparer la salle et le vidéoprojecteur','Rédiger le compte rendu à l’avance'],1,''),
+Q('Le maître du temps :',['Fait respecter la durée de chaque point','Rédige et diffuse le compte rendu','Choisit les participants de la réunion','Décide seul en cas de désaccord'],0,''),
+Q('Une réunion de lancement de projet s’appelle :',['Un stand-up','Un kick-off','Un comité de pilotage','Une revue de projet'],1,''),
+Q('Pourquoi limiter le nombre de participants ?',['Parce que Teams limite les réunions à six personnes','Pour n’inviter que les personnes utiles','Pour éviter d’avoir à rédiger un compte rendu','Parce que le règlement de l’école l’impose'],1,''),
+Q('Le compte rendu doit surtout contenir :',['Les décisions et le plan d’action','Le texte intégral de chaque intervention','Les impressions personnelles du secrétaire','La liste des personnes non invitées'],0,''),
+Q('Pour envoyer un mail à 40 personnes qui ne se connaissent pas :',['Mettre toutes les adresses en CC','Utiliser le champ CCI','Envoyer 40 fois le même mail sans objet','Mettre toutes les adresses dans le champ À'],1,''),
+Q('Le brainstorming sert à :',['Voter les décisions finales du projet','Produire un maximum d’idées sans les juger','Évaluer individuellement chaque participant','Résumer la réunion précédente'],1,''),
+Q('« Choisir le bon moment » relève :',['De l’avant-réunion','Du pendant, au moment de conclure','De l’après, dans le suivi des actions','Uniquement des réunions en visioconférence'],0,''),
+Q('Le stand-up meeting est :',['Une réunion courte, tenue debout','Une réunion qui se tient en marchant dehors','Un comité qui réunit tous les décideurs','Un atelier de créativité de deux heures'],0,''),
+Q('L’invitation claire mentionne notamment :',['L’objectif, la durée et l’ordre du jour','Seulement l’heure et le lieu de la réunion','Les notes personnelles de l’organisateur','Le compte rendu de la réunion à venir'],0,''),
+Q('La note Career (15 %) évalue :',['Le CV et le profil LinkedIn','Le Projet Voltaire et la régularité','La présentation orale en équipe','La participation aux séances Philo'],0,'')
+];
+window.__SERIES=S.concat([{name:'QCM final',desc:'Toute la séance · '+FINAL.length+' questions',q:FINAL}]);
+window.__SERIES.forEach((s,si)=>s.q.forEach((q,j)=>{const T=(j+si)%q.o.length;if(T===q.a)return;const o=q.o.slice();[o[q.a],o[T]]=[o[T],o[q.a]];q.o=o;q.a=T;}));
+F.qcm=FINAL;
+})();
+
+;return window.FICHE;})();F.ess=ESS["aptb-1"]||null;F.essMeta={"course": "APTB · Com Orga", "label": "Séance 1", "title": "Organiser une réunion efficace"};F.nb=NB["aptb-1"]||null;F.qcmSeries=window.__SERIES;F.mixName="Mélange aléatoire";return F;};
+CH["aptb-2"]=function(){const F=(function(){window.__SC=undefined;window.__TRI=undefined;window.FICHE=undefined;window.__SERIES=undefined;
+window.FICHE={id:'aptb2',
+sections:[
+{id:'obj',title:'1. Objectif de la séance',html:`
+<p>Séance 2 : <mark class="k">Maîtriser Word</mark> — savoir communiquer par écrit en produisant un <b>document professionnel</b>.</p>
+<ul><li><b>Pré-requis</b> : e-learning Word (formation complète ≈ 5 h, ou au minimum les « incontournables »).</li><li><b>Validation des acquis</b> (Wooclap, compte dans le CC) : 10 questions sur la séance 1, une ou plusieurs réponses possibles, <b>20 secondes</b> par question, bonus rapidité.</li><li><b>Live demo (30 min)</b> puis <b>travail individuel (45 min)</b> noté.</li></ul>`},
+{id:'incontournables',title:'2. Les incontournables de Word (e-learning)',html:`
+<div class="tbl"><table><thead><tr><th>Fonction</th><th>À quoi ça sert</th><th>Où la trouver <small>(Complément)</small></th></tr></thead><tbody>
+<tr><td><b>Table des matières</b></td><td>Sommaire automatique, mis à jour d’un clic, à partir des titres</td><td>Références › Table des matières (nécessite des <b>styles Titre 1, Titre 2</b>)</td></tr>
+<tr><td><b>En-tête et pied de page</b></td><td>Texte répété sur chaque page (titre, nom, numéro de page)</td><td>Insertion › En-tête / Pied de page</td></tr>
+<tr><td><b>Index</b></td><td>Liste alphabétique des mots-clés avec leurs pages</td><td>Références › Marquer l’entrée puis Insérer l’index</td></tr>
+<tr><td><b>Table des illustrations</b></td><td>Liste des figures et tableaux (à partir des légendes)</td><td>Références › Insérer une table des illustrations</td></tr>
+<tr><td><b>Insérer une image</b></td><td>Illustrer, avec habillage du texte</td><td>Insertion › Images</td></tr>
+<tr><td><b>Note de bas de page</b></td><td>Source ou précision en bas de page, numérotée automatiquement</td><td>Références › Insérer une note de bas de page</td></tr>
+<tr><td><b>Numéroter les pages à partir de l’introduction</b></td><td>Page de garde et sommaire non numérotés</td><td>Mise en page › Sauts › <b>Saut de section</b>, puis délier l’en-tête (« Lier au précédent ») et démarrer la numérotation à 1</td></tr>
+<tr><td><b>Bibliographie APA</b></td><td>Liste normalisée des sources</td><td>Références › Gérer les sources, style <b>APA</b>, puis Bibliographie</td></tr>
+</tbody></table></div>
+<div class="box plus"><b class="t">Complément</b>La colonne « Où la trouver » vient des menus de Word (versions récentes), pas des diapositives, qui ne donnent que les vidéos.</div>`},
+{id:'checklist',title:'3. La check-list du document professionnel',html:`
+<p>Le travail individuel (45 min, noté en CC) consiste à mettre en forme le document Word de MyCourses en respectant <b>10 critères</b> :</p>
+<ol>
+<li><b>Page de garde</b> avec une image, un titre, ton nom, la date et le logo de l’IÉSEG.</li>
+<li><b>Table des matières automatique</b> : une introduction, <b>2 parties</b> avec <b>2 sous-parties</b> chacune, une conclusion.</li>
+<li><b>En-tête et pied de page avec pagination</b>, pages numérotées <mark class="k">à partir de l’introduction seulement</mark>.</li>
+<li><b>Bibliographie APA</b>.</li>
+<li><b>Police de caractère « professionnelle »</b>.</li>
+<li>Tous les <b>titres en couleur</b>.</li>
+<li>Tous les paragraphes <mark class="k">justifiés</mark> (alignés à droite et à gauche).</li>
+<li><b>Interligne 1,5</b>.</li>
+<li>Une <b>légende automatique</b> pour l’image, le tableau, le graphique ou la capture d’écran.</li>
+<li>Un <mark class="k">saut de page après chaque grande partie</mark>.</li>
+</ol>
+<div class="box retenir"><b class="t">Le rendu</b>Déposer <b>2 fichiers</b> sur MyCourses : un <b>.docx</b> et un <b>.pdf</b>, nommés <mark class="k">Numéro de groupe + NOM + Prénom</mark>.</div>
+<div class="box piege"><b class="t">Pièges</b><ul><li>Une table des matières tapée à la main n’est pas « automatique » : il faut des <b>styles de titres</b>.</li><li>Numéroter à partir de l’introduction exige un <b>saut de section</b>, pas un simple saut de page.</li><li>Justifié ≠ centré : le texte touche les deux marges.</li><li>Une légende « automatique » se fait avec <b>Insérer une légende</b> (numérotation Figure 1, 2…), pas en tapant le texte sous l’image.</li></ul></div>`},
+{id:'apa',title:'4. La bibliographie APA',html:`
+<p>APA (American Psychological Association) est une norme de citation des sources très utilisée en sciences sociales et en gestion. Une vidéo de l’e-learning montre comment l’insérer dans Word (≈ 6 min 42).</p>
+<div class="box plus"><b class="t">Complément</b>Forme type d’un article : <b>Auteur, I. (Année). Titre de l’article. <i>Revue</i>, volume(numéro), pages. https://doi.org/…</b><br>Exemple tiré du support de la séance 3 : Roediger, H. L., &amp; Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. <i>Psychological Science, 17</i>(3), 249–255.<br>Dans le texte : (Roediger &amp; Karpicke, 2006).</div>
+<div class="box retenir"><b class="t">Pour la séance 3</b>E-learning <b>Gestion du temps</b> : « Les différents temps », « Être plus productif que 99 % de la population » et une recherche documentaire sur le <b>time blocking</b>. Quiz de validation des acquis en séance 3.</div>`}
+],
+diagrams:`<div class="dg"><h3>Structure attendue du document</h3><div class="steps">
+<div class="node dark">Page de garde<small>image · titre · nom · date · logo IÉSEG · non numérotée</small></div>
+<div class="node">Table des matières<small>automatique · non numérotée</small></div>
+<div class="node acc">Introduction<small>page 1 (saut de section avant)</small></div>
+<div class="node">Partie 1<small>1.1 · 1.2 · saut de page</small></div>
+<div class="node">Partie 2<small>2.1 · 2.2 · saut de page</small></div>
+<div class="node">Conclusion</div>
+<div class="node">Bibliographie APA</div></div></div>
+<div class="dg"><h3>Mise en forme</h3><div class="cols"><div class="node">Police professionnelle<small>sobre et lisible</small></div><div class="node">Titres en couleur<small>via les styles Titre 1 / Titre 2</small></div><div class="node">Texte justifié<small>aligné sur les deux marges</small></div><div class="node">Interligne 1,5</div><div class="node">Légendes automatiques<small>Figure 1, Tableau 1…</small></div></div></div>
+<div class="dg"><h3>Ce que les styles de titres débloquent</h3><div class="cols"><div class="node acc">Styles Titre 1 / Titre 2</div><div class="node">→ Table des matières automatique</div><div class="node">→ Titres en couleur homogènes</div><div class="node">→ Volet de navigation</div></div><p class="hint">Complément : c’est la base qui rend le reste automatique.</p></div>`,
+extraTabs:[
+{id:'check',label:'Ma check-list',render(p){
+const items=['Page de garde (image, titre, nom, date, logo IÉSEG)','Table des matières automatique (intro, 2 parties × 2 sous-parties, conclusion)','En-tête et pied de page, pagination à partir de l’introduction','Bibliographie APA','Police professionnelle','Tous les titres en couleur','Paragraphes justifiés','Interligne 1,5','Légendes automatiques (image, tableau, graphique, capture)','Saut de page après chaque grande partie','Deux fichiers déposés : .docx et .pdf','Fichiers nommés : n° de groupe + NOM + Prénom'];
+const K='aptb2-check';let st;try{st=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){st=[]}
+const draw=()=>{const n=st.length;p.innerHTML=`<div style="max-width:760px"><p>Coche ce que ton document respecte. Ta liste reste enregistrée sur cet appareil.</p><div class="calc"><p><b>${n} / ${items.length}</b> critères respectés${n===items.length?' : document prêt à déposer ✓':''}</p>${items.map((t,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line)"><input type="checkbox" data-i="${i}" ${st.includes(i)?'checked':''} style="margin-top:3px"> <span>${t}</span></label>`).join('')}<p style="margin-top:10px"><button type="button" class="btn" data-r>Tout décocher</button></p></div></div>`;
+p.querySelectorAll('input').forEach(c=>c.onchange=()=>{const i=+c.dataset.i;st=c.checked?st.concat(i):st.filter(x=>x!==i);try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}draw()});
+p.querySelector('[data-r]').onclick=()=>{st=[];try{localStorage.setItem(K,'[]')}catch(e){}draw()}};draw()}},
+TRI([
+{title:'Quelle fonction Word utiliser ?',cats:['Table des matières','Saut de section','Légende','Note de bas de page','Bibliographie'],items:[
+{t:'Créer un sommaire qui se met à jour tout seul',c:0},{t:'Commencer la numérotation à l’introduction',c:1,w:'Le saut de section permet une pagination différente.'},{t:'Numéroter « Figure 1 » sous un graphique',c:2},{t:'Préciser la source d’une statistique en bas de page',c:3},{t:'Lister toutes les sources au format APA',c:4},{t:'Faire apparaître une liste des figures',c:2,w:'La table des illustrations se construit à partir des légendes.'}]},
+{title:'Conforme à la check-list ?',cats:['Conforme','Non conforme'],items:[
+{t:'Texte aligné sur les deux marges',c:0},{t:'Paragraphes centrés',c:1,w:'Il faut justifier.'},{t:'Interligne simple (1,0)',c:1,w:'Attendu : 1,5.'},{t:'Fichier « G12_DUPONT_Marie.pdf »',c:0},{t:'Fichier « devoir final v3.docx »',c:1,w:'Nom attendu : n° de groupe + NOM + Prénom.'},{t:'Page de garde numérotée « 1 »',c:1,w:'La numérotation commence à l’introduction.'},{t:'Sommaire tapé à la main',c:1,w:'Il doit être automatique.'},{t:'Nouvelle page avant la partie 2',c:0}]}
+],'Exercices de tri')
+]};
+(function(){
+const F=window.FICHE;
+F.flashcards=[
+{tag:'Séance',q:'Quel est l’objectif de la séance 2 ?',a:'Savoir <b>communiquer par écrit</b> en maîtrisant <b>Word</b> (document professionnel).'},
+{tag:'Rendu',q:'Combien de fichiers déposer et sous quels formats ?',a:'<b>2</b> : un <b>Word (.docx)</b> et un <b>PDF</b>.'},
+{tag:'Rendu',q:'Comment nommer les fichiers déposés ?',a:'<b>Numéro de groupe + NOM + Prénom</b>.'},
+{tag:'Check-list',q:'Que doit contenir la page de garde ?',a:'Une <b>image</b>, un <b>titre</b>, ton <b>nom</b>, la <b>date</b>, le <b>logo de l’IÉSEG</b>.'},
+{tag:'Check-list',q:'Structure exigée de la table des matières ?',a:'Automatique : <b>introduction</b>, <b>2 parties</b> avec <b>2 sous-parties</b> chacune, <b>conclusion</b>.'},
+{tag:'Check-list',q:'À partir de quelle page numérote-t-on ?',a:'À partir de l’<b>introduction</b> seulement.'},
+{tag:'Check-list',q:'Quel interligne ?',a:'<b>1,5</b>.'},
+{tag:'Check-list',q:'Quel alignement des paragraphes ?',a:'<b>Justifié</b> : aligné à droite et à gauche.'},
+{tag:'Check-list',q:'Quelle couleur pour les titres ?',a:'Tous les titres <b>en couleur</b>.'},
+{tag:'Check-list',q:'Que mettre après chaque grande partie ?',a:'Un <b>saut de page</b>.'},
+{tag:'Check-list',q:'Quels éléments doivent avoir une légende automatique ?',a:'Image, tableau, graphique et/ou capture d’écran.'},
+{tag:'Check-list',q:'Quelle norme pour la bibliographie ?',a:'<b>APA</b>.'},
+{tag:'Word',q:'De quoi dépend une table des matières automatique ?',a:'Des <b>styles de titres</b> (Titre 1, Titre 2…). <i>Complément</i>'},
+{tag:'Word',q:'Comment ne pas numéroter la page de garde et le sommaire ?',a:'Insérer un <b>saut de section</b> avant l’introduction et démarrer la numérotation à 1. <i>Complément</i>'},
+{tag:'Word',q:'À quoi sert une note de bas de page ?',a:'Donner une <b>source</b> ou une <b>précision</b> en bas de page, numérotée automatiquement.'},
+{tag:'Word',q:'À quoi sert une table des illustrations ?',a:'Lister les <b>figures et tableaux</b>, à partir des <b>légendes</b>.'},
+{tag:'Word',q:'Qu’est-ce qu’un index ?',a:'Une liste <b>alphabétique de mots-clés</b> avec les pages où ils apparaissent.'},
+{tag:'APA',q:'Format APA d’une citation dans le texte ?',a:'(<b>Auteur, année</b>), ex. (Roediger &amp; Karpicke, 2006). <i>Complément</i>'},
+{tag:'Quiz',q:'Format de la validation des acquis de la séance 2 ?',a:'Wooclap, <b>10 questions</b>, une ou plusieurs réponses, <b>20 s</b> par question, bonus rapidité.'},
+{tag:'Séance',q:'Quel e-learning prépare la séance 3 ?',a:'<b>Gestion du temps</b> (Time Management) + recherche sur le <b>time blocking</b>.'}
+];
+const Q=(q,o,a,e)=>({q,o,a,e});
+const S=[
+{name:'Partie 1',desc:'La check-list du document',q:[
+Q('Les pages doivent être numérotées :',['À partir de l’introduction seulement','Dès la page de garde, sans exception','Uniquement sur les pages de la conclusion','Sur les pages impaires de chaque partie'],0,''),
+Q('Quel interligne est exigé ?',['Simple, soit 1,0 pour gagner de la place','1,5','Double, soit 2,0 pour faciliter la lecture','Libre, selon la longueur du document'],1,''),
+Q('Les paragraphes doivent être :',['Centrés au milieu de la page','Justifiés, alignés à droite et à gauche','Alignés à gauche uniquement, en drapeau','Alignés à droite pour les citations'],1,''),
+Q('La table des matières doit comporter :',['Une intro, 2 parties de 2 sous-parties et une conclusion','Trois parties sans introduction ni conclusion, numérotées en chiffres romains','Une partie unique avec cinq sous-parties numérotées','Uniquement les titres des annexes du document'],0,''),
+Q('Que place-t-on après chaque grande partie ?',['Un trait horizontal décoratif','Un saut de page','Une note de bas de page récapitulative','Une table des illustrations partielle'],1,''),
+Q('La page de garde doit contenir :',['Image, titre, nom, date et logo de l’IÉSEG','Uniquement le titre, écrit en très grand','Le sommaire et la première partie','La bibliographie et les remerciements'],0,''),
+Q('Les titres doivent être :',['Soulignés et écrits en majuscules','En couleur','En italique et en police manuscrite','En noir et en taille 8'],1,'')]},
+{name:'Partie 2',desc:'Fonctions Word et rendu',q:[
+Q('Pour une table des matières automatique, il faut d’abord :',['Appliquer les styles de titres (Titre 1, Titre 2)','Taper chaque titre en gras, en couleur et en taille 16 à la main','Insérer un saut de page avant chaque titre','Ajouter une légende sous chaque titre'],0,'Complément : Word construit le sommaire à partir des styles.'),
+Q('Pour démarrer la pagination à l’introduction, on utilise :',['Un saut de section','Une note de bas de page','Un simple retour à la ligne','Une table des illustrations'],0,'Complément.'),
+Q('Les fichiers doivent être nommés :',['Numéro de groupe + NOM + Prénom','Prénom + date de naissance + campus','« Devoir Word » suivi d’un numéro aléatoire','Nom du professeur + numéro de séance'],0,''),
+Q('Combien de fichiers faut-il déposer ?',['Un seul, au format PDF','Deux : un .docx et un .pdf','Trois : .docx, .pdf et .pptx','Un seul, au format Word'],1,''),
+Q('La bibliographie doit suivre la norme :',['MLA','APA','ISO 9001','Chicago'],1,''),
+Q('La table des illustrations se construit à partir :',['Des légendes automatiques','Des en-têtes et pieds de page','Des notes de bas de page','Des styles de paragraphe justifié'],0,''),
+Q('La validation des acquis de la séance 2 comptait :',['10 questions, 20 secondes chacune','20 questions, 40 secondes chacune','5 questions ouvertes à rédiger','30 questions sans limite de temps'],0,'')]}
+];
+const FINAL=[
+Q('Numérotation des pages attendue :',['Depuis l’introduction','Depuis la page de garde','Depuis la table des matières','Aucune numérotation demandée'],0,''),
+Q('Interligne exigé :',['1,0','1,15','1,5','2,0'],2,''),
+Q('Un texte aligné sur les deux marges est :',['Centré','Justifié','Ferré à gauche','Retrait suspendu'],1,''),
+Q('Le sommaire doit être :',['Automatique','Tapé à la main pour plus de liberté','Placé en annexe en fin de document','Remplacé par un index'],0,''),
+Q('Nom correct pour le dépôt :',['G12_DUPONT_Marie','devoir_final_v3','Word_APTB','Marie_le_meilleur'],0,''),
+Q('Pour lister les sources, on insère :',['Une bibliographie APA','Un index alphabétique','Une table des matières','Un en-tête'],0,''),
+Q('Une image du document doit avoir :',['Une légende automatique','Un cadre rouge épais','Une note de bas de page','Un lien hypertexte'],0,''),
+Q('Après chaque grande partie :',['Saut de page','Saut de ligne','Saut de colonne','Rien de particulier'],0,''),
+Q('La page de garde ne contient pas obligatoirement :',['Le logo de l’IÉSEG','La date','La bibliographie','Ton nom'],2,''),
+Q('La fonction qui répète un texte sur chaque page est :',['L’en-tête / pied de page','La note de bas de page','La légende','L’index'],0,''),
+Q('Formats à déposer :',['.docx et .pdf','.pdf seulement','.pptx et .pdf','.txt et .docx'],0,''),
+Q('Les titres doivent être :',['En couleur','En noir','En italique','Soulignés'],0,'')
+];
+window.__SERIES=S.concat([{name:'QCM final',desc:'Toute la séance · '+FINAL.length+' questions',q:FINAL}]);
+window.__SERIES.forEach((s,si)=>s.q.forEach((q,j)=>{const T=(j+si)%q.o.length;if(T===q.a)return;const o=q.o.slice();[o[q.a],o[T]]=[o[T],o[q.a]];q.o=o;q.a=T;}));
+F.qcm=FINAL;
+})();
+
+;return window.FICHE;})();F.ess=ESS["aptb-2"]||null;F.essMeta={"course": "APTB · Com Orga", "label": "Séance 2", "title": "Maîtriser Word"};F.nb=NB["aptb-2"]||null;F.qcmSeries=window.__SERIES;F.mixName="Mélange aléatoire";return F;};
+CH["aptb-3"]=function(){const F=(function(){window.__SC=undefined;window.__TRI=undefined;window.FICHE=undefined;window.__SERIES=undefined;
+window.FICHE={id:'aptb3',
+sections:[
+{id:'intro',title:'1. Apprendre = mémoriser + comprendre',html:`
+<p>Séance 3 : <mark class="k">Apprendre à apprendre</mark>. Trois objectifs : comprendre comment on apprend selon son propre profil, repartir avec une méthode de travail personnalisée, mémoriser durablement et apprendre en profondeur. Le contenu théorique est © Emmanuel Kuster.</p>
+<div class="def"><b>Apprentissage = Mémorisation + Compréhension</b><ul><li><b>Mémoriser</b> = <mark class="k">se tester régulièrement</mark> + <mark class="k">espacer les révisions</mark> dans le temps.</li><li><b>Comprendre</b> = <mark class="k">établir des connexions</mark> entre les éléments d’une même notion, et entre cette notion et d’autres concepts.</li></ul></div>
+<p>Les questions de la discussion d’ouverture : le cycle de Kolb, le profil DIB, pourquoi le bachotage ne suffit pas, pourquoi on oublie.</p>
+<h3>Gérer son temps (e-learning)</h3>
+<p>Vidéos « Les différents temps », « Être plus productif que 99 % de la population » et « Le time blocking ».</p>
+<div class="box plus"><b class="t">Complément</b>Le <b>time blocking</b> consiste à découper son agenda en <b>blocs réservés à une seule tâche</b> (ex. 9 h–10 h 30 : révision Droit ch. 3), au lieu d’une simple liste de tâches. On protège ces blocs comme des rendez-vous.</div>`},
+{id:'comprendre',title:'2. Développer sa compréhension : 3 outils',html:`
+<h3>Outil 1 · Les 9 types de liens</h3>
+<div class="tbl"><table><thead><tr><th>Type de lien</th><th>Description</th><th>Exemple</th></tr></thead><tbody>
+<tr><td>1. <b>Hiérarchique</b></td><td>Classe / sous-classe ; général → spécifique</td><td>Le marketing est une branche de la gestion</td></tr>
+<tr><td>2. <b>Cause → effet</b></td><td>Une chose produit une autre</td><td>Baisse de prix → hausse de la demande</td></tr>
+<tr><td>3. <b>Condition</b></td><td>Nécessaire ou suffisant ?</td><td>Avoir un bon produit ≠ garantir le succès</td></tr>
+<tr><td>4. <b>Comparaison / opposition</b></td><td>Similitudes ou différences importantes</td><td>Coût vs différenciation</td></tr>
+<tr><td>5. <b>Fonctionnel</b></td><td>À quoi sert ce concept ?</td><td>Le tableau de bord sert à piloter la performance</td></tr>
+<tr><td>6. <b>Temporel / séquentiel</b></td><td>Ordre logique ou chronologique</td><td>Étude de marché → segmentation → ciblage</td></tr>
+<tr><td>7. <b>Analogie / métaphore</b></td><td>Comparaison imagée avec un autre domaine</td><td>L’entreprise = un organisme vivant</td></tr>
+<tr><td>8. <b>Partie / tout</b></td><td>Le concept est composé de plusieurs éléments</td><td>Le mix marketing = 4P</td></tr>
+<tr><td>9. <b>Exemple / illustration</b></td><td>Cas concret ou application réelle</td><td>Tesla illustre la différenciation par l’innovation</td></tr>
+</tbody></table></div>
+<p><b>Utilisation</b> : on relie une notion (ex. la <b>segmentation marketing</b>) à d’autres concepts pour multiplier les connexions : hiérarchique (étape du processus marketing), temporel (précède ciblage et positionnement), exemple (jeunes, seniors, pros), fonctionnel (adapter l’offre à chaque segment), comparaison (≠ ciblage : la segmentation <i>découpe</i>, le ciblage <i>choisit</i>).</p>
+<h3>Outil 2 · Reformuler avec ses propres mots</h3>
+<div class="def">Réexpliquer avec ses mots une notion, <b>sans en changer le sens</b>, pour mieux la comprendre, la mémoriser et la transmettre.</div>
+<p>Pourquoi ça marche : <b>traitement profond</b> (comprendre, restructurer), <b>double encodage</b> (une version personnelle = plus de chemins pour retrouver l’info), <b>élaboration sémantique</b> (lien avec ses connaissances).</p>
+<ol class="steps"><li><b>Identifier les mots-clés fondamentaux</b> (ce qu’on ne peut pas enlever).</li><li><b>Reformuler avec contraintes</b> : <mark class="k">pas plus de 3 mots d’origine</mark>.</li><li><b>Vérifier le sens</b> : fidélité, clarté, validité, avec feedback.</li><li><b>Ancrer par une image, une métaphore, une histoire</b> (ex. le glacier qui crée 3 menus : classiques, originaux, vegan).</li></ol>
+<h3>Outil 3 · La méthode Feynman</h3>
+<div class="def">Expliquer un concept avec des <b>mots simples</b>, comme si on l’enseignait à quelqu’un, pour <b>repérer ce qu’on ne comprend pas</b> et clarifier. Popularisée par <b>Richard Feynman</b>, physicien américain, prix Nobel, réputé pour sa pédagogie.</div>
+<ol class="steps"><li>Choisir un concept (ex. l’élasticité prix).</li><li>L’expliquer simplement, de préférence <b>à l’oral</b> (à un autre étudiant, ou en se filmant).</li><li>Repérer ce qui n’est pas clair grâce au <b>feedback</b> → revoir le cours.</li><li>Reformuler avec clarté (exemples, analogies, schéma).</li></ol>`},
+{id:'oubli',title:'3. Pourquoi oublie-t-on ? Lutter contre l’oubli',html:`
+<div class="def"><b>Hermann Ebbinghaus</b> : l’oubli est un mécanisme <b>naturel et rapide</b> (courbe de l’oubli). Réviser, c’est lutter contre l’oubli. La <mark class="k">consolidation</mark> est le travail de renforcement des apprentissages contre l’oubli.</div>
+<h3>L’effet de récupération (testing effect)</h3>
+<p>L’<b>effort de récupération</b> en mémoire (test, récitation) donne de meilleurs résultats que la <b>simple ré-exposition</b> (relecture). Se tester : flashcards, rappel libre, mindmaps. (Roediger &amp; Karpicke, 2006 ; Rowland, 2014 ; Zaromb &amp; Roediger, 2010.)</p>
+<p>L’effet est <b>amplifié par un temps de vérification des réponses</b> : après un contrôle, vérifier plutôt que tourner la page (Butler, Karpicke &amp; Roediger, 2007 ; Butler &amp; Roediger, 2008).</p>
+<h3>L’effet d’espacement</h3>
+<p>Espacer les révisions améliore les performances : c’est la <mark class="k">mémorisation distribuée</mark>. Les révisions concentrées marchent à court terme mais peu à long terme : <b>mieux vaut 4 × 1 h sur 4 jours que 4 h d’affilée la veille</b> (Bahrick, 1979 ; Cepeda et al., 2006). La courbe de l’oubli <b>descend moins vite à chaque nouvelle révision</b> (rappel 24 h, 1 semaine, 1 mois après le cours).</p>
+<h3>L’effet du sommeil</h3>
+<p>Une <b>nuit de sommeil entre 2 révisions</b> augmente la mémorisation. Deux séances avant un contrôle ? <mark class="k">Une la veille au soir, une au réveil</mark> le jour du contrôle (Mazza et al., 2016).</p>`},
+{id:'outils',title:'4. Méthodes et outils de mémorisation',html:`
+<h3>Les flashcards</h3><p>Cartes double face : une <b>question</b> d’un côté, la <b>réponse</b> de l’autre. Quatre types : <b>définition</b>, <b>texte à trous</b> (cloze), <b>vrai / faux</b>, <b>QCM</b>.</p>
+<h3>Quand réviser ?</h3><p>L’idéal : réviser au moment où l’on commence à oublier. Repère empirique : <b>1 jour, 1 semaine, 1 mois, 1 trimestre</b>.</p>
+<h3>La boîte de Leitner</h3><p>Combine <b>espacement</b> et <b>auto-test</b>. Une carte bien sue avance d’une boîte ; une carte ratée <b>revient en boîte 1</b>. Les cartes les mieux sues sont donc de moins en moins révisées.</p>
+<div class="tbl"><table><tbody><tr><td>Boîte 1</td><td>tous les jours</td></tr><tr><td>Boîte 2</td><td>tous les 2 jours</td></tr><tr><td>Boîte 3</td><td>1 fois par semaine</td></tr><tr><td>Boîte 4</td><td>toutes les 2 semaines</td></tr><tr><td>Boîte 5</td><td>1 fois par mois</td></tr></tbody></table></div>
+<h3>Les applications</h3><div class="tbl"><table><thead><tr><th>Appli</th><th>Flashcards</th><th>Répétition espacée</th></tr></thead><tbody><tr><td>Quizlet</td><td>✓</td><td>✗</td></tr><tr><td>Brainscape</td><td>✓</td><td>✓</td></tr><tr><td>Anki / AnkiDroid</td><td>✓</td><td>✓</td></tr></tbody></table></div>
+<div class="box plus"><b class="t">Nuance</b>Le tableau reprend le support ; les fonctions des applis évoluent (Quizlet propose désormais des modes d’apprentissage adaptatifs).</div>
+<h3>La méthode des J</h3><p>Pour bien connaître un cours, il faut <b>5 séances de révision</b>, planifiées à l’avance à des dates de plus en plus espacées. Cours du 15 octobre = <b>J0</b> → révisions à <mark class="k">J+3, J+7, J+15, J+30, J+60</mark>. Le service <b>HipHipHip</b> (Hippocast) l’automatise.</p>
+<h3>Efficacité des méthodes de révision</h3>
+<div class="tbl"><table><thead><tr><th>Efficacité</th><th>Méthodes</th></tr></thead><tbody>
+<tr><td><b>Bonne</b></td><td>Se tester · étaler les révisions dans le temps</td></tr>
+<tr><td><b>Moyenne</b></td><td>Alterner les contenus · élaborer sur les contenus · s’expliquer les contenus</td></tr>
+<tr><td><b>Faible</b></td><td>Résumer · surligner · acronymes mnémotechniques · images mentales · relire plusieurs fois</td></tr>
+</tbody></table></div>
+<div class="box plus"><b class="t">Complément</b>Ce classement correspond à la synthèse de Dunlosky et al. (2013) sur dix techniques d’apprentissage.</div>
+<h3>Conclusion : réviser en 5 étapes</h3>
+<ol class="steps"><li><b>Rappel libre</b> : 5 minutes sans notes.</li><li><b>Lecture intelligente</b> : « Pourquoi ? » et « Qu’est-ce que ça signifie pour moi ? ».</li><li><b>Création d’outils</b> : flashcards, mindmaps.</li><li><b>Prise de recul</b> : faire des liens entre chapitres et cours.</li><li><b>Entraînement</b> : répéter, s’auto-tester.</li></ol>`},
+{id:'profils',title:'5. Activité et annexes : Kolb et DIB',html:`
+<p><b>Quiz Wooclap</b> (CC) : 10 questions, 30 s par question, notes autorisées. <b>Expérimentation active (20 min)</b> : approfondir les <b>16 notions</b> de la séance 1 avec des flashcards (groupes 1 et 3 : 8 cartes = 2 définitions, 2 à trous, 2 vrai/faux, 2 QCM, sous Excel/Sheets) ou une <b>mindmap à trous</b> (groupes 2 et 4, papier).</p>
+<h3>Les styles d’apprentissage de Kolb (1984)</h3>
+<p>Le cycle de l’apprentissage expérientiel a 4 pôles : <b>expérience concrète</b> (EC, ressentir), <b>observation réfléchie</b> (OR, observer), <b>conceptualisation abstraite</b> (CA, penser), <b>expérimentation active</b> (EA, faire).</p>
+<div class="tbl"><table><thead><tr><th>Profil</th><th>Combine</th><th>Traits</th></tr></thead><tbody>
+<tr><td><b>Divergent</b></td><td>EC + OR</td><td>Imaginatif, compréhension, brainstorming, ouverture</td></tr>
+<tr><td><b>Assimilateur</b></td><td>OR + CA</td><td>Planifier, modéliser, théorique, patience</td></tr>
+<tr><td><b>Convergent</b></td><td>CA + EA</td><td>Résolution de problèmes, décision, rationnel</td></tr>
+<tr><td><b>Accommodateur</b></td><td>EA + EC</td><td>Action et résultats, adaptation, exécution, leadership</td></tr>
+</tbody></table></div>
+<p>Exemple du vélo : OR = regarder quelqu’un rouler ; CA = comprendre le dérailleur et les freins ; EC = demander conseil à un expert ; EA = monter dessus et rouler.</p>
+<div class="box plus"><b class="t">Nuance</b>Le support associe « expert advices » à l’expérience concrète ; dans la théorie de Kolb, l’expérience concrète désigne surtout le fait de vivre une situation et de la ressentir.</div>
+<h3>Diversity Ice Breaker (DIB) : profil de communicant</h3>
+<div class="tbl"><table><thead><tr><th>Couleur</th><th>Profil</th></tr></thead><tbody>
+<tr><td><b>Bleu</b></td><td>Analytique, logique, organisé, rationnel : structuré et pragmatique, aime les faits, les chiffres, les objectifs atteignables, attentif aux profits et aux coûts.</td></tr>
+<tr><td><b>Rouge</b></td><td>Attentif, chaleureux, sensible, sociable : centré sur les personnes et les relations, a besoin de considération et de confiance.</td></tr>
+<tr><td><b>Vert</b></td><td>Créatif, inventif, imaginatif : ouvert et innovant, vision globale, a besoin de feedback constructif et de solutions nouvelles.</td></tr>
+</tbody></table></div>
+<p>Objectifs du DIB : mieux se connaître, interagir, faire émerger les préférences, gérer les différences, créer un langage commun.</p>`}
+],
+diagrams:`<div class="dg"><h3>L’équation de l’apprentissage</h3><div class="cols"><div class="node acc">Apprendre</div><div class="node">= Mémoriser<small>se tester + espacer</small></div><div class="node">+ Comprendre<small>faire des liens · reformuler · Feynman</small></div></div></div>
+<div class="dg"><h3>La courbe de l’oubli et les rappels</h3><svg viewBox="0 0 520 220" style="width:100%;max-width:620px" role="img" aria-label="Courbe de l’oubli"><line x1="40" y1="190" x2="500" y2="190" stroke="currentColor" opacity=".4"/><line x1="40" y1="20" x2="40" y2="190" stroke="currentColor" opacity=".4"/><text x="8" y="30" font-size="11" fill="currentColor">100 %</text><text x="440" y="208" font-size="11" fill="currentColor">temps</text>
+<path d="M40 30 C 70 120, 110 160, 500 175" fill="none" stroke="var(--bad)" stroke-width="2.5"/><text x="380" y="168" font-size="11" fill="var(--bad)">sans révision</text>
+<path d="M40 30 C 60 70,80 80,95 85 L95 30 C 130 70,160 80,190 82 L190 30 C 250 55,300 62,330 64 L330 30 C 400 45,450 48,500 50" fill="none" stroke="var(--accent)" stroke-width="2.5"/><text x="400" y="42" font-size="11" fill="var(--accent)">avec rappels espacés</text>
+<g font-size="10" fill="currentColor"><text x="80" y="22">J+1</text><text x="175" y="22">J+7</text><text x="315" y="22">J+30</text></g></svg><p class="hint">Chaque rappel remonte la mémorisation et l’oubli ralentit ensuite (Ebbinghaus).</p></div>
+<div class="dg"><h3>La boîte de Leitner</h3><div class="steps"><div class="node">Boîte 1<small>chaque jour</small></div><div class="node">Boîte 2<small>tous les 2 jours</small></div><div class="node">Boîte 3<small>1×/semaine</small></div><div class="node">Boîte 4<small>toutes les 2 semaines</small></div><div class="node acc">Boîte 5<small>1×/mois</small></div></div><p class="hint">Bonne réponse → boîte suivante. Mauvaise réponse → retour en boîte 1.</p></div>
+<div class="dg"><h3>La méthode des J</h3><div class="steps"><div class="node dark">J0<small>le cours</small></div><div class="node">J+3</div><div class="node">J+7</div><div class="node">J+15</div><div class="node">J+30</div><div class="node acc">J+60</div></div></div>
+<div class="dg"><h3>Le cycle de Kolb</h3><div class="cols"><div class="node">Expérience concrète<small>ressentir</small></div><div class="node">Observation réfléchie<small>observer</small></div><div class="node">Conceptualisation abstraite<small>penser</small></div><div class="node">Expérimentation active<small>faire</small></div></div><div class="cols"><div class="node acc">Divergent<small>EC + OR</small></div><div class="node acc">Assimilateur<small>OR + CA</small></div><div class="node acc">Convergent<small>CA + EA</small></div><div class="node acc">Accommodateur<small>EA + EC</small></div></div></div>
+<div class="dg"><h3>Réviser en 5 étapes</h3><div class="steps"><div class="node">Rappel libre<small>5 min sans notes</small></div><div class="node">Lecture intelligente<small>Pourquoi ? Pour moi ?</small></div><div class="node">Création d’outils<small>flashcards, mindmaps</small></div><div class="node">Prise de recul<small>liens entre cours</small></div><div class="node acc">Entraînement<small>s’auto-tester</small></div></div></div>`,
+extraTabs:[
+{id:'jcalc',label:'Planifier ses J',render(p){
+p.innerHTML=`<div class="calc" style="max-width:720px"><p>Indique la date du cours (J0) : les 5 séances de révision de la méthode des J s’affichent, à copier dans ton agenda Outlook.</p><div class="inputs"><label>Date du cours (J0)<input type="date" id="j0"></label><label>Nom du cours<input type="text" id="jn" value="APTB · Apprendre à apprendre"></label></div><div id="jout"></div></div>`;
+const d0=new Date();p.querySelector('#j0').value=d0.toISOString().slice(0,10);
+const f=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const go=()=>{const v=p.querySelector('#j0').value;if(!v){p.querySelector('#jout').innerHTML='';return}const b=new Date(v+'T12:00:00'),n=p.querySelector('#jn').value.replace(/[<>&]/g,'');
+p.querySelector('#jout').innerHTML='<div class="tbl"><table><thead><tr><th>Séance</th><th>Jour</th><th>Date</th></tr></thead><tbody>'+[3,7,15,30,60].map((k,i)=>{const d=new Date(b);d.setDate(d.getDate()+k);return `<tr><td>Révision ${i+1}</td><td>J+${k}</td><td>${f(d)}</td></tr>`}).join('')+`</tbody></table></div><p class="hint">À chaque séance : rappel libre 5 min, puis flashcards sur « ${n} ».</p>`};
+p.querySelectorAll('input').forEach(i=>i.oninput=go);go()}},
+{id:'leitner',label:'Simulateur Leitner',render(p){
+const F=window.__LEITNER;let box=[5,0,0,0,0],day=1,log=[];
+const per=[1,2,7,14,30];
+const draw=()=>{const due=box.map((n,i)=>day%per[i]===0||i===0?n:0);
+p.innerHTML=`<div class="calc" style="max-width:760px"><p>Tu as 5 cartes. Chaque « jour », révise les boîtes prévues : choisis combien de cartes tu as <b>réussies</b>. Les réussies avancent, les ratées reviennent en boîte 1.</p>
+<div class="cols">${box.map((n,i)=>`<div class="node${i===4?' acc':''}">Boîte ${i+1}<small>${['chaque jour','tous les 2 jours','1×/semaine','toutes les 2 sem.','1×/mois'][i]}</small><b style="font-size:22px">${n}</b>${due[i]?'<small>à réviser aujourd’hui</small>':''}</div>`).join('')}</div>
+<p style="margin-top:10px"><b>Jour ${day}</b>. Cartes à réviser aujourd’hui : <b>${due.reduce((a,b)=>a+b,0)}</b>.</p>
+<div class="inputs"><label>Réussies parmi les cartes à réviser<input type="number" id="ok" min="0" max="${due.reduce((a,b)=>a+b,0)}" value="${due.reduce((a,b)=>a+b,0)}"></label></div>
+<p><button type="button" class="btn" id="nx">Jour suivant →</button> <button type="button" class="btn" id="rz">Recommencer</button></p><p class="hint">${log.slice(-3).join('<br>')}</p></div>`;
+p.querySelector('#nx').onclick=()=>{let ok=Math.max(0,Math.min(+p.querySelector('#ok').value||0,due.reduce((a,b)=>a+b,0)));const nb=box.slice();
+for(let i=4;i>=0;i--){if(!due[i])continue;const take=Math.min(ok,due[i]);ok-=take;nb[i]-=due[i];if(i<4)nb[i+1]+=take;else nb[i]+=take;nb[0]+=due[i]-take;}
+box=nb;log.push('Jour '+day+' : boîtes '+box.join(' · '));day++;draw()};
+p.querySelector('#rz').onclick=()=>{box=[5,0,0,0,0];day=1;log=[];draw()}};draw()}},
+TRI([
+{title:'Quel type de lien ?',cats:['Hiérarchique','Cause → effet','Comparaison','Fonctionnel','Temporel','Analogie','Partie / tout','Exemple'],items:[
+{t:'La comptabilité est une branche de la gestion',c:0},{t:'Une hausse des taux → baisse des crédits',c:1},{t:'La segmentation découpe, le ciblage choisit',c:2},{t:'Le budget sert à prévoir les dépenses',c:3},{t:'Étude de marché → segmentation → ciblage',c:4},{t:'Le cerveau est un muscle qui se muscle',c:5},{t:'Le mix marketing = produit, prix, place, promotion',c:6},{t:'Apple illustre la différenciation par le design',c:7}]},
+{title:'Méthode de révision : efficace ou pas ?',cats:['Bonne','Moyenne','Faible'],items:[
+{t:'Se tester avec des flashcards',c:0},{t:'Étaler les révisions dans le temps',c:0},{t:'Alterner les contenus à réviser',c:1},{t:'S’expliquer les contenus',c:1},{t:'Élaborer sur les contenus',c:1},{t:'Relire plusieurs fois',c:2,w:'Simple ré-exposition : peu efficace.'},{t:'Surligner les passages importants',c:2},{t:'Résumer le cours',c:2},{t:'Utiliser des acronymes mnémotechniques',c:2}]},
+{title:'Quel type de flashcard ?',cats:['Définition','Texte à trous','Vrai / faux','QCM'],items:[
+{t:'Q : Qu’est-ce que le coût d’opportunité ?',c:0},{t:'Q : La capitale de la France est ___.',c:1},{t:'Q : La Grande Muraille se voit de l’espace à l’œil nu.',c:2},{t:'Q : Planète rouge ? a) Vénus b) Mars c) Jupiter',c:3}]},
+{title:'Quel profil de Kolb ?',cats:['Divergent','Assimilateur','Convergent','Accommodateur'],items:[
+{t:'Imaginatif, adore le brainstorming',c:0},{t:'Planifie, modélise, aime la théorie',c:1},{t:'Résout des problèmes et décide',c:2},{t:'Passe à l’action, vise des résultats',c:3}]}
+],'Exercices de tri')
+]};
+(function(){
+const F=window.FICHE;
+F.flashcards=[
+{tag:'Base',q:'Apprentissage = ? + ?',a:'<b>Mémorisation</b> + <b>compréhension</b>.'},
+{tag:'Base',q:'Mémoriser = ?',a:'<b>Se tester régulièrement</b> + <b>espacer les révisions</b>.'},
+{tag:'Base',q:'Comprendre = ?',a:'<b>Établir des connexions</b> : dans une notion et avec d’autres concepts.'},
+{tag:'Liens',q:'Combien de types de liens, et lesquels ?',a:'<b>9</b> : hiérarchique, cause → effet, condition, comparaison/opposition, fonctionnel, temporel/séquentiel, analogie/métaphore, partie/tout, exemple/illustration.'},
+{tag:'Liens',q:'Lien « fonctionnel » : quelle question ?',a:'<b>À quoi sert</b> ce concept ?'},
+{tag:'Liens',q:'Lien « condition » : quelle question ?',a:'Est-ce <b>nécessaire ou suffisant</b> ? (bon produit ≠ succès garanti)'},
+{tag:'Liens',q:'Segmentation vs ciblage ?',a:'La segmentation <b>découpe</b> le marché ; le ciblage <b>choisit</b> un segment.'},
+{tag:'Reformuler',q:'Définition de la reformulation ?',a:'Réexpliquer avec ses mots, <b>sans changer le sens</b>, pour comprendre, mémoriser et transmettre.'},
+{tag:'Reformuler',q:'Les 3 raisons pour lesquelles reformuler marche ?',a:'<b>Traitement profond</b>, <b>double encodage</b>, <b>élaboration sémantique</b>.'},
+{tag:'Reformuler',q:'Les 4 étapes de la reformulation ?',a:'1. Mots-clés · 2. Reformuler avec contraintes · 3. Vérifier le sens · 4. Ancrer par une image/métaphore/histoire.'},
+{tag:'Reformuler',q:'Quelle contrainte à l’étape 2 ?',a:'Ne pas reprendre <b>plus de 3 mots</b> d’origine.'},
+{tag:'Feynman',q:'Qu’est-ce que la méthode Feynman ?',a:'Expliquer un concept avec des <b>mots simples</b>, comme pour l’enseigner, afin de <b>repérer ce qu’on ne comprend pas</b>.'},
+{tag:'Feynman',q:'Qui était Richard Feynman ?',a:'<b>Physicien américain</b>, <b>prix Nobel</b>, célèbre pour sa pédagogie.'},
+{tag:'Feynman',q:'Les 4 étapes de la méthode Feynman ?',a:'Choisir un concept · l’expliquer simplement (à l’oral) · repérer les zones floues (feedback) · reformuler clairement.'},
+{tag:'Oubli',q:'Qui a décrit la courbe de l’oubli ?',a:'<b>Hermann Ebbinghaus</b>.'},
+{tag:'Oubli',q:'Qu’est-ce que la consolidation ?',a:'Le <b>renforcement des apprentissages</b> pour lutter contre l’oubli.'},
+{tag:'Oubli',q:'Qu’est-ce que l’effet de récupération ?',a:'Se <b>tester</b> (récupérer en mémoire) est plus efficace que <b>relire</b>.'},
+{tag:'Oubli',q:'Qu’est-ce qui amplifie l’effet de récupération ?',a:'Un <b>temps de vérification des réponses</b> après le test.'},
+{tag:'Oubli',q:'Effet d’espacement : la règle d’or ?',a:'<b>4 × 1 h sur 4 jours</b> vaut mieux que <b>4 h la veille</b> (mémorisation distribuée).'},
+{tag:'Oubli',q:'Deux séances de révision avant un contrôle : quand ?',a:'<b>La veille au soir</b> et <b>au réveil</b> le jour du contrôle (effet du sommeil).'},
+{tag:'Outils',q:'Les 4 types de flashcards ?',a:'<b>Définition</b>, <b>texte à trous</b>, <b>vrai/faux</b>, <b>QCM</b>.'},
+{tag:'Outils',q:'Repère empirique pour espacer les révisions ?',a:'<b>1 jour, 1 semaine, 1 mois, 1 trimestre</b>.'},
+{tag:'Outils',q:'Boîte de Leitner : rythme des 5 boîtes ?',a:'B1 chaque jour · B2 tous les 2 jours · B3 1×/semaine · B4 toutes les 2 semaines · B5 1×/mois.'},
+{tag:'Outils',q:'Leitner : que devient une carte ratée ?',a:'Elle <b>revient en boîte 1</b>.'},
+{tag:'Outils',q:'Quelle appli du support ne fait pas de répétition espacée ?',a:'<b>Quizlet</b> (Brainscape et Anki en font).'},
+{tag:'Outils',q:'Méthode des J : les dates ?',a:'<b>J+3, J+7, J+15, J+30, J+60</b> (5 séances), J0 = le cours.'},
+{tag:'Outils',q:'Quel service automatise la méthode des J ?',a:'<b>HipHipHip</b> (Hippocast).'},
+{tag:'Efficacité',q:'Les 2 méthodes de révision les plus efficaces ?',a:'<b>Se tester</b> et <b>étaler les révisions</b>.'},
+{tag:'Efficacité',q:'Cite 3 méthodes peu efficaces.',a:'Relire plusieurs fois, surligner, résumer (aussi acronymes, images mentales).'},
+{tag:'Réviser',q:'Les 5 étapes d’une séance de révision ?',a:'Rappel libre (5 min) · lecture intelligente · création d’outils · prise de recul · entraînement.'},
+{tag:'Kolb',q:'Les 4 pôles du cycle de Kolb ?',a:'Expérience concrète, observation réfléchie, conceptualisation abstraite, expérimentation active.'},
+{tag:'Kolb',q:'Les 4 profils de Kolb ?',a:'<b>Divergent</b>, <b>assimilateur</b>, <b>convergent</b>, <b>accommodateur</b>.'},
+{tag:'DIB',q:'Les 3 couleurs du Diversity Ice Breaker ?',a:'<b>Bleu</b> (analytique), <b>rouge</b> (relationnel), <b>vert</b> (créatif).'},
+{tag:'DIB',q:'De quoi a besoin un profil rouge ?',a:'De <b>considération</b> et de <b>confiance</b> ; centré sur les personnes.'}
+];
+const Q=(q,o,a,e)=>({q,o,a,e});
+const S=[
+{name:'Partie 1',desc:'Comprendre : liens, reformulation, Feynman',q:[
+Q('Selon le cours, apprendre c’est :',['Mémoriser et comprendre','Relire et surligner le cours','Résumer puis recopier ses notes','Écouter et prendre des photos'],0,''),
+Q('« Le mix marketing = 4P » est un lien :',['Hiérarchique, de la classe à la sous-classe','Partie / tout','Cause → effet, d’une chose vers une autre','Temporel, selon un ordre chronologique'],1,''),
+Q('« Étude de marché → segmentation → ciblage » est un lien :',['Fonctionnel, qui dit à quoi sert la notion','Temporel / séquentiel','Analogique, par une image d’un autre domaine','Conditionnel, nécessaire ou suffisant'],1,''),
+Q('Lors de la reformulation, on s’interdit de reprendre :',['Plus de 3 mots de la définition d’origine','Le moindre mot de la définition d’origine','Plus de 10 mots de la définition d’origine','Les exemples cités dans le cours'],0,''),
+Q('La méthode Feynman consiste à :',['Expliquer simplement un concept comme pour l’enseigner','Recopier trois fois le cours à la main pour mieux le retenir','Apprendre par cœur la définition académique','Lire le cours à voix haute sans s’arrêter'],0,''),
+Q('« Double encodage » signifie :',['Créer sa propre version, donc plus de chemins vers l’info','Apprendre le même cours dans deux langues différentes en parallèle','Écrire chaque notion deux fois à la main','Réviser deux matières en même temps'],0,''),
+Q('Richard Feynman était :',['Un physicien américain, prix Nobel','Un psychologue allemand du XIXe siècle','Un économiste fondateur du marketing','Un philosophe grec de l’Antiquité'],0,'Ebbinghaus est le psychologue allemand.')]},
+{name:'Partie 2',desc:'L’oubli et comment le combattre',q:[
+Q('La courbe de l’oubli a été décrite par :',['Hermann Ebbinghaus','David Kolb, auteur des styles d’apprentissage','Richard Feynman, physicien et pédagogue','Sebastian Leitner, inventeur de la boîte'],0,''),
+Q('L’effet de récupération montre que :',['Se tester est plus efficace que relire','Relire trois fois vaut mieux que se tester','Surligner aide à mémoriser à long terme','Il faut réviser uniquement la veille'],0,''),
+Q('L’effet de récupération est amplifié par :',['Un temps de vérification des réponses','Le fait de passer vite au test suivant','Le fait de réviser en musique','Des tests sans corrigé disponible'],0,''),
+Q('Selon l’effet d’espacement, il vaut mieux :',['4 × 1 h réparties sur 4 jours','4 h d’affilée la veille du contrôle','8 h d’affilée le week-end précédent','2 h le matin même du contrôle'],0,''),
+Q('Pour deux séances de révision avant un contrôle :',['Une la veille au soir, une au réveil','Les deux la veille, l’une après l’autre','Les deux une semaine avant le contrôle','Une à minuit, une à 4 h du matin'],0,'Effet du sommeil (Mazza et al., 2016).'),
+Q('La consolidation désigne :',['Le renforcement des apprentissages contre l’oubli','L’oubli naturel et rapide des informations après chaque cours','La prise de notes manuscrite en cours','La relecture rapide la veille de l’examen'],0,'')]},
+{name:'Partie 3',desc:'Outils : flashcards, Leitner, méthode des J',q:[
+Q('Dans la boîte de Leitner, une carte ratée :',['Revient en boîte 1','Avance d’une boîte malgré l’erreur','Reste dans la même boîte jusqu’au mois suivant','Est définitivement retirée du jeu'],0,''),
+Q('La boîte 3 de Leitner se révise :',['Une fois par semaine','Tous les jours','Tous les deux jours','Une fois par mois'],0,''),
+Q('Méthode des J : quelles dates après J0 ?',['J+3, J+7, J+15, J+30, J+60','J+1, J+2, J+3, J+4, J+5','J+7, J+14, J+21, J+28, J+35','J+10, J+20, J+30, J+40, J+50'],0,''),
+Q('Selon le support, quelle appli ne fait pas de répétition espacée ?',['Quizlet','Brainscape','Anki','AnkiDroid'],0,''),
+Q('Quelle méthode de révision est classée « faible » ?',['Relire plusieurs fois','Se tester régulièrement','Étaler les révisions dans le temps','S’expliquer les contenus'],0,''),
+Q('« S’expliquer les contenus » est classé :',['Moyen','Bon','Faible','Hors classement'],0,''),
+Q('La première étape d’une séance de révision est :',['Un rappel libre de 5 minutes sans notes','La relecture complète et attentive du cours depuis le début','Le surlignage des mots-clés','La création des flashcards'],0,'')]},
+{name:'Partie 4',desc:'Profils : Kolb et DIB',q:[
+Q('Le profil « assimilateur » de Kolb combine :',['Observation réfléchie et conceptualisation abstraite','Expérience concrète et expérimentation active','Conceptualisation abstraite et expérimentation active','Expérience concrète et observation réfléchie'],0,''),
+Q('Le profil tourné vers l’action et les résultats est :',['L’accommodateur','Le divergent, imaginatif et ouvert','L’assimilateur, qui planifie et modélise','Le convergent, qui raisonne et décide'],0,''),
+Q('Dans le DIB, le profil bleu est :',['Analytique, logique, organisé','Chaleureux, sociable, sensible','Créatif, inventif, imaginatif','Sportif, compétitif, impatient'],0,''),
+Q('Le profil vert a besoin :',['De feedback constructif et de solutions innovantes','De chiffres, de faits et de coûts détaillés pour chaque décision','De considération et de confiance avant tout','De règles strictes et de procédures fixes'],0,''),
+Q('Le cycle de Kolb date de :',['1984','1885','2006','1950'],0,'')]}
+];
+const FINAL=[
+Q('Mémoriser, c’est :',['Se tester et espacer les révisions','Relire et surligner chaque chapitre plusieurs fois','Recopier le cours','Résumer chaque chapitre'],0,''),
+Q('« L’entreprise est un organisme vivant » : lien',['D’analogie / métaphore','Hiérarchique (classe / sous-classe)','Partie / tout','Cause → effet (une chose en produit une autre)'],0,''),
+Q('Étape 3 de la reformulation :',['Vérifier le sens','Identifier les mots-clés','Ancrer par une image','Recopier la définition'],0,''),
+Q('L’oubli est, selon Ebbinghaus :',['Naturel et rapide','Rare et lent','Évitable sans réviser','Lié au manque de sommeil seul'],0,''),
+Q('Mieux que relire :',['Se tester','Surligner','Résumer','Relire plus lentement'],0,''),
+Q('Mémorisation distribuée = ',['Espacer les révisions','Réviser en groupe','Partager ses fiches','Réviser plusieurs matières'],0,''),
+Q('Boîte 5 de Leitner :',['1 fois par mois','Tous les jours','Tous les 2 jours','1 fois par semaine'],0,''),
+Q('Combien de séances dans la méthode des J ?',['5','3','7','10'],0,''),
+Q('Méthode de révision « bonne » :',['Étaler les révisions','Surligner les passages importants','Images mentales','Acronymes mnémotechniques'],0,''),
+Q('La méthode Feynman sert surtout à :',['Repérer ce qu’on ne comprend pas','Mémoriser des dates et des listes par cœur','Écrire plus vite','Organiser son agenda'],0,''),
+Q('Le DIB est un outil de :',['Profil de communicant','Gestion du temps et des priorités','Prise de notes','Bibliographie au format APA'],0,''),
+Q('Le profil divergent combine :',['Expérience concrète et observation réfléchie','Conceptualisation abstraite et expérimentation active','Action et expérience','Observation et abstraction'],0,''),
+Q('Le time blocking consiste à :',['Réserver des blocs d’agenda à une tâche','Bloquer son téléphone pendant toute la journée','Travailler sans pause','Faire plusieurs tâches à la fois'],0,'Complément.'),
+Q('Repère empirique d’espacement :',['1 jour, 1 semaine, 1 mois, 1 trimestre','1 heure, 2 heures puis 3 heures après le cours','Chaque lundi','La veille seulement'],0,''),
+Q('« Qu’est-ce que ça signifie pour moi ? » relève de :',['La lecture intelligente','Le rappel libre de 5 minutes sans notes','L’entraînement','La prise de recul'],0,'')
+];
+window.__SERIES=S.concat([{name:'QCM final',desc:'Toute la séance · '+FINAL.length+' questions',q:FINAL}]);
+window.__SERIES.forEach((s,si)=>s.q.forEach((q,j)=>{const T=(j+si)%q.o.length;if(T===q.a)return;const o=q.o.slice();[o[q.a],o[T]]=[o[T],o[q.a]];q.o=o;q.a=T;}));
+F.qcm=FINAL;
+})();
+
+;return window.FICHE;})();F.ess=ESS["aptb-3"]||null;F.essMeta={"course": "APTB · Com Orga", "label": "Séance 3", "title": "Apprendre à apprendre"};F.nb=NB["aptb-3"]||null;F.qcmSeries=window.__SERIES;F.mixName="Mélange aléatoire";return F;};
+CH["aptb-4"]=function(){const F=(function(){window.__SC=undefined;window.__TRI=undefined;window.FICHE=undefined;window.__SERIES=undefined;
+window.FICHE={id:'aptb4',
+sections:[
+{id:'obj',title:'1. Objectif de la séance',html:`
+<p>Séance 4 : <mark class="k">Construire un support de présentation orale</mark> — réaliser en équipe une présentation orale efficace.</p>
+<ul><li><b>Pré-requis</b> : vidéos « Présentation orale » (MyCourses) et révision d’« Apprendre à apprendre ».</li><li><b>Rappel libre</b> de la séance 3, puis <b>validation des acquis</b> Wooclap (CC) : <b>20 questions</b>, une ou plusieurs réponses, <b>40 secondes</b> par question, bonus rapidité.</li><li><b>Exemples à voir</b> : Pierre Faury (concours d’éloquence), Marc Bonnant (finale 2018), Édouard Baer (Cannes), Blanche Gardin, Steve Jobs (Stanford), Emmanuel Faber.</li></ul>`},
+{id:'slide',title:'2. Réaliser une bonne diapositive : la méthode 1664',html:`
+<div class="def"><b>Méthode 1664</b><ul><li><b>1</b> idée par slide, résumée dans un <b>titre significatif et concis</b> ;</li><li><b>6</b> points maximum ;</li><li><b>6</b> mots par point maximum ;</li><li><b>4</b> images, graphiques ou tableaux qui <b>portent le discours</b>.</li></ul></div>
+<h3>Quelques règles</h3>
+<ul><li>Noter <b>tous les chiffres, dates et noms</b> sur les diapositives.</li><li><b>Numéroter</b> les diapositives et <b>signer</b> chaque slide de l’auteur (©).</li><li>Utiliser le <mark class="k">mode masque</mark> pour gagner du temps (mise en page commune à toutes les slides).</li></ul>
+<div class="box plus"><b class="t">Nuance</b>« 4 images » se lit comme un plafond : le visuel doit porter le discours, pas le décorer. Une slide peut n’en avoir qu’une.</div>`},
+{id:'diaporama',title:'3. Construire un diaporama efficace',html:`
+<h3>Introduction : le support au service du discours</h3>
+<ul><li><b>L’accroche</b> : un chiffre, une citation, un trait d’humour, une anecdote actuelle, une question, un problème non résolu et frustrant.</li><li><b>Le contexte</b> qui justifie la <b>problématique</b> à laquelle la présentation répond.</li><li><b>Le plan</b> : il permet à l’auditoire de suivre le raisonnement.</li><li><b>Alterner images et textes</b> (le juste équilibre).</li></ul>
+<h3>Développement</h3>
+<ul><li>Aider l’auditoire à suivre : <b>sommaires réguliers</b>, parties et sous-parties imbriquées et structurées.</li><li>Garder un bon <b>équilibre</b> entre nombre de slides et nombre de parties.</li><li>Durée : compter <mark class="k">2 minutes par diapositive maximum</mark> pour garder le rythme.</li></ul>
+<h3>Conclusion</h3><p>La <b>synthèse</b> de ce qui a été « raconté », qui <b>termine de convaincre</b> l’auditoire.</p>`},
+{id:'eloquence',title:'4. Éloquence et attention',html:`
+<div class="tbl"><table><thead><tr><th>L’éloquence sur le fond</th><th>L’éloquence sur la forme</th></tr></thead><tbody><tr><td>La <b>préparation</b>, la <b>répétition</b> en amont, le <b>choix des mots</b>.</td><td>La <b>voix</b>, le <b>ton</b>, l’enthousiasme, l’énergie, le sourire, le <b>non-verbal</b>, la tenue, le <b>rythme</b>, les <b>silences</b>.</td></tr></tbody></table></div>
+<h3>Capter et conserver l’attention</h3>
+<ul><li>Soigner l’<b>introduction</b> et la <b>conclusion</b>.</li><li><b>Impliquer l’auditoire</b> en lui donnant la parole.</li><li><b>Tester</b> (sondage, question à la salle).</li><li><b>Varier les supports</b> : draw my life, vidéos, témoignages…</li></ul>
+<h3>Le storytelling (partie 2, sans slides)</h3>
+<p>Les apports sur le storytelling sont donnés à l’oral : reporte tes notes ici.</p>
+<div class="box plus"><b class="t">Complément</b>Structure classique d’une histoire (schéma narratif) : <b>situation initiale</b> → <b>élément perturbateur</b> → <b>péripéties</b> → <b>résolution</b> → <b>situation finale</b>. Pour une présentation : un <b>héros</b> auquel l’auditoire s’identifie, un <b>problème</b>, une <b>transformation</b>, une <b>morale</b> qui sert le message. Le storytelling crée de l’<b>émotion</b> et rend le message mémorable.</div>`},
+{id:'brief',title:'5. Brief de la présentation de la séance 5',html:`
+<ul><li><b>7 minutes maximum par équipe</b>. Travail réflexif et collectif : restituer les apprentissages d’APTB (Philo, Orga et Com).</li><li><b>Contenu</b> : introduire et conclure avec panache ; comment chercher des informations fiables et pertinentes ; comment organiser une bonne réunion ; comment être efficace dans son apprentissage ; comment bien s’organiser (hiérarchiser les tâches, agenda, mails, Teams) ; comment présenter efficacement ses idées à l’écrit (Word) et à l’oral (slides et parole).</li><li><b>Ton</b> : humoristique et instructif + émotion + storytelling. <b>Tout le monde doit parler.</b></li><li>Le jour J, chaque étudiant·e <mark class="k">tire au sort</mark> la partie qu’il ou elle présente : il faut donc maîtriser <b>toutes</b> les parties. Bonus individuel pour les volontaires de l’intro et de la conclusion.</li><li>Fin de séance : s’organiser en équipe, lister et répartir les tâches, réfléchir au ton, au fil rouge, au storytelling. Bonus « <b>BEST SPEAKER</b> » élu par la classe en séance 5.</li></ul>
+<p>Rappel : la présentation orale compte pour <b>15 %</b> (50 % note d’équipe, 50 % note individuelle).</p>`}
+],
+diagrams:`<div class="dg"><h3>La méthode 1664</h3><div class="cols"><div class="node acc"><b style="font-size:26px">1</b><small>idée par slide, dans un titre concis</small></div><div class="node"><b style="font-size:26px">6</b><small>points maximum</small></div><div class="node"><b style="font-size:26px">6</b><small>mots par point maximum</small></div><div class="node"><b style="font-size:26px">4</b><small>visuels qui portent le discours</small></div></div></div>
+<div class="dg"><h3>L’architecture du diaporama</h3><div class="steps"><div class="node dark">Intro<small>accroche · contexte → problématique · plan</small></div><div class="node">Développement<small>parties et sous-parties · sommaires réguliers · ≤ 2 min/slide</small></div><div class="node acc">Conclusion<small>synthèse qui emporte la conviction</small></div></div></div>
+<div class="dg"><h3>6 façons d’accrocher</h3><div class="cols"><div class="node">Un chiffre</div><div class="node">Une citation</div><div class="node">Un trait d’humour</div><div class="node">Une anecdote actuelle</div><div class="node">Une question</div><div class="node">Un problème non résolu et frustrant</div></div></div>
+<div class="dg"><h3>L’éloquence</h3><div class="cols"><div class="node acc">Fond<small>préparation · répétition · choix des mots</small></div><div class="node">Forme<small>voix · ton · énergie · sourire · non-verbal · tenue · rythme · silences</small></div></div></div>
+<div class="dg"><h3>Schéma narratif (Complément)</h3><div class="steps"><div class="node">Situation initiale</div><div class="node">Élément perturbateur</div><div class="node">Péripéties</div><div class="node">Résolution</div><div class="node acc">Situation finale</div></div></div>`,
+extraTabs:[
+{id:'slidecheck',label:'Test 1664 de ma slide',render(p){
+p.innerHTML=`<div class="calc" style="max-width:760px"><p>Décris ta slide : le test vérifie la règle 1664 et la durée de ta présentation.</p><div class="inputs">
+<label>Nombre d’idées sur la slide<input type="number" id="i" min="0" value="1"></label>
+<label>Nombre de points (puces)<input type="number" id="pt" min="0" value="5"></label>
+<label>Mots dans le point le plus long<input type="number" id="w" min="0" value="8"></label>
+<label>Images, graphiques, tableaux<input type="number" id="im" min="0" value="1"></label>
+<label>Nombre de slides de la présentation<input type="number" id="ns" min="0" value="6"></label>
+<label>Temps disponible (min)<input type="number" id="t" min="0" value="7"></label></div><div id="out"></div></div>`;
+const v=id=>Math.max(0,parseFloat(p.querySelector('#'+id).value)||0);
+const go=()=>{const r=[[v('i')===1,'1 idée par slide',v('i')===1?'OK':'Une seule idée, résumée dans le titre.'],[v('pt')<=6,'6 points maximum',v('pt')<=6?'OK':'Trop de points : coupe ou divise la slide.'],[v('w')<=6,'6 mots par point',v('w')<=6?'OK':'Raccourcis : '+v('w')+' mots, 6 maximum.'],[v('im')<=4&&v('im')>=1,'4 visuels maximum qui portent le discours',v('im')<1?'Aucun visuel : ajoute une image, un graphique ou un tableau.':v('im')<=4?'OK':'Trop de visuels.']];
+const need=v('ns')*2,okT=need<=v('t')||v('ns')===0;
+p.querySelector('#out').innerHTML='<div class="tbl"><table><tbody>'+r.map(x=>`<tr><td>${x[0]?'✓':'✗'}</td><td><b>${x[1]}</b></td><td>${x[2]}</td></tr>`).join('')+`</tbody></table></div><p>${r.every(x=>x[0])?'<b>Slide conforme à la méthode 1664.</b>':'<b>À retravailler</b> avant la présentation.'}</p><p>Durée : à 2 min par slide maximum, ${v('ns')} slides peuvent occuper jusqu’à <b>${need} min</b> pour ${v('t')} min disponibles. ${okT?'Le rythme tient.':'Vise plutôt '+Math.max(1,Math.floor(v('t')/1.5))+' slides environ, ou un passage plus rapide par slide.'}</p>`};
+p.querySelectorAll('input').forEach(i=>i.oninput=go);go()}},
+TRI([
+{title:'Fond ou forme de l’éloquence ?',cats:['Fond','Forme'],items:[
+{t:'Répéter sa présentation la veille',c:0},{t:'Choisir des mots précis',c:0},{t:'Préparer son intervention',c:0},{t:'Le ton et l’enthousiasme',c:1},{t:'Les silences',c:1},{t:'Le sourire et le non-verbal',c:1},{t:'La tenue',c:1},{t:'Le rythme',c:1}]},
+{title:'Intro, développement ou conclusion ?',cats:['Introduction','Développement','Conclusion'],items:[
+{t:'L’accroche par une question',c:0},{t:'Le plan annoncé',c:0},{t:'Le contexte qui justifie la problématique',c:0},{t:'Des sommaires réguliers',c:1},{t:'Des parties et sous-parties imbriquées',c:1},{t:'La synthèse qui emporte la conviction',c:2}]},
+{title:'Règle respectée ?',cats:['Respectée','Non respectée'],items:[
+{t:'Slide avec un titre qui résume l’idée',c:0},{t:'9 puces de texte sur une slide',c:1,w:'6 points maximum.'},{t:'Slides numérotées et signées ©',c:0},{t:'15 slides pour 7 minutes',c:1,w:'7 min ÷ 2 min = ≈ 3–4 slides au rythme maximal ; 15 slides imposent un défilé trop rapide.'},{t:'Les chiffres clés écrits sur la slide',c:0},{t:'Mise en page refaite à la main sur chaque slide',c:1,w:'Utiliser le mode masque.'}]}
+],'Exercices de tri')
+]};
+(function(){
+const F=window.FICHE;
+F.flashcards=[
+{tag:'1664',q:'Que signifie la méthode 1664 ?',a:'<b>1</b> idée par slide · <b>6</b> points max · <b>6</b> mots par point max · <b>4</b> visuels qui portent le discours.'},
+{tag:'1664',q:'Où résumer l’idée de la slide ?',a:'Dans un <b>titre significatif et concis</b>.'},
+{tag:'Règles',q:'Que faut-il toujours écrire sur les slides ?',a:'Tous les <b>chiffres</b>, <b>dates</b> et <b>noms</b>.'},
+{tag:'Règles',q:'Numérotation et signature des slides ?',a:'<b>Numéroter</b> chaque slide et la <b>signer</b> de l’auteur (©).'},
+{tag:'Règles',q:'À quoi sert le mode masque ?',a:'À <b>gagner du temps</b> : une mise en page commune appliquée à toutes les slides.'},
+{tag:'Intro',q:'Les 6 types d’accroche ?',a:'Un chiffre, une citation, un trait d’humour, une anecdote actuelle, une question, un problème non résolu et frustrant.'},
+{tag:'Intro',q:'Que contient l’introduction après l’accroche ?',a:'Le <b>contexte</b> qui justifie la <b>problématique</b>, puis le <b>plan</b>.'},
+{tag:'Intro',q:'À quoi sert le plan ?',a:'À permettre à l’auditoire de <b>suivre le raisonnement</b>.'},
+{tag:'Développement',q:'Comment aider l’auditoire à suivre ?',a:'<b>Sommaires réguliers</b>, parties et sous-parties imbriquées et structurées.'},
+{tag:'Développement',q:'Combien de temps par diapositive ?',a:'<b>2 minutes maximum</b>, pour garder le rythme.'},
+{tag:'Conclusion',q:'Rôle de la conclusion ?',a:'<b>Synthétiser</b> ce qui a été raconté et <b>terminer de convaincre</b>.'},
+{tag:'Éloquence',q:'L’éloquence sur le fond ?',a:'<b>Préparation</b>, <b>répétition</b> en amont, <b>choix des mots</b>.'},
+{tag:'Éloquence',q:'L’éloquence sur la forme ?',a:'Voix, ton, enthousiasme, énergie, sourire, non-verbal, tenue, rythme, silences.'},
+{tag:'Attention',q:'4 moyens de capter et garder l’attention ?',a:'Soigner intro et conclusion · impliquer l’auditoire · tester · varier les supports (draw my life, vidéos, témoignages).'},
+{tag:'Storytelling',q:'Les 5 étapes du schéma narratif ?',a:'Situation initiale → élément perturbateur → péripéties → résolution → situation finale. <i>Complément</i>'},
+{tag:'Brief',q:'Durée de la présentation de la séance 5 ?',a:'<b>7 minutes maximum</b> par équipe.'},
+{tag:'Brief',q:'Quel ton pour la présentation ?',a:'<b>Humoristique et instructif</b> + émotion + storytelling.'},
+{tag:'Brief',q:'Comment est attribuée la partie de chacun ?',a:'Par <b>tirage au sort</b> le jour J : il faut maîtriser toutes les parties.'},
+{tag:'Brief',q:'Quels thèmes la présentation doit-elle couvrir ?',a:'Infos fiables, réunion efficace, apprentissage efficace, organisation (tâches, agenda, mails, Teams), présenter à l’écrit et à l’oral ; + intro et conclusion.'},
+{tag:'Quiz',q:'Format du quiz de la séance 4 ?',a:'Wooclap, <b>20 questions</b>, <b>40 s</b> par question, une ou plusieurs réponses.'}
+];
+const Q=(q,o,a,e)=>({q,o,a,e});
+const S=[
+{name:'Partie 1',desc:'La slide et le diaporama',q:[
+Q('Dans la méthode 1664, le « 1 » signifie :',['Une idée par slide, résumée dans le titre','Une seule slide par minute de présentation','Un seul visuel par slide, jamais plus','Une seule police de caractère par diaporama'],0,''),
+Q('Combien de mots par point au maximum ?',['4','6','10','12'],1,''),
+Q('Le « 4 » de 1664 désigne :',['4 images, graphiques ou tableaux qui portent le discours','4 couleurs maximum sur l’ensemble du diaporama, titres compris','4 parties obligatoires dans chaque présentation','4 minutes maximum consacrées à chaque slide'],0,''),
+Q('Le mode masque sert à :',['Gagner du temps avec une mise en page commune','Cacher certaines slides pendant la présentation','Ajouter des animations entre les slides','Protéger le fichier par un mot de passe'],0,''),
+Q('Combien de temps compter par diapositive au maximum ?',['30 secondes','2 minutes','5 minutes','10 minutes'],1,''),
+Q('Que contient l’introduction d’une présentation ?',['Accroche, contexte et problématique, plan','Uniquement le titre et les noms des orateurs','La synthèse finale de tous les arguments','Les sources et la bibliographie complète'],0,''),
+Q('Pour aider l’auditoire à suivre le développement :',['Des sommaires réguliers et une structure imbriquée','Le plus grand nombre de slides possible, chacune très chargée','Un texte complet à lire sur chaque slide','Aucun titre, pour garder l’effet de surprise'],0,'')]},
+{name:'Partie 2',desc:'Éloquence, attention, brief',q:[
+Q('Le choix des mots relève de l’éloquence :',['Sur le fond','Sur la forme, comme la voix et le ton','Uniquement non verbale','Propre aux slides'],0,''),
+Q('Les silences relèvent de l’éloquence :',['Sur la forme','Sur le fond, comme la préparation','Écrite, sur les diapositives','D’aucune catégorie du cours'],0,''),
+Q('Pour capter et conserver l’attention, le cours propose de :',['Impliquer l’auditoire et varier les supports','Lire ses notes sans lever les yeux','Parler le plus vite possible pour finir à l’heure','Éviter toute question de la salle'],0,''),
+Q('La présentation de la séance 5 dure :',['7 minutes maximum par équipe','15 minutes par étudiant','3 minutes par équipe','30 minutes par groupe de TD'],0,''),
+Q('Le jour J, la partie de chaque étudiant est :',['Tirée au sort','Choisie librement par l’étudiant','Imposée par le chef d’équipe','Désignée par le professeur la veille'],0,''),
+Q('Le ton attendu pour la présentation est :',['Humoristique et instructif, avec émotion et storytelling','Strictement académique et sans humour','Uniquement émotionnel, sans aucun contenu instructif ni humour','Neutre, comme une lecture de rapport'],0,''),
+Q('Le storytelling a été présenté :',['À l’oral, sans slide','Sur 20 slides détaillées','Uniquement dans l’e-learning','Dans le brief écrit seulement'],0,'')]}
+];
+const FINAL=[
+Q('1664 = ',['1 idée, 6 points, 6 mots, 4 visuels','1 slide, 6 minutes, 6 parties, 4 orateurs','1 titre, 6 couleurs, 6 polices, 4 animations','1 plan, 6 slides, 6 sources, 4 vidéos'],0,''),
+Q('On note sur les slides :',['Les chiffres, dates et noms','Le texte intégral du discours','Uniquement des images','Rien, tout se dit à l’oral'],0,''),
+Q('Une accroche peut être :',['Une anecdote actuelle','Le plan détaillé','La bibliographie','Le remerciement final'],0,''),
+Q('Le plan sert à :',['Suivre le raisonnement','Remplir une slide vide au début','Présenter l’équipe','Conclure la présentation sur une note forte'],0,''),
+Q('Une présentation de 8 slides au rythme maximal dure environ :',['16 minutes','4 minutes','8 minutes','30 minutes'],0,'2 min/slide.'),
+Q('La conclusion :',['Synthétise et termine de convaincre','Introduit un nouveau sujet pour relancer le débat','Liste les sources uniquement','Est facultative'],0,''),
+Q('Éloquence de forme :',['La voix et le rythme','La préparation','La répétition','Le choix des mots'],0,''),
+Q('« Draw my life » est un exemple de :',['Support varié pour capter l’attention','Accroche chiffrée en ouverture de présentation','Règle du mode masque','Plan détaillé'],0,''),
+Q('Chaque slide doit être :',['Numérotée et signée ©','En noir et blanc, sans aucune image','Sans titre','Animée'],0,''),
+Q('Dans la présentation de la séance 5 :',['Tout le monde doit parler','Seul le meilleur orateur parle','Le professeur présente','On lit un texte écrit'],0,''),
+Q('La présentation orale compte pour :',['15 % de la note','40 % de la note','5 % de la note','10 % de la note'],0,''),
+Q('Le point de départ du schéma narratif est :',['La situation initiale','La résolution du problème du héros','Les péripéties','La morale'],0,'Complément.')
+];
+window.__SERIES=S.concat([{name:'QCM final',desc:'Toute la séance · '+FINAL.length+' questions',q:FINAL}]);
+window.__SERIES.forEach((s,si)=>s.q.forEach((q,j)=>{const T=(j+si)%q.o.length;if(T===q.a)return;const o=q.o.slice();[o[q.a],o[T]]=[o[T],o[q.a]];q.o=o;q.a=T;}));
+F.qcm=FINAL;
+})();
+
+;return window.FICHE;})();F.ess=ESS["aptb-4"]||null;F.essMeta={"course": "APTB · Com Orga", "label": "Séance 4", "title": "Construire un support de présentation orale"};F.nb=NB["aptb-4"]||null;F.qcmSeries=window.__SERIES;F.mixName="Mélange aléatoire";return F;};
+CH["aptb-5"]=function(){const F=(function(){window.__SC=undefined;window.__TRI=undefined;window.FICHE=undefined;window.__SERIES=undefined;
+window.FICHE={id:'aptb5',
+sections:[
+{id:'obj',title:'1. Objectif de la séance',html:`
+<p>Séance 5 : <mark class="k">Présenter avec concision et éloquence</mark>, <b>faire un feedback construit et argumenté</b>, et préparer l’examen final (end-terms).</p>
+<div class="box piege"><b class="t">Correction du support</b>La diapositive de titre indique « Séance #4 » : il s’agit bien de la <b>séance 5</b> (la séance 4 portait sur la construction du support).</div>
+<p><b>Pré-requis</b> : avoir préparé l’intervention orale en équipe.</p>`},
+{id:'voltaire',title:'2. Dernière ligne droite : le Projet Voltaire',html:`
+<p>Objectif : ajouter l’<b>orthographe</b> à ses compétences académiques et professionnelles.</p>
+<ul><li>Le Projet Voltaire compte pour <mark class="k">10 % de la moyenne d’APTB 1</mark>.</li><li>Note composée de deux éléments : une <b>note de régularité</b> des entraînements (calculée automatiquement par la plateforme) et une <b>note d’examen final</b> passé avec les end-terms en <b>décembre</b>.</li></ul>`},
+{id:'presentation',title:'3. La présentation orale et ses critères',html:`
+<p><b>7 minutes par groupe</b>. Chaque étudiant tire au sort la partie qu’il présente.</p>
+<div class="tbl"><table><thead><tr><th>Critère</th><th>Points</th><th>Ce qui est évalué</th></tr></thead><tbody>
+<tr><td><b>Fond</b></td><td>10</td><td>Les <b>5 thèmes</b> ont été traités correctement.</td></tr>
+<tr><td><b>Forme</b></td><td>10</td><td><b>Fun</b>, <b>concision</b>, <b>articulation</b>, <b>rythme</b>, <b>clarté</b>, <b>lisibilité</b> et <b>esthétique</b> des diapositives.</td></tr>
+</tbody></table></div>
+<p>Les 5 thèmes (brief de la séance 4) : informations fiables et pertinentes · organiser une bonne réunion · être efficace dans son apprentissage · bien s’organiser (tâches, agenda, mails, Teams) · présenter ses idées à l’écrit (Word) et à l’oral (slides et parole). Plus une introduction et une conclusion « avec panache ».</p>
+<h3>Le vote BEST élocuteur·rice</h3><p>La classe élit son meilleur orateur (point bonus) selon : <b>diction</b>, <b>vocabulaire</b>, <b>intonation</b>, <b>mouvement</b>, <b>enthousiasme</b>, <b>humour</b>.</p>`},
+{id:'desc',title:'4. Donner un feedback constructif : la méthode DESC',html:`
+<p>Après les présentations, chacun partage un feedback à une équipe ou à un·e étudiant·e en respectant la méthode <mark class="k">DESC</mark> (bonus de participation ; bonus CC pour un feedback complet).</p>
+<div class="box plus"><b class="t">Complément</b>Le support renvoie à une vidéo sans détailler la méthode. Voici sa version classique (Sharon et Gordon Bower) ; vérifie les intitulés avec la vidéo de MyCourses.</div>
+<div class="tbl"><table><thead><tr><th>Lettre</th><th>Étape</th><th>Comment</th><th>Exemple</th></tr></thead><tbody>
+<tr><td><b>D</b></td><td><b>Décrire</b></td><td>Les <b>faits observés</b>, objectivement, sans jugement</td><td>« Pendant ton passage, tu as lu tes notes la plupart du temps. »</td></tr>
+<tr><td><b>E</b></td><td><b>Exprimer</b></td><td>Son <b>ressenti</b> ou l’effet produit, en disant « je »</td><td>« J’ai eu du mal à rester attentif. »</td></tr>
+<tr><td><b>S</b></td><td><b>Spécifier / Suggérer</b></td><td>Une <b>proposition concrète</b> d’amélioration</td><td>« Tu pourrais noter 3 mots-clés et regarder la salle. »</td></tr>
+<tr><td><b>C</b></td><td><b>Conséquences</b></td><td>Les <b>bénéfices</b> positifs du changement</td><td>« Ton message passera mieux et tu gagneras des points en forme. »</td></tr>
+</tbody></table></div>
+<div class="box piege"><b class="t">Pièges</b><ul><li>Juger la personne (« tu es nul à l’oral ») au lieu de décrire un fait.</li><li>Dire « on » ou « tout le monde pense » au lieu de « je ».</li><li>Critiquer sans proposer de solution.</li></ul></div>
+<div class="box plus"><b class="t">Complément</b>Bonne pratique : commencer par un point fort observé, puis le DESC sur le point à améliorer.</div>`},
+{id:'endterm',title:'5. L’examen final (end-term)',html:`
+<p>L’examen final sur table vaut <b>40 %</b> d’APTB 1 : <mark class="k">30 % Com Orga</mark> et <b>10 % Philo</b>. Le support pose deux questions (« Ce qu’il faut retenir ? Quels attendus pour l’examen final ? ») dont les réponses sont données à l’oral.</p>
+<div class="box retenir"><b class="t">Ce qu’il faut savoir pour la partie Com Orga</b><ul><li><b>Séance 1</b> : les 7 étapes de la réunion (avant, pendant, après), les rôles, les types et formats de réunion, Outlook (signature, objet, CC/CCI, pièce jointe) et Teams.</li><li><b>Séance 2</b> : la check-list du document Word professionnel.</li><li><b>Séance 3</b> : apprendre = mémoriser + comprendre ; 9 liens, reformulation, Feynman ; Ebbinghaus, récupération, espacement, sommeil ; flashcards, Leitner, méthode des J, efficacité des méthodes ; Kolb et DIB.</li><li><b>Séance 4</b> : méthode 1664, structure du diaporama, éloquence, attention.</li><li><b>Séance 5</b> : critères de la présentation, DESC, Voltaire.</li></ul></div>
+<p>Entraîne-toi avec l’<b>examen final</b> de la rubrique Com Orga. Après l’examen : évaluer APTB dans <b>Aurion</b>.</p>`}
+],
+diagrams:`<div class="dg"><h3>La méthode DESC</h3><div class="steps"><div class="node acc">D · Décrire<small>les faits, sans jugement</small></div><div class="node">E · Exprimer<small>son ressenti, en « je »</small></div><div class="node">S · Suggérer<small>une solution concrète</small></div><div class="node dark">C · Conséquences<small>les bénéfices du changement</small></div></div><p class="hint">Complément : intitulés classiques de la méthode (voir la vidéo du cours).</p></div>
+<div class="dg"><h3>La grille de la présentation (20 points)</h3><div class="cols"><div class="node acc">Fond · 10 pts<small>les 5 thèmes traités correctement</small></div><div class="node">Forme · 10 pts<small>fun · concision · articulation · rythme · clarté · lisibilité et esthétique des slides</small></div></div></div>
+<div class="dg"><h3>La note Voltaire (10 % d’APTB 1)</h3><div class="cols"><div class="node">Régularité<small>entraînements, calcul automatique</small></div><div class="node acc">Examen final<small>avec les end-terms, en décembre</small></div></div></div>
+<div class="dg"><h3>L’évaluation d’APTB 1</h3><div class="cols"><div class="node">Voltaire 10 %</div><div class="node">Career 15 %</div><div class="node">Philo CC 15 %</div><div class="node">Oral Com Orga 15 %</div><div class="node">Participation 5 %</div><div class="node acc">Examen final 40 %<small>30 % Com Orga + 10 % Philo</small></div></div></div>`,
+extraTabs:[
+{id:'descb',label:'Construire un DESC',render(p){
+const ex={d:'Pendant ton passage, tu as lu tes notes la plupart du temps.',e:'J’ai eu du mal à rester attentif à ton message.',s:'Tu pourrais noter 3 mots-clés sur une fiche et regarder la salle.',c:'Ton message passera mieux et tu marqueras des points sur la forme.'};
+p.innerHTML=`<div class="calc" style="max-width:760px"><p>Écris ton feedback étape par étape : le message final s’assemble en dessous. Un exemple est déjà rempli.</p><div class="inputs" style="grid-template-columns:1fr">
+<label>D · Décrire les faits (sans jugement)<input type="text" id="d"></label>
+<label>E · Exprimer ton ressenti (en « je »)<input type="text" id="e"></label>
+<label>S · Suggérer une solution concrète<input type="text" id="s"></label>
+<label>C · Conséquences positives<input type="text" id="c"></label></div><div id="o"></div><p><button type="button" class="btn" id="cl">Vider</button> <button type="button" class="btn" id="ex">Remettre l’exemple</button></p></div>`;
+const set=o=>{['d','e','s','c'].forEach(k=>p.querySelector('#'+k).value=o[k]||'');go()};
+const esc=t=>t.replace(/[<>&]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m]));
+const go=()=>{const g=k=>p.querySelector('#'+k).value.trim(),w=[];
+if(/\b(nul|mauvais|toujours|jamais)\b/i.test(g('d')))w.push('D : évite les jugements et les généralisations (« nul », « toujours », « jamais ») ; décris un fait observé.');
+if(g('e')&&!/\b(je|j’|j')/i.test(g('e')))w.push('E : exprime ton ressenti à la première personne (« je… »).');
+['d','e','s','c'].forEach((k,i)=>{if(!g(k))w.push(['D','E','S','C'][i]+' : étape manquante.')});
+p.querySelector('#o').innerHTML=`<div class="box ex"><b class="t">Ton feedback</b>${esc([g('d'),g('e'),g('s'),g('c')].filter(Boolean).join(' '))||'…'}</div>`+(w.length?`<div class="box piege"><b class="t">À revoir</b><ul>${w.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`:'<p><b>Feedback DESC complet ✓</b></p>')};
+p.querySelectorAll('input').forEach(i=>i.oninput=go);p.querySelector('#cl').onclick=()=>set({});p.querySelector('#ex').onclick=()=>set(ex);set(ex)}},
+TRI([
+{title:'Quelle étape du DESC ?',cats:['Décrire','Exprimer','Suggérer','Conséquences'],items:[
+{t:'« Tu as parlé 9 minutes au lieu de 7. »',c:0},{t:'« J’ai trouvé la fin un peu précipitée. »',c:1},{t:'« Tu pourrais chronométrer une répétition. »',c:2},{t:'« Ainsi, ton équipe respectera le temps et la note de forme. »',c:3},{t:'« Tes slides avaient 10 puces chacune. »',c:0},{t:'« Essaie la règle 1664 sur chaque slide. »',c:2}]},
+{title:'Fond ou forme dans la grille ?',cats:['Fond','Forme'],items:[
+{t:'Les 5 thèmes sont traités correctement',c:0},{t:'Articulation',c:1},{t:'Rythme',c:1},{t:'Esthétique des diapositives',c:1},{t:'Concision',c:1},{t:'Fun',c:1}]},
+{title:'Feedback constructif ou non ?',cats:['Constructif','Pas constructif'],items:[
+{t:'« Tu as regardé la salle tout le long, c’était captivant. »',c:0},{t:'« C’était nul. »',c:1,w:'Jugement, sans fait ni suggestion.'},{t:'« Tout le monde s’est ennuyé. »',c:1,w:'Généralisation au lieu du « je ».'},{t:'« Ta 3e slide était dense ; je n’ai pas pu tout lire ; tu pourrais la couper en deux. »',c:0}]}
+],'Exercices de tri')
+]};
+(function(){
+const F=window.FICHE;
+F.flashcards=[
+{tag:'Séance',q:'Objectifs de la séance 5 ?',a:'Présenter avec <b>concision et éloquence</b>, faire un <b>feedback construit</b> (DESC), préparer l’<b>examen final</b>.'},
+{tag:'Voltaire',q:'Poids du Projet Voltaire dans APTB 1 ?',a:'<b>10 %</b>.'},
+{tag:'Voltaire',q:'De quoi se compose la note Voltaire ?',a:'Note de <b>régularité</b> (automatique) + note d’<b>examen final</b> (end-terms, décembre).'},
+{tag:'Grille',q:'Barème de la présentation orale ?',a:'<b>Fond 10 points</b> (les 5 thèmes) + <b>forme 10 points</b>.'},
+{tag:'Grille',q:'Critères de forme ?',a:'Fun, concision, articulation, rythme, clarté, lisibilité et esthétique des diapositives.'},
+{tag:'Grille',q:'Durée de la présentation ?',a:'<b>7 minutes</b> par groupe.'},
+{tag:'Best speaker',q:'Critères du vote BEST élocuteur·rice ?',a:'Diction, vocabulaire, intonation, mouvement, enthousiasme, humour.'},
+{tag:'DESC',q:'Que signifie DESC ?',a:'<b>Décrire</b>, <b>Exprimer</b>, <b>Suggérer</b> (Spécifier), <b>Conséquences</b>. <i>Complément</i>'},
+{tag:'DESC',q:'D de DESC : comment ?',a:'Décrire les <b>faits observés</b>, objectivement, <b>sans jugement</b>.'},
+{tag:'DESC',q:'E de DESC : comment ?',a:'Exprimer son <b>ressenti</b>, à la première personne (« je »).'},
+{tag:'DESC',q:'S de DESC : comment ?',a:'Proposer une <b>solution concrète</b> d’amélioration.'},
+{tag:'DESC',q:'C de DESC : comment ?',a:'Montrer les <b>conséquences positives</b> du changement.'},
+{tag:'DESC',q:'Erreur classique dans un feedback ?',a:'<b>Juger la personne</b> au lieu de décrire un fait, ou critiquer <b>sans suggestion</b>.'},
+{tag:'Examen',q:'Poids de l’examen final et répartition ?',a:'<b>40 %</b> : <b>30 % Com Orga</b> + <b>10 % Philo</b>.'},
+{tag:'Examen',q:'Où évaluer le cours APTB à la fin ?',a:'Dans <b>Aurion</b>.'}
+];
+const Q=(q,o,a,e)=>({q,o,a,e});
+const S=[
+{name:'Partie 1',desc:'Voltaire et présentation orale',q:[
+Q('La note Voltaire se compose :',['D’une note de régularité et d’une note d’examen final','Uniquement de l’examen passé en décembre','D’une note de participation donnée en séance','Du score obtenu au quiz Wooclap de la séance 5 et de la participation'],0,''),
+Q('L’examen Voltaire a lieu :',['Avec les end-terms, en décembre','Lors de la séance 1, en septembre','À la fin de la deuxième année','Pendant la présentation orale de la séance 5'],0,''),
+Q('Le fond de la présentation est noté sur :',['10 points : les 5 thèmes traités correctement','5 points : la qualité de l’accroche seulement','15 points : le nombre de slides présentées','20 points : la totalité de la note de l’équipe'],0,''),
+Q('Lequel n’est pas un critère de forme ?',['Le traitement correct des 5 thèmes','La concision','L’articulation','L’esthétique et la lisibilité des diapositives'],0,'C’est le fond.'),
+Q('Le vote BEST élocuteur·rice tient compte :',['De la diction, de l’intonation et de l’humour','Du nombre de slides réalisées par l’étudiant','De la note obtenue au Projet Voltaire','De l’ancienneté dans le groupe de TD'],0,''),
+Q('Chaque présentation dure :',['7 minutes par groupe','20 minutes par groupe','2 minutes par étudiant, sans limite de groupe','1 heure pour toute la classe'],0,'')]},
+{name:'Partie 2',desc:'Le feedback DESC',q:[
+Q('Le D de DESC signifie :',['Décrire les faits observés','Décider à la place de l’autre','Démontrer son expertise','Dénoncer les erreurs commises'],0,''),
+Q('À l’étape E, on exprime son ressenti :',['À la première personne, avec « je »','Au nom de toute la classe, avec « on »','De façon anonyme, à l’écrit','En citant l’avis du professeur'],0,''),
+Q('« Tu pourrais noter 3 mots-clés sur une fiche » relève de l’étape :',['Suggérer','Décrire','Exprimer','Conséquences'],0,''),
+Q('« C’était nul » est un mauvais feedback car :',['C’est un jugement, sans fait ni solution','Il est trop long et trop détaillé','Il décrit trop précisément les faits observés pendant l’oral','Il propose trop de solutions'],0,''),
+Q('L’étape C montre :',['Les bénéfices positifs du changement','Les critiques supplémentaires à faire','La note que l’on attribuerait','Le classement des équipes'],0,''),
+Q('Que recommande-t-on avant le DESC ?',['Commencer par un point fort observé','Commencer par la note sur 20','Lister toutes les erreurs d’un coup','Ne rien dire de positif'],0,'Complément.')]}
+];
+const FINAL=[
+Q('Projet Voltaire : poids',['10 %','15 %','40 %','5 %'],0,''),
+Q('Présentation : fond + forme =',['20 points (10 + 10)','10 points (5 + 5)','30 points (20 + 10)','15 points (10 + 5)'],0,''),
+Q('DESC commence par :',['Décrire','Exprimer','Suggérer','Conclure'],0,''),
+Q('« J’ai décroché à la fin » est l’étape :',['Exprimer','Décrire','Suggérer','Conséquences'],0,''),
+Q('« Tes 3 dernières slides n’avaient pas de titre » est l’étape :',['Décrire','Exprimer','Suggérer','Conséquences'],0,''),
+Q('L’examen final d’APTB pèse :',['40 % (30 Com Orga + 10 Philo)','30 % (20 Com Orga + 10 Philo)','50 % (40 Com Orga + 10 Voltaire)','25 %'],0,''),
+Q('Critère du BEST élocuteur :',['L’intonation','Le nombre de slides','La note Voltaire','Le temps de préparation'],0,''),
+Q('Un feedback constructif :',['Propose une solution concrète','Juge la personne plutôt que les faits','Généralise avec « on »','Reste vague'],0,''),
+Q('La régularité Voltaire est calculée :',['Automatiquement par la plateforme','Par le professeur Com Orga en fin de semestre','Par les autres étudiants','Au tirage au sort'],0,''),
+Q('L’évaluation du cours se fait dans :',['Aurion','MyCourses','Teams','Wooclap'],0,''),
+Q('Le titre « Séance #4 » de la séance 5 est :',['Une erreur du support','La bonne numérotation','Une séance optionnelle','Le nom de l’examen'],0,''),
+Q('« Fun » est un critère :',['De forme','De fond','Du DESC','Du Projet Voltaire'],0,'')
+];
+window.__SERIES=S.concat([{name:'QCM final',desc:'Toute la séance · '+FINAL.length+' questions',q:FINAL}]);
+window.__SERIES.forEach((s,si)=>s.q.forEach((q,j)=>{const T=(j+si)%q.o.length;if(T===q.a)return;const o=q.o.slice();[o[q.a],o[T]]=[o[T],o[q.a]];q.o=o;q.a=T;}));
+F.qcm=FINAL;
+})();
+
+;return window.FICHE;})();F.ess=ESS["aptb-5"]||null;F.essMeta={"course": "APTB · Com Orga", "label": "Séance 5", "title": "Présenter avec éloquence et concision"};F.nb=NB["aptb-5"]||null;F.qcmSeries=window.__SERIES;F.mixName="Mélange aléatoire";return F;};
+CH["aptb-final"]=function(){const pool=[];M.courses.find(c=>c.id==="aptb").chapters.forEach(x=>{if(x.final)return;const F=CH[x.id]();(F.qcmSeries||[]).forEach(s=>s.q.forEach(q=>pool.push(q.src?q:{...q,src:x.label})))});const fin=QX["aptb"].finals;fin.forEach(s=>s.q.forEach(q=>pool.push(q)));return {id:"final-aptb",onlyQuiz:true,flashcards:[],qcm:[],qcmSeries:fin,mixPool:pool,mixName:'Examen blanc aléatoire',mixDesc:'20 questions tirées parmi les '+pool.length+' de Com Orga'}};
+Object.assign(QX,{"aptb":{"chapters":{},"finals":[{"name": "Examen blanc 1", "desc": "Les 5 séances · 20 questions", "q": [{"q": "Dans l’examen final sur table, la partie Com Orga pèse :", "o": ["10 % de la note d’APTB 1", "30 % de la note d’APTB 1", "40 % de la note d’APTB 1", "15 % de la note d’APTB 1"], "a": 1, "e": "40 % au total = 30 % Com Orga + 10 % Philo.", "src": "Séance 1"}, {"q": "Quelle étape vient en premier pour organiser une réunion ?", "o": ["Clarifier l’objectif de la réunion", "Diffuser le compte rendu aux participants", "Définir le maître du temps et le secrétaire", "Gérer les désaccords entre participants"], "a": 0, "e": "", "src": "Séance 1"}, {"q": "« Comité de pilotage » désigne une réunion :", "o": ["Qui se déroule en marchant à l’extérieur", "Très courte, tenue debout chaque matin par toute l’équipe projet", "Destinée à produire un maximum d’idées", "De décideurs qui arbitrent et valident les étapes"], "a": 3, "e": "", "src": "Séance 1"}, {"q": "Le destinataire en CCI :", "o": ["Reçoit le mail sans pièce jointe", "Est obligé de répondre en premier", "Reçoit le mail sans être vu des autres", "Voit toutes les adresses cachées des autres destinataires"], "a": 2, "e": "", "src": "Séance 1"}, {"q": "Le compte rendu de réunion doit surtout reprendre :", "o": ["Le texte intégral de chaque échange", "Les décisions et le plan d’action", "Les impressions personnelles du secrétaire", "La liste des personnes non invitées"], "a": 1, "e": "", "src": "Séance 1"}, {"q": "Dans le document Word, la pagination commence :", "o": ["À l’introduction", "À la page de garde", "À la table des matières", "À la première partie"], "a": 0, "e": "", "src": "Séance 2"}, {"q": "Quel interligne est exigé dans la check-list Word ?", "o": ["1,15", "1,0", "2,0", "1,5"], "a": 3, "e": "", "src": "Séance 2"}, {"q": "Les fichiers déposés doivent être nommés :", "o": ["« Devoir Word » + date du jour", "Prénom + nom du professeur", "N° de groupe + NOM + Prénom", "Nom du cours + numéro de séance"], "a": 2, "e": "", "src": "Séance 2"}, {"q": "Pour une table des matières automatique, on applique d’abord :", "o": ["Une police plus grande sur chaque titre", "Les styles de titres (Titre 1, Titre 2)", "Un saut de page avant chaque partie", "Une légende sous chaque titre"], "a": 1, "e": "", "src": "Séance 2"}, {"q": "Apprendre, c’est :", "o": ["Mémoriser et comprendre", "Relire et surligner", "Recopier et résumer", "Écouter et photographier"], "a": 0, "e": "", "src": "Séance 3"}, {"q": "« Le marketing est une branche de la gestion » est un lien :", "o": ["Temporel", "Analogique", "Cause → effet", "Hiérarchique"], "a": 3, "e": "", "src": "Séance 3"}, {"q": "L’effet de récupération montre que :", "o": ["Surligner est la meilleure méthode", "Relire est plus efficace que se tester", "Se tester est plus efficace que relire", "Il faut tout réviser la veille"], "a": 2, "e": "", "src": "Séance 3"}, {"q": "Méthode des J : on révise à", "o": ["J+1, J+2, J+3, J+4, J+5", "J+3, J+7, J+15, J+30, J+60", "J+5, J+10, J+15, J+20, J+25", "J+7, J+14, J+21, J+28, J+35"], "a": 1, "e": "", "src": "Séance 3"}, {"q": "Dans la boîte de Leitner, une carte bien sue :", "o": ["Passe dans la boîte suivante", "Revient en boîte 1 pour être revue chaque jour", "Est revue tous les jours", "Est jetée immédiatement"], "a": 0, "e": "", "src": "Séance 3"}, {"q": "Quelle méthode de révision est classée « faible » ?", "o": ["Alterner les contenus à réviser", "Se tester régulièrement", "Étaler les révisions dans le temps", "Surligner les passages importants"], "a": 3, "e": "", "src": "Séance 3"}, {"q": "Méthode 1664 : combien de points maximum par slide ?", "o": ["1", "4", "6", "10"], "a": 2, "e": "", "src": "Séance 4"}, {"q": "Au rythme maximal conseillé, une présentation de 5 slides dure :", "o": ["5 minutes", "10 minutes", "2 minutes", "25 minutes"], "a": 1, "e": "2 min par slide maximum.", "src": "Séance 4"}, {"q": "La préparation et le choix des mots relèvent de l’éloquence :", "o": ["Sur le fond", "Sur la forme", "Non verbale", "Visuelle"], "a": 0, "e": "", "src": "Séance 4"}, {"q": "Dans la méthode DESC, le S correspond à :", "o": ["Sourire à l’orateur", "Sanctionner l’erreur commise", "Synthétiser la présentation", "Suggérer une solution concrète"], "a": 3, "e": "Complément : intitulé classique.", "src": "Séance 5"}, {"q": "La présentation orale est notée :", "o": ["Sur le nombre de slides", "Uniquement sur la forme", "Fond sur 10 et forme sur 10", "Par la plateforme Voltaire"], "a": 2, "e": "", "src": "Séance 5"}]}, {"name": "Examen blanc 2", "desc": "Les 5 séances · 20 questions", "q": [{"q": "La note de participation / engagement compte pour :", "o": ["10 %", "15 %", "5 %", "40 %"], "a": 2, "e": "", "src": "Séance 1"}, {"q": "Le maître du temps :", "o": ["Rédige le compte rendu", "Fait respecter la durée de chaque point", "Distribue la parole", "Valide seul toutes les décisions prises pendant la réunion"], "a": 1, "e": "", "src": "Séance 1"}, {"q": "« Prioriser les sujets à l’ordre du jour » se fait :", "o": ["Avant la réunion", "Pendant la réunion", "Après la réunion", "Jamais : l’ordre est libre"], "a": 0, "e": "", "src": "Séance 1"}, {"q": "Le walking meeting est une réunion :", "o": ["De lancement d’un projet", "Tenue debout et très courte", "Organisée en visioconférence", "Menée en marchant"], "a": 3, "e": "", "src": "Séance 1"}, {"q": "La signature d’un mail d’étudiant IÉSEG contient :", "o": ["Le numéro de téléphone personnel", "Uniquement le prénom", "N° de groupe, année et campus", "La photo de profil"], "a": 2, "e": "", "src": "Séance 1"}, {"q": "Les paragraphes du document Word doivent être :", "o": ["Centrés", "Justifiés", "Alignés à droite", "En retrait de 5 cm"], "a": 1, "e": "", "src": "Séance 2"}, {"q": "La légende automatique s’applique :", "o": ["Aux images, tableaux, graphiques, captures", "Aux titres de parties et de sous-parties seulement", "À la page de garde seulement", "Aux notes de bas de page"], "a": 0, "e": "", "src": "Séance 2"}, {"q": "Combien de fichiers rendre pour l’exercice Word ?", "o": ["Trois : .docx, .pdf et .pptx", "Un seul .docx", "Un seul .pdf", "Deux : .docx et .pdf"], "a": 3, "e": "", "src": "Séance 2"}, {"q": "La méthode Feynman a pour but de :", "o": ["Taper plus vite au clavier", "Mémoriser des listes par cœur", "Repérer ce qu’on ne comprend pas", "Organiser son agenda"], "a": 2, "e": "", "src": "Séance 3"}, {"q": "Reformuler : on reprend au maximum", "o": ["10 mots de la définition d’origine", "3 mots de la définition d’origine", "Toute la définition d’origine", "Aucun mot du tout"], "a": 1, "e": "", "src": "Séance 3"}, {"q": "Deux révisions avant un contrôle : idéalement", "o": ["La veille au soir et au réveil", "Les deux la veille au soir", "Les deux le matin même", "Une semaine avant, puis rien"], "a": 0, "e": "", "src": "Séance 3"}, {"q": "La courbe de l’oubli est associée à :", "o": ["Sebastian Leitner", "David Kolb", "Richard Feynman", "Hermann Ebbinghaus"], "a": 3, "e": "", "src": "Séance 3"}, {"q": "Le profil « convergent » de Kolb est tourné vers :", "o": ["La relation et l’empathie", "L’imagination, l’ouverture et le brainstorming en groupe", "La résolution de problèmes et la décision", "La planification théorique"], "a": 2, "e": "", "src": "Séance 3"}, {"q": "Dans le DIB, le profil rouge est :", "o": ["Analytique, chiffré et centré sur les coûts et les profits", "Chaleureux et centré sur les relations", "Créatif et inventif", "Autoritaire et pressé"], "a": 1, "e": "", "src": "Séance 3"}, {"q": "Sur une slide, on écrit toujours :", "o": ["Les chiffres, dates et noms", "Le texte complet de son discours", "Le plan détaillé de chaque partie", "Les sources en bas de chaque slide"], "a": 0, "e": "", "src": "Séance 4"}, {"q": "Le mode masque sert à :", "o": ["Ajouter des transitions", "Cacher certaines slides pendant la projection en public", "Projeter en plein écran", "Gagner du temps avec une mise en page commune"], "a": 3, "e": "", "src": "Séance 4"}, {"q": "Une accroche efficace peut être :", "o": ["La liste des membres de l’équipe", "Le plan de la présentation", "Un problème non résolu et frustrant", "La bibliographie"], "a": 2, "e": "", "src": "Séance 4"}, {"q": "La note du Projet Voltaire combine :", "o": ["Participation et oral", "Régularité et examen final", "Quiz Wooclap et devoirs", "CV et LinkedIn"], "a": 1, "e": "", "src": "Séance 5"}, {"q": "« J’ai eu du mal à suivre la fin » relève de l’étape DESC :", "o": ["Exprimer", "Décrire", "Suggérer", "Conséquences"], "a": 0, "e": "", "src": "Séance 5"}, {"q": "Lequel est un critère de forme de la présentation ?", "o": ["Le choix du sujet", "Le traitement des 5 thèmes", "La note de régularité Voltaire", "La lisibilité des diapositives"], "a": 3, "e": "", "src": "Séance 5"}]}]}});
+Object.assign(ESS,{"aptb-1": {"idea": "Une réunion efficace se prépare <b>avant</b> (objectif, participants, ordre du jour), se conduit <b>pendant</b> (rôles, temps, désaccords) et se prolonge <b>après</b> (compte rendu, suivi) ; Outlook et Teams sont les outils du quotidien.", "blocks": [{"t": "Évaluation d’APTB 1", "k": "tab", "head": ["Poids", "Évaluation"], "rows": [["10 %", "Projet Voltaire (automatique)"], ["15 %", "Career : CV + LinkedIn"], ["15 %", "Philo : présentations / débats"], ["15 %", "Oral Com Orga (50 % équipe / 50 % individuel)"], ["5 %", "Participation, devoirs"], ["40 %", "Examen final : 30 % Com Orga + 10 % Philo"]]}, {"t": "Les 7 étapes (reconstruction)", "k": "flow", "items": ["1. Clarifier l’objectif", "2. Participants, moment, lieu, format", "3. Ordre du jour priorisé + invitation", "4. Ouvrir, définir les rôles", "5. Conduire : temps, désaccords, créativité", "6. Conclure : décisions, actions", "7. Compte rendu + suivi"]}, {"t": "Rôles et types de réunion", "k": "def", "items": [["Animateur", "fait avancer, distribue la parole"], ["Secrétaire", "note décisions et actions"], ["Maître du temps", "fait respecter les durées"], ["Kick-off", "lance le projet"], ["Comité de pilotage", "décideurs : arbitrer, valider"], ["Formats modernes", "stand-up, walking meeting, visio"]]}, {"t": "Mail professionnel", "k": "def", "items": [["Signature", "nom, n° de groupe, année, campus"], ["Objet", "clair et significatif"], ["CC", "copie visible"], ["CCI", "copie cachée"], ["PJ", "vérifier qu’elle est jointe"]]}, {"t": "Pièges", "k": "trap", "items": ["Les 7 étapes ne sont pas écrites sur le support : vérifie avec tes notes.", "CC ≠ CCI.", "Le compte rendu liste surtout les <b>décisions et actions</b>, pas tout ce qui a été dit."]}]}, "aptb-2": {"idea": "Un document <b>Word professionnel</b> repose sur les fonctions automatiques (styles, table des matières, légendes, bibliographie APA) et une mise en forme normée ; il se rend en <b>.docx + .pdf</b> nommés <b>groupe + NOM + Prénom</b>.", "blocks": [{"t": "La check-list", "k": "list", "items": ["Page de garde : image, titre, nom, date, logo IÉSEG", "Table des matières <b>automatique</b> : intro, 2 parties × 2 sous-parties, conclusion", "En-tête / pied de page, pagination <b>dès l’introduction</b>", "Bibliographie <b>APA</b>", "Police professionnelle, titres en couleur", "Texte <b>justifié</b>, interligne <b>1,5</b>", "Légendes automatiques", "Saut de page après chaque grande partie"]}, {"t": "Fonctions Word", "k": "def", "items": [["Styles Titre 1/2", "base du sommaire automatique"], ["Saut de section", "pagination différente (dès l’intro)"], ["Légende", "Figure 1… → table des illustrations"], ["Note de bas de page", "source ou précision"], ["Index", "mots-clés + pages"]]}, {"t": "Rendu", "k": "tab", "head": ["Quoi", "Règle"], "rows": [["Fichiers", "2 : .docx et .pdf"], ["Nom", "n° de groupe + NOM + Prénom"], ["Où", "zone de dépôt MyCourses"], ["Note", "contrôle continu"]]}, {"t": "Pièges", "k": "trap", "items": ["Sommaire tapé à la main ≠ automatique.", "Saut de <b>section</b> (pas de page) pour démarrer la numérotation à l’intro.", "Justifié ≠ centré."]}]}, "aptb-3": {"idea": "<b>Apprendre = mémoriser + comprendre</b> : on comprend en <b>reliant</b> (9 liens, reformulation, Feynman) et on mémorise en se <b>testant</b> et en <b>espaçant</b> (Leitner, méthode des J), car l’oubli est naturel et rapide (Ebbinghaus).", "blocks": [{"t": "Comprendre", "k": "def", "items": [["9 liens", "hiérarchique, cause→effet, condition, comparaison, fonctionnel, temporel, analogie, partie/tout, exemple"], ["Reformuler", "mots-clés → ≤ 3 mots d’origine → vérifier → ancrer"], ["Feynman", "expliquer simplement pour repérer ce qu’on ne comprend pas"]]}, {"t": "Contre l’oubli", "k": "def", "items": [["Ebbinghaus", "l’oubli est naturel et rapide"], ["Récupération", "se tester > relire ; + vérifier ses réponses"], ["Espacement", "4 × 1 h sur 4 jours > 4 h la veille"], ["Sommeil", "révision la veille au soir + au réveil"]]}, {"t": "Outils", "k": "tab", "head": ["Outil", "Rythme"], "rows": [["Leitner", "B1 jour · B2 2 j · B3 semaine · B4 2 sem. · B5 mois"], ["Méthode des J", "J+3, J+7, J+15, J+30, J+60"], ["Repère", "1 jour, 1 semaine, 1 mois, 1 trimestre"], ["Flashcards", "définition, à trous, vrai/faux, QCM"]]}, {"t": "Efficacité des méthodes", "k": "tab", "head": ["Niveau", "Méthodes"], "rows": [["Bonne", "se tester, étaler"], ["Moyenne", "alterner, élaborer, s’expliquer"], ["Faible", "résumer, surligner, acronymes, images mentales, relire"]]}, {"t": "Réviser en 5 étapes", "k": "flow", "items": ["Rappel libre 5 min", "Lecture intelligente", "Création d’outils", "Prise de recul", "Entraînement"]}, {"t": "Profils", "k": "def", "items": [["Kolb (1984)", "divergent (EC+OR), assimilateur (OR+CA), convergent (CA+EA), accommodateur (EA+EC)"], ["DIB", "bleu analytique · rouge relationnel · vert créatif"]]}, {"t": "Pièges", "k": "trap", "items": ["Quizlet : flashcards mais pas de répétition espacée (selon le support).", "Une carte ratée revient en <b>boîte 1</b>.", "Relire et surligner donnent une impression de maîtrise mais sont peu efficaces."]}]}, "aptb-4": {"idea": "Un bon support suit la méthode <b>1664</b> (1 idée, 6 points, 6 mots, 4 visuels), une structure <b>intro / développement / conclusion</b> à <b>2 min par slide max</b>, au service d’un discours éloquent sur le <b>fond</b> et la <b>forme</b>.", "blocks": [{"t": "Méthode 1664", "k": "def", "items": [["1", "idée par slide, dans un titre concis"], ["6", "points maximum"], ["6", "mots par point maximum"], ["4", "visuels qui portent le discours"]]}, {"t": "Règles des slides", "k": "list", "items": ["Chiffres, dates, noms écrits", "Slides numérotées et signées ©", "Mode masque"]}, {"t": "Le diaporama", "k": "flow", "items": ["Accroche", "Contexte → problématique", "Plan", "Développement structuré, sommaires réguliers", "Conclusion : synthèse qui convainc"]}, {"t": "Éloquence et attention", "k": "tab", "head": ["Fond", "Forme"], "rows": [["préparation, répétition, choix des mots", "voix, ton, énergie, sourire, non-verbal, tenue, rythme, silences"]]}, {"t": "Brief séance 5", "k": "list", "items": ["7 min max par équipe, tout le monde parle", "Partie tirée au sort le jour J", "Ton : humour + instructif + émotion + storytelling", "5 thèmes + intro et conclusion"]}, {"t": "Pièges", "k": "trap", "items": ["2 min est un <b>maximum</b> par slide.", "Les 4 visuels doivent porter le discours, pas décorer."]}]}, "aptb-5": {"idea": "La séance 5 évalue la présentation (<b>fond 10 + forme 10</b>), entraîne au feedback <b>DESC</b> et prépare l’examen final (<b>40 %</b>, dont 30 % Com Orga) et l’examen Voltaire.", "blocks": [{"t": "Grille de la présentation", "k": "tab", "head": ["Critère", "Contenu"], "rows": [["Fond /10", "les 5 thèmes traités correctement"], ["Forme /10", "fun, concision, articulation, rythme, clarté, lisibilité et esthétique des slides"], ["Best speaker", "diction, vocabulaire, intonation, mouvement, enthousiasme, humour"]]}, {"t": "DESC (Complément)", "k": "def", "items": [["D · Décrire", "les faits, sans jugement"], ["E · Exprimer", "son ressenti, en « je »"], ["S · Suggérer", "une solution concrète"], ["C · Conséquences", "les bénéfices du changement"]]}, {"t": "Projet Voltaire", "k": "list", "items": ["10 % d’APTB 1", "Régularité (automatique) + examen final en décembre"]}, {"t": "Pièges", "k": "trap", "items": ["Le support titre « Séance #4 » : c’est la séance 5.", "Feedback = faits + solution, jamais un jugement de la personne."]}]}});
 function renderFiche(D, ROOT){
 const KEY = 'fiche-'+D.id+'-';
 const store = {
@@ -7183,7 +7908,8 @@ M.courses.push({"id":"efb","name":"English for business","short":"English","acce
 /* Computing Logic (Scratch) : nouvelle matière (chapitres à venir) */
 M.courses.push({"id":"scratch","name":"Computing Logic (Scratch)","short":"Scratch","accent":"scratch","unit":"Chapitre","footer":"Fiches Computing Logic (Scratch).","chapters":[]});
 /* APTB : nouvelle matière (chapitres à venir) */
-M.courses.push({"id":"aptb","name":"APTB","short":"APTB","accent":"aptb","unit":"Chapitre","footer":"Fiches APTB.","chapters":[],"groups":[{"name": "Com Orga", "items": [{"label": "Séance 1", "name": "Organiser une réunion efficace", "soon": true}, {"label": "Séance 2", "name": "Maîtriser Word", "soon": true}, {"label": "Séance 3", "name": "Apprendre à apprendre", "soon": true}, {"label": "Séance 4", "name": "Construire un support de présentation orale", "soon": true}, {"label": "Séance 5", "name": "Présenter avec éloquence et concision", "soon": true}], "id": "aptb-comorga", "num": "I", "label": "Module 1"}, {"name": "e-Learning", "items": [{"name": "Projet Voltaire : orthographe", "url": "https://compte.groupe-voltaire.fr/login"}, {"name": "Outlook", "url": "https://mycourses.ieseg.fr/course/view.php?id=8749"}, {"name": "Teams", "url": "https://mycourses.ieseg.fr/course/view.php?id=8749"}, {"name": "Word", "url": "https://mycourses.ieseg.fr/course/view.php?id=8749"}, {"name": "Time Management", "url": "https://mycourses.ieseg.fr/course/view.php?id=8749"}, {"name": "Mémorisation", "url": "https://mycourses.ieseg.fr/course/view.php?id=8749"}, {"name": "Éloquence", "url": "https://mycourses.ieseg.fr/course/view.php?id=8749"}, {"name": "Feedback", "url": "https://mycourses.ieseg.fr/course/view.php?id=8749"}], "id": "aptb-elearning", "num": "II", "label": "Module 2"}, {"name": "Philosophie", "items": [{"label": "Séance 1", "name": "La recherche, la mémoire et l’apprentissage, savoir et connaissance, vérité et vraisemblable", "url": "https://drive.google.com/drive/folders/1FoiLX_2Z8CjLpjoCIxwPNPObYkCno2Rl?usp=sharing"}, {"label": "Séance 2", "name": "Les fake news, le plagiat et la tricherie, l’intelligence artificielle (IA), les passagers clandestins", "url": "https://drive.google.com/drive/folders/1FoiLX_2Z8CjLpjoCIxwPNPObYkCno2Rl?usp=sharing"}], "id": "aptb-philo", "num": "III", "label": "Module 3"}, {"name": "Carrière", "items": [{"name": "CV", "soon": true}, {"name": "Démarche réseau : LinkedIn et Investigating Business", "soon": true}], "id": "aptb-carriere", "num": "IV", "label": "Module 4"}]});
+Object.assign(META,{"aptb-1": {"fid": "aptb1", "fc": 24, "q": 31, "q1": 6, "series": [{"key": "best", "n": 6}, {"key": "best1", "n": 8}, {"key": "best2", "n": 5}, {"key": "best3", "n": 12}, {"key": "bestmix", "n": 20}], "tabs": ["Fiche de révision", "Synthèse", "Schémas", "Exercices de tri", "Applications corrigées", "Flashcards", "QCM"]}, "aptb-2": {"fid": "aptb2", "fc": 20, "q": 26, "q1": 7, "series": [{"key": "best", "n": 7}, {"key": "best1", "n": 7}, {"key": "best2", "n": 12}, {"key": "bestmix", "n": 20}], "tabs": ["Fiche de révision", "Synthèse", "Schémas", "Ma check-list", "Exercices de tri", "Flashcards", "QCM"]}, "aptb-3": {"fid": "aptb3", "fc": 34, "q": 40, "q1": 7, "series": [{"key": "best", "n": 7}, {"key": "best1", "n": 6}, {"key": "best2", "n": 7}, {"key": "best3", "n": 5}, {"key": "best4", "n": 15}, {"key": "bestmix", "n": 20}], "tabs": ["Fiche de révision", "Synthèse", "Schémas", "Planifier ses J", "Simulateur Leitner", "Exercices de tri", "Flashcards", "QCM"]}, "aptb-4": {"fid": "aptb4", "fc": 20, "q": 26, "q1": 7, "series": [{"key": "best", "n": 7}, {"key": "best1", "n": 7}, {"key": "best2", "n": 12}, {"key": "bestmix", "n": 20}], "tabs": ["Fiche de révision", "Synthèse", "Schémas", "Test 1664 de ma slide", "Exercices de tri", "Flashcards", "QCM"]}, "aptb-5": {"fid": "aptb5", "fc": 15, "q": 24, "q1": 6, "series": [{"key": "best", "n": 6}, {"key": "best1", "n": 6}, {"key": "best2", "n": 12}, {"key": "bestmix", "n": 20}], "tabs": ["Fiche de révision", "Synthèse", "Schémas", "Construire un DESC", "Exercices de tri", "Flashcards", "QCM"]}, "aptb-final": {"fid": "final-aptb", "fc": 0, "q": 40, "final": true, "series": [{"key": "best", "n": 20}, {"key": "best1", "n": 20}, {"key": "best2", "n": 20}], "tabs": ["Examens blancs"]}});
+M.courses.push({"id": "aptb", "name": "APTB", "short": "APTB", "accent": "aptb", "unit": "Chapitre", "footer": "Fiches réalisées à partir des supports APTB 1 (Com Orga, 2026-2027). Les encadrés « Complément » ou « Nuance » signalent ce qui ne vient pas des diapositives.", "chapters": [{"id": "aptb-1", "num": "S1", "label": "Séance 1", "title": "Organiser une réunion efficace", "lede": "Les 7 étapes avant, pendant et après la réunion, les rôles, les types et formats de réunion, Outlook et Teams."}, {"id": "aptb-2", "num": "S2", "label": "Séance 2", "title": "Maîtriser Word", "lede": "La check-list du document professionnel : page de garde, sommaire automatique, pagination, APA, mise en forme et rendu."}, {"id": "aptb-3", "num": "S3", "label": "Séance 3", "title": "Apprendre à apprendre", "lede": "Mémoriser et comprendre : 9 liens, reformulation, Feynman, courbe de l’oubli, récupération, espacement, Leitner, méthode des J, Kolb et DIB."}, {"id": "aptb-4", "num": "S4", "label": "Séance 4", "title": "Construire un support de présentation orale", "lede": "Méthode 1664, structure du diaporama, accroches, éloquence sur le fond et la forme, attention, brief de l’oral."}, {"id": "aptb-5", "num": "S5", "label": "Séance 5", "title": "Présenter avec éloquence et concision", "lede": "Grille de la présentation, feedback DESC, Projet Voltaire et attendus de l’examen final."}, {"id": "aptb-final", "final": true, "num": "★", "label": "Examen final", "title": "Examen final · Com Orga", "lede": "Deux examens blancs de 20 questions sur les 5 séances et un examen aléatoire tiré de toutes les questions de Com Orga. Chaque question indique sa séance."}], "groups": [{"name": "Com Orga", "items": [{"label": "Séance 1", "name": "Organiser une réunion efficace", "ch": "aptb-1"}, {"label": "Séance 2", "name": "Maîtriser Word", "ch": "aptb-2"}, {"label": "Séance 3", "name": "Apprendre à apprendre", "ch": "aptb-3"}, {"label": "Séance 4", "name": "Construire un support de présentation orale", "ch": "aptb-4"}, {"label": "Séance 5", "name": "Présenter avec éloquence et concision", "ch": "aptb-5"}, {"label": "★", "name": "Examen final", "ch": "aptb-final"}], "id": "aptb-comorga", "num": "I", "label": "Module 1"}, {"name": "e-Learning", "items": [{"name": "Projet Voltaire : orthographe", "url": "https://compte.groupe-voltaire.fr/login"}, {"name": "Outlook", "url": "https://mycourses.ieseg.fr/course/view.php?id=8749"}, {"name": "Teams", "url": "https://mycourses.ieseg.fr/course/view.php?id=8749"}, {"name": "Word", "url": "https://mycourses.ieseg.fr/course/view.php?id=8749"}, {"name": "Time Management", "url": "https://mycourses.ieseg.fr/course/view.php?id=8749"}, {"name": "Mémorisation", "url": "https://mycourses.ieseg.fr/course/view.php?id=8749"}, {"name": "Éloquence", "url": "https://mycourses.ieseg.fr/course/view.php?id=8749"}, {"name": "Feedback", "url": "https://mycourses.ieseg.fr/course/view.php?id=8749"}], "id": "aptb-elearning", "num": "II", "label": "Module 2"}, {"name": "Philosophie", "items": [{"label": "Séance 1", "name": "La recherche, la mémoire et l’apprentissage, savoir et connaissance, vérité et vraisemblable", "url": "https://drive.google.com/drive/folders/1FoiLX_2Z8CjLpjoCIxwPNPObYkCno2Rl?usp=sharing"}, {"label": "Séance 2", "name": "Les fake news, le plagiat et la tricherie, l’intelligence artificielle (IA), les passagers clandestins", "url": "https://drive.google.com/drive/folders/1FoiLX_2Z8CjLpjoCIxwPNPObYkCno2Rl?usp=sharing"}], "id": "aptb-philo", "num": "III", "label": "Module 3"}, {"name": "Carrière", "items": [{"name": "CV", "soon": true}, {"name": "Démarche réseau : LinkedIn et Investigating Business", "soon": true}], "id": "aptb-carriere", "num": "IV", "label": "Module 4"}]});
 const ALL=[];M.courses.forEach(c=>c.chapters.forEach((ch,i)=>ALL.push({c,ch,i})));
 const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -7223,17 +7949,21 @@ function bookBar(c,big){const b=c.book;if(!b)return '';
   return '<div class="bookbar'+(big?' big':'')+'"><span class="bk-i">'+BOOK_ICON+'</span><div class="bk-t"><small>Livre du cours</small><b>'+esc(b.authors)+', <i>'+esc(b.title)+'</i></b><span>'+esc(b.ed)+(big&&b.note?' · '+esc(b.note):'')+'</span></div>'+
    '<a class="btn bk-a" href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">Voir le livre ↗</a></div>'}
 /* Sous-catégories avec liens externes ou « à venir » (ex. APTB) */
-function grpItem(it,side){const t=(it.label?'<span class="gi-l">'+esc(it.label)+'</span>':side?'':'<span class="gi-l"></span>')+'<span class="ti">'+esc(it.name)+'</span>'+(it.url?'<span class="gi-x" aria-hidden="true">↗</span>':side?'':'<em class="soon">À venir…</em>');
+function grpItem(it,side,cur){const ch=it.ch&&META[it.ch]?it.ch:null;
+  let right=it.url?'<span class="gi-x" aria-hidden="true">↗</span>':ch?'':side?'':'<em class="soon">À venir…</em>';
+  if(ch&&!side){const p=prog(ch),d=done01(ch),fin=ALL.find(x=>x.ch.id===ch).ch.final;right='<span class="gi-p'+(d>=1?' full':'')+'" title="'+(fin?p.done+' / '+p.ns+' examens faits':p.k+' / '+p.fc+' cartes · QCM '+p.done+'/'+p.ns)+'"><span class="bar"><i style="width:'+pc(d)+'%"></i></span><b>'+(d>=1?'✓':pc(d)+' %')+'</b></span>'}
+  const t=(it.label?'<span class="gi-l">'+esc(it.label)+'</span>':side?'':'<span class="gi-l"></span>')+'<span class="ti">'+esc(it.name)+'</span>'+right;
+  if(ch)return '<li class="gitem gch">'+stBtn(ch)+'<a href="#'+ch+'"'+(ch===cur?' aria-current="page"':'')+'>'+t+'</a></li>';
   return '<li class="gitem'+(it.url?'':' off')+'">'+(it.url?'<a href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer">'+t+'</a>':'<span class="gi-in"'+(side?' title="À venir"':'')+'>'+t+'</span>')+'</li>'}
-function grpsHtml(c,side){const op=S.get('hub-mod-open',{})||{};return c.groups.map(g=>{const nl=g.items.filter(it=>it.url).length,ns=g.items.length-nl,cnt=g.items.length+' '+(g.items.every(it=>it.label)?'séance':'élément')+(g.items.length>1?'s':'')+(nl&&ns?'':nl?' · liens':' · à venir');
-  const sub='<ul class="gsub-l">'+g.items.map(it=>grpItem(it,side)).join('')+'</ul>';
-  if(side)return '<li class="gmod-s">'+stBtn(g.id)+'<details class="gmd" data-g="'+g.id+'"'+(op[g.id]?' open':'')+'><summary><span class="n">'+esc(g.num)+'</span><span class="gm-t">'+esc(g.name)+'</span><span class="chev">▶</span></summary>'+sub+'</details></li>';
+function grpsHtml(c,side,cur){const op=S.get('hub-mod-open',{})||{};return c.groups.map(g=>{const nl=g.items.filter(it=>it.url).length,ns=g.items.length-nl,cnt=g.items.some(it=>it.ch)?g.items.filter(it=>it.ch&&!/final/.test(it.ch)).length+' séances'+(g.items.some(it=>/final/.test(it.ch||''))?' + examen final':''):g.items.length+' '+(g.items.every(it=>it.label)?'séance':'élément')+(g.items.length>1?'s':'')+(g.items.some(it=>it.ch)?' · fiches':nl&&ns?'':nl?' · liens':' · à venir');
+  const sub='<ul class="gsub-l">'+g.items.map(it=>grpItem(it,side,cur)).join('')+'</ul>';
+  if(side)return '<li class="gmod-s">'+stBtn(g.id)+'<details class="gmd" data-g="'+g.id+'"'+(op[g.id]||g.items.some(it=>it.ch&&it.ch===cur)?' open':'')+'><summary><span class="n">'+esc(g.num)+'</span><span class="gm-t">'+esc(g.name)+'</span><span class="chev">▶</span></summary>'+sub+'</details></li>';
   return '<li class="gmod">'+stBtn(g.id)+'<span class="gm"><span class="lab">'+esc(g.label)+'</span><span class="ti">'+esc(g.name)+'</span><span class="gm-c">'+cnt+'</span></span></li><li class="gsub">'+sub+'</li>'}).join('')}
 function buildSide(cur){
   const open=S.get('hub-open',{}); const curC=cur&&ALL.find(x=>x.ch.id===cur);
   side.innerHTML='<a class="homelink" href="#accueil"'+(cur?'':' aria-current="page"')+'><span class="dot" style="background:var(--c-home)"></span>Accueil</a>'+(window.EXTRA?EXTRA.nav(cur):'')+M.courses.map(c=>{
     const isOpen=open[c.id]!==false||(curC&&curC.c.id===c.id)||(cur==='eco-notations'&&c.id==='eco');
-    return '<details class="grp" data-c="'+c.id+'"'+(isOpen?' open':'')+'><summary><span class="dot" style="background:var(--c-'+c.accent+')"></span>'+esc(c.name)+'<span class="chev">▶</span></summary><ol>'+(c.groups?grpsHtml(c,1):c.subs?c.subs.map(l=>'<li class="lang'+(l.off?' off':'')+'"><span class="flag" aria-hidden="true">'+l.flag+'</span><span>'+esc(l.name)+'</span>'+(l.off?'<em class="na">Non abordé</em>':'')+'</li>').join(''):c.chapters.length?'':'<li class="ch-soon">Bientôt disponible</li>')+c.chapters.map(ch=>'<li>'+stBtn(ch.id)+'<a href="#'+ch.id+'"'+(ch.id===cur?' aria-current="page"':'')+'><span class="n">'+esc(ch.num)+'</span><span>'+esc(ch.title)+'</span></a></li>').join('')+(c.id==='eco'&&window.NOTA?NOTA.side(cur):'')+'</ol></details>'}).join('');
+    return '<details class="grp" data-c="'+c.id+'"'+(isOpen?' open':'')+'><summary><span class="dot" style="background:var(--c-'+c.accent+')"></span>'+esc(c.name)+'<span class="chev">▶</span></summary><ol>'+(c.groups?grpsHtml(c,1,cur):c.subs?c.subs.map(l=>'<li class="lang'+(l.off?' off':'')+'"><span class="flag" aria-hidden="true">'+l.flag+'</span><span>'+esc(l.name)+'</span>'+(l.off?'<em class="na">Non abordé</em>':'')+'</li>').join(''):c.chapters.length?'':'<li class="ch-soon">Bientôt disponible</li>')+(c.groups?[]:c.chapters).map(ch=>'<li>'+stBtn(ch.id)+'<a href="#'+ch.id+'"'+(ch.id===cur?' aria-current="page"':'')+'><span class="n">'+esc(ch.num)+'</span><span>'+esc(ch.title)+'</span></a></li>').join('')+(c.id==='eco'&&window.NOTA?NOTA.side(cur):'')+'</ol></details>'}).join('');
   side.querySelectorAll('details.grp').forEach(d=>d.addEventListener('toggle',e=>{if(e.target!==d)return;const o=S.get('hub-open',{});o[d.dataset.c]=d.open;S.set('hub-open',o)}));
   side.querySelectorAll('details.gmd').forEach(d=>d.addEventListener('toggle',()=>{const o=S.get('hub-mod-open',{})||{};if(d.open)o[d.dataset.g]=1;else delete o[d.dataset.g];S.set('hub-mod-open',o)}));
   const sel=document.querySelector('.mnav select');
@@ -7247,7 +7977,7 @@ function home(){
   main.innerHTML='<div class="hero"><div class="eyebrow">Révisions</div><h1>Admifreeble</h1><p class="lede">Toutes tes matières au même endroit, rangées par cours puis par chapitre. Chaque chapitre garde sa synthèse, ses schémas, ses outils interactifs, ses corrigés et ses flashcards, avec plusieurs séries de QCM pour s’entraîner. Chaque matière se termine par des QCM finaux (examens blancs).</p>'+
    '<div class="stats"><span><b>'+M.courses.length+'</b>cours</span><span><b>'+nch+'</b>chapitres</span><span><b>'+nfc+'</b>flashcards</span><span><b>'+nq+'</b>questions de QCM</span><span><b>'+nser+'</b>séries d’entraînement</span><span><b>'+nfin+'</b>examens blancs</span><span><b>'+known+'</b>cartes maîtrisées</span></div>'+
    gprog()+(lastC?'<a class="resume" href="#'+lastC.ch.id+'">Reprendre : '+esc(lastC.ch.label+' · '+lastC.ch.title)+' →</a>':'')+'</div>'+(window.EXTRA?EXTRA.home():'')+
-   '<p class="st-legend">Clique sur le rond d’un chapitre pour indiquer où tu en es :'+ST.slice(1).concat(ST[0]).map(x=>'<span><button type="button" class="st" data-st="'+x.k+'" tabindex="-1" aria-hidden="true"><i></i></button>'+x.l+'</span>').join('')+'</p><div class="courses">'+M.courses.map(c=>'<section class="ccard" style="--cc:var(--c-'+c.accent+')"><header><h2>'+esc(c.name)+'</h2>'+(c.id==='global'&&window.GHB?GHB.btn():'')+'<span>'+(c.chapters.length?c.chapters.filter(x=>!x.final&&!x.extra).length+' '+esc(c.unit.toLowerCase())+(c.chapters.filter(x=>!x.final&&!x.extra).length>1?'s':'')+(c.chapters.some(x=>x.extra)?' + '+c.chapters.filter(x=>x.extra).map(x=>x.label.toLowerCase()).join(' + '):''):c.subs?c.subs.length+' langues':c.groups?c.groups.length+' modules · '+c.groups.map(g=>g.name).join(', '):'Nouveau cours')+(c.teacher?' · '+esc(c.teacher):'')+'</span>'+(cdone01(c)===null?'':'<span class="cc-p" title="Avancement du cours"><span class="bar"><i style="width:'+pc(cdone01(c))+'%"></i></span><b>'+pc(cdone01(c))+' %</b></span>')+stBar(c)+'</header>'+bookBar(c)+(c.id==='eco'&&window.NOTA?NOTA.homeLink():'')+'<ol class="chlist">'+(c.groups?grpsHtml(c,0):c.subs?c.subs.map(l=>'<li class="lang'+(l.off?' off':'')+'"><span class="flag" aria-hidden="true">'+l.flag+'</span><span class="ti">'+esc(l.name)+'</span>'+(l.off?'<em class="na">Non abordé</em>':'<em class="soon">Fiches à venir</em>')+'</li>').join(''):c.chapters.length?'':'<li class="ch-soon">Les chapitres de ce cours arrivent bientôt.</li>')+c.chapters.map(ch=>{const p=prog(ch.id),d=done01(ch.id);return '<li>'+stBtn(ch.id)+'<a href="#'+ch.id+'"><span class="lab">'+esc(ch.label)+'</span><span class="ti">'+esc(ch.title)+'</span>'+(noProg(ch.id)?'<span class="pr pr-m"><span class="pr-t">'+(META[ch.id].method?'Méthode · exemple et exercice corrigés':'Fiche de formules et synthèse')+'</span></span>':'<span class="pr'+(d>=1?' full':'')+'"><span class="pr-t">'+(ch.final?p.done+' / '+p.ns+' examens faits':p.k+' / '+p.fc+' cartes · QCM '+p.done+'/'+p.ns)+(p.pct!==null?'<span class="pr-s" title="Moyenne de tes meilleurs scores aux QCM">score '+p.pct+' %</span>':'')+'</span><span class="pr-l"><span class="bar"><i style="width:'+pc(d)+'%"></i></span><b>'+(d>=1?'✓ 100 %':pc(d)+' %')+'</b></span></span>')+'</a></li>'}).join('')+'</ol></section>').join('')+'</div>'+
+   '<p class="st-legend">Clique sur le rond d’un chapitre pour indiquer où tu en es :'+ST.slice(1).concat(ST[0]).map(x=>'<span><button type="button" class="st" data-st="'+x.k+'" tabindex="-1" aria-hidden="true"><i></i></button>'+x.l+'</span>').join('')+'</p><div class="courses">'+M.courses.map(c=>'<section class="ccard" style="--cc:var(--c-'+c.accent+')"><header><h2>'+esc(c.name)+'</h2>'+(c.id==='global'&&window.GHB?GHB.btn():'')+'<span>'+(c.groups?c.groups.length+' modules · '+c.groups.map(g=>g.name).join(', '):c.chapters.length?c.chapters.filter(x=>!x.final&&!x.extra).length+' '+esc(c.unit.toLowerCase())+(c.chapters.filter(x=>!x.final&&!x.extra).length>1?'s':'')+(c.chapters.some(x=>x.extra)?' + '+c.chapters.filter(x=>x.extra).map(x=>x.label.toLowerCase()).join(' + '):''):c.subs?c.subs.length+' langues':c.groups?c.groups.length+' modules · '+c.groups.map(g=>g.name).join(', '):'Nouveau cours')+(c.teacher?' · '+esc(c.teacher):'')+'</span>'+(cdone01(c)===null?'':'<span class="cc-p" title="Avancement du cours"><span class="bar"><i style="width:'+pc(cdone01(c))+'%"></i></span><b>'+pc(cdone01(c))+' %</b></span>')+stBar(c)+'</header>'+bookBar(c)+(c.id==='eco'&&window.NOTA?NOTA.homeLink():'')+'<ol class="chlist">'+(c.groups?grpsHtml(c,0):c.subs?c.subs.map(l=>'<li class="lang'+(l.off?' off':'')+'"><span class="flag" aria-hidden="true">'+l.flag+'</span><span class="ti">'+esc(l.name)+'</span>'+(l.off?'<em class="na">Non abordé</em>':'<em class="soon">Fiches à venir</em>')+'</li>').join(''):c.chapters.length?'':'<li class="ch-soon">Les chapitres de ce cours arrivent bientôt.</li>')+(c.groups?[]:c.chapters).map(ch=>{const p=prog(ch.id),d=done01(ch.id);return '<li>'+stBtn(ch.id)+'<a href="#'+ch.id+'"><span class="lab">'+esc(ch.label)+'</span><span class="ti">'+esc(ch.title)+'</span>'+(noProg(ch.id)?'<span class="pr pr-m"><span class="pr-t">'+(META[ch.id].method?'Méthode · exemple et exercice corrigés':'Fiche de formules et synthèse')+'</span></span>':'<span class="pr'+(d>=1?' full':'')+'"><span class="pr-t">'+(ch.final?p.done+' / '+p.ns+' examens faits':p.k+' / '+p.fc+' cartes · QCM '+p.done+'/'+p.ns)+(p.pct!==null?'<span class="pr-s" title="Moyenne de tes meilleurs scores aux QCM">score '+p.pct+' %</span>':'')+'</span><span class="pr-l"><span class="bar"><i style="width:'+pc(d)+'%"></i></span><b>'+(d>=1?'✓ 100 %':pc(d)+' %')+'</b></span></span>')+'</a></li>'}).join('')+'</ol></section>').join('')+'</div>'+
    '<p class="howto">La progression d’un chapitre compte pour moitié les flashcards maîtrisées et pour moitié les séries de QCM faites : elle n’atteint 100 % que quand tout est fait. Le « score » est la moyenne de tes meilleurs résultats aux QCM. Tout est enregistré sur ton compte : tu la retrouves sur n’importe quel appareil. Les encadrés « Complément » signalent ce qui ne vient pas des diapositives ; les corrigés sont des propositions sauf mention contraire.</p>';
   buildSide(null); window.scrollTo(0,0);
 }
