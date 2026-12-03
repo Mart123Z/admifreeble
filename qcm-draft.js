@@ -27,6 +27,7 @@
   css.textContent = `
 .qd-host{position:relative}
 .qd-host.qd-on{padding-bottom:240px}
+.qd-host.qd-on,.qd-host.qd-on *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .qd-canvas{position:absolute;left:0;top:0;pointer-events:none;z-index:5}
 .qd-host.qd-on .qd-canvas{background:linear-gradient(var(--line),var(--line)) no-repeat left calc(100% - 240px)/100% 1px}
 .qd-bar{display:flex;justify-content:flex-end;align-items:center;gap:4px;max-width:720px;margin:0 auto 8px;position:relative;z-index:6;-webkit-user-select:none;user-select:none}
@@ -123,7 +124,7 @@
       if (!draws(e)) {                                   /* doigt avec stylet : défilement manuel, le tap reste un clic */
         S.scroll = { id: e.pointerId, y: e.clientY, moved: 0 }; return;
       }
-      e.preventDefault();
+      e.preventDefault(); noSel();
       try { Z.setPointerCapture(e.pointerId); } catch (err) {}
       S.suppress = Date.now() + 1e9;                     /* le clic qui suit un trait ne doit pas cocher une réponse */
       const [x, y] = pt(e);
@@ -131,13 +132,21 @@
       const s = { c: pref.c, w: e.pointerType === "pen" ? 2.6 : 2.4, p: [[x, y, e.pointerType === "pen" ? e.pressure : null]] };
       S.strokes.push(s); S.act = { id: e.pointerId, s }; line(s);
     }, sig);
+    /* Pas de sélection du texte en dessous pendant qu'on écrit (Safari / Apple Pencil). */
+    const noSel = () => { const sel = window.getSelection && window.getSelection(); if (sel && sel.rangeCount) sel.removeAllRanges(); };
+    Z.addEventListener("selectstart", e => { if (pref.on && !bar.contains(e.target)) e.preventDefault(); }, sig);
+    Z.addEventListener("touchstart", e => {
+      if (!pref.on || bar.contains(e.target)) return;
+      const t = e.touches[0];
+      if ((t && t.touchType === "stylus") || !penSeen) e.preventDefault();
+    }, { passive: false, signal: S.ac.signal });
     Z.addEventListener("pointermove", e => {
       if (S.scroll && e.pointerId === S.scroll.id) {
         const dy = e.clientY - S.scroll.y; S.scroll.y = e.clientY; S.scroll.moved += Math.abs(dy);
         window.scrollBy(0, -dy); return;
       }
       if (!S.act || e.pointerId !== S.act.id) return;
-      e.preventDefault();
+      e.preventDefault(); noSel();
       const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
       for (const ev of (evs.length ? evs : [e])) {
         const [x, y] = pt(ev);
