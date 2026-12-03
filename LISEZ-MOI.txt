@@ -12,6 +12,7 @@ Contenu du dossier
   global-history-fr.js  version française du cours, chargée quand on choisit FR
   img/                  images du cours Global History
   ink.js                annotations au stylet sur le cours (compte admin uniquement)
+  qcm-draft.js          brouillon par-dessus les questions de QCM (admin uniquement, effacé à chaque question)
 
 Deux services gratuits, sans carte bancaire :
   - Firebase (Google) : comptes + sauvegarde (offre « Spark » gratuite)
