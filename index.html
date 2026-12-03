@@ -7859,6 +7859,7 @@ function renderQuiz(p){
       <div class="q-prog"><i style="width:${i/qs.length*100}%"></i></div>
       ${q.src?`<div class="q-src">${q.src}</div>`:''}<div class="q-text">${q.q}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="l">${'ABCDE'[k]}</span><span>${o.t}</span></button>`).join('')}</div>
       <div class="qx"></div></div>`;
+    if(window.QDraft) QDraft.attach(Z);
     const multi=Array.isArray(q.a), ansTxt=multi?q.a.map(k=>q.o[k]).join(' + '):q.o[q.a];
     const reveal=(ok,bad)=>{Z.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(q.opts[j].ok)x.classList.add('right')});(bad||[]).forEach(x=>x.classList.add('wrong'));
       if(!ok)missed.push(q);else score++;
@@ -7870,6 +7871,7 @@ function renderQuiz(p){
     else Z.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;reveal(q.opts[k].ok,q.opts[k].ok?[]:[b])});
   }
   function end(){
+    if(window.QDraft) QDraft.detach(Z);
     const s=sets[cur], best=Math.max(store.get(s.key,0),score); store.set(s.key,best);
     const pct=Math.round(score/qs.length*100);
     const msg=pct>=85?'Très solide. Tu peux passer à la série suivante.':pct>=60?'Bonne base. Relis les points manqués ci-dessous.':'Reprends la synthèse puis refais la série.';
@@ -8087,6 +8089,7 @@ window.__appStart=function(){NOTES.reload();if(!window.__appStarted){window.__ap
 <script src="synth-figs.js"></script>
 <script src="wb.js?v=2"></script>
 <script src="ink.js?v=3"></script>
+<script src="qcm-draft.js"></script>
 <script src="firebase-config.js"></script>
 <script type="module" src="auth.js"></script>
 </body></html>
