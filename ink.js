@@ -17,8 +17,8 @@
   const HLC = ["#FFD400", "#7BE07B", "#FF8FC8", "#6CC6FF", "#FFA94D"];
   const WIDTHS = { pen: [1.6, 3, 6], hl: [12, 20, 30] };
   const SKIP_TABS = { flash: 1, qcm: 1 };
-  const BLOCK = "h1,h2,h3,h4,h5,p,li,tr,dt,dd,pre,blockquote,figure,img,svg,table,section,article,.def,.box,.sy-fig,.tbl,.etw,.eb,.ess-idea,.ess-head,.sb-stack";
-  const FIG = "svg,img,figure,table,.sy-fig,.tbl,.etw,.sb-stack";
+  const BLOCK = "h1,h2,h3,h4,h5,p,li,tr,dt,dd,pre,blockquote,figure,img,svg,table,section,article,.def,.box,.sy-fig,.tbl,.etw,.eb,.ess-idea,.ess-head,.sb-stack,.exw";
+  const FIG = "svg,img,figure,table,.sy-fig,.tbl,.etw,.sb-stack,.exw";
   const NOT_ANCHOR = ".ink-layer,.toc,.memo-pill";
   const MAXLEN = 900000;
   const r1 = v => Math.round(v * 10) / 10;
