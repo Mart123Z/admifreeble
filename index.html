@@ -446,6 +446,7 @@ body{margin:0}
 .ess-tag{order:3;font-family:var(--f-mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
 .ess-idea{margin:0 0 18px;padding:12px 16px;background:var(--accent-soft);border-radius:10px;font-size:15.5px;line-height:1.55}
 .ess-idea b:first-child{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.ess-glob{font-size:15px}.ess-glob p{margin:0 0 8px}.ess-glob p:last-child{margin-bottom:0}.ess-glob p b:first-child{display:inline;font-size:inherit;letter-spacing:normal;text-transform:none;color:inherit;margin:0}
 .ess-grid{columns:2 330px;column-gap:16px}
 .eb{break-inside:avoid;margin:0 0 14px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:11px 14px;font-size:14.2px;line-height:1.5}
 .eb h3{font-family:var(--f-body);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 7px;font-weight:600}
@@ -878,7 +879,7 @@ function essHTML(E,o){
     return '<section class="eb eb-'+b.k+'"><h3>'+b.t+'</h3>'+c+'</section>';
   };
   return '<article class="ess-sheet"><header class="ess-head"><span class="ess-kicker">'+o.course+' · '+o.label+'</span><h2>'+o.title+'</h2><span class="ess-tag">Fiche de révision</span></header>'+
-    '<p class="ess-idea"><b>L’essentiel en une phrase</b>'+E.idea+'</p><div class="ess-grid">'+E.blocks.map(blk).join('')+'</div></article>';
+    '<p class="ess-idea"><b>L’essentiel en une phrase</b>'+E.idea+'</p>'+(E.glob?'<div class="ess-idea ess-glob"><b>L’essentiel en global</b>'+E.glob+'</div>':'')+'<div class="ess-grid">'+E.blocks.map(blk).join('')+'</div></article>';
 }
 const ESS_CSS=`
 .ess-sheet{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,30px);box-shadow:0 1px 0 var(--line)}
@@ -888,6 +889,7 @@ const ESS_CSS=`
 .ess-tag{order:3;font-family:var(--f-mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
 .ess-idea{margin:0 0 18px;padding:12px 16px;background:var(--accent-soft);border-radius:10px;font-size:15.5px;line-height:1.55}
 .ess-idea b:first-child{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.ess-glob{font-size:15px}.ess-glob p{margin:0 0 8px}.ess-glob p:last-child{margin-bottom:0}.ess-glob p b:first-child{display:inline;font-size:inherit;letter-spacing:normal;text-transform:none;color:inherit;margin:0}
 .ess-grid{columns:2 330px;column-gap:16px}
 .eb{break-inside:avoid;margin:0 0 14px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:11px 14px;font-size:14.2px;line-height:1.5}
 .eb h3{font-family:var(--f-body);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 7px;font-weight:600}
