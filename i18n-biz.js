@@ -9,7 +9,7 @@
     "Réinitialiser les mots masqués": "Reset hidden words",
     "Télécharger le cours (PDF)": "Download the course (PDF)", "Télécharger la fiche (PDF)": "Download the sheet (PDF)", "Préparation…": "Preparing…",
     "L’essentiel du chapitre sur une fiche, à relire juste avant l’examen.": "The chapter’s essentials on one sheet, to reread just before the exam.",
-    "L’essentiel en une phrase": "In one sentence", "Sommaire": "Contents", "À propos des corrigés": "About the answers",
+    "L’essentiel en une phrase": "In one sentence", "L’essentiel en global": "The big picture", "Sommaire": "Contents", "À propos des corrigés": "About the answers",
     "Recommencer cette série": "Restart this round", "Recommencer (ordre mélangé)": "Restart (shuffled order)",
     "Choisis la bonne catégorie pour chaque élément.": "Choose the right category for each item.",
     /* Flashcards */
