@@ -2,8 +2,8 @@
    Trois sujets complets : un QCM de 20 questions (sur 10, points négatifs) puis des exercices.
    - Chaque question est suivie d'une zone vide (petits carreaux) pour écrire au stylet (ink.js).
    - Le QCM commence par une grille de réponses à remplir à la main.
-   - Le bouton « Afficher la correction » ouvre le corrigé À DROITE de chaque question ;
-     la zone d'écriture garde ses proportions (ink.js la met à l'échelle avec ce qu'on y a écrit).
+   - La colonne de droite est toujours réservée au corrigé (masqué, mais à sa place) : l'afficher
+     ne déplace ni ne rétrécit rien. Une poignée sous chaque zone permet de l'agrandir.
    - Sujet 1 = examen final du 15/12/22, repris mot pour mot (corrigé du professeur) ;
      les encadrés « Complément » signalent ce qui a été ajouté. */
 (function () {
@@ -30,8 +30,7 @@
 .xm .tbl.xdata{display:inline-block;max-width:100%}
 .xm .tbl.xdata th,.xm .tbl.xdata td{text-align:center;padding:6px 12px}
 .xm .tbl.xdata th{text-transform:none;letter-spacing:0;font-size:13px}
-.xq{display:grid;grid-template-columns:minmax(0,1fr);gap:0 var(--xgap);margin:0 0 18px}
-.xm.cor .xq{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.xq{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 var(--xgap);margin:0 0 18px}
 .xl{min-width:0}
 .xl>p:first-child,.xl>.xqq{margin-top:0}
 .xsub{margin:18px 0 8px;font-weight:600}
@@ -41,8 +40,15 @@
   background-size:2.5% calc(2.5% / var(--r,1));background-position:-1px -1px}
 .exw::after{content:"Ta réponse";position:absolute;right:10px;bottom:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);opacity:.55;pointer-events:none}
 .xq-qcm .exw::after{content:"Brouillon"}
-.xc{display:none;min-width:0}
-.xm.cor .xc{display:block}
+.xc{position:relative;min-width:0}
+.xc .xcb{visibility:hidden}
+.xm.cor .xc .xcb{visibility:visible}
+.xc::before{content:"Correction masquée";position:absolute;inset:0 0 auto 0;min-height:64px;display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--line);border-radius:10px;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.xm.cor .xc::before{display:none}
+.exw-grip{position:relative;z-index:7;display:flex;align-items:center;justify-content:center;gap:6px;height:26px;margin:0 0 6px;border-radius:8px;color:var(--muted);font-size:11.5px;cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none}
+.exw-grip::before{content:"";width:44px;height:5px;border-radius:3px;background:var(--line)}
+.exw-grip:hover,.exw-grip.drag{background:var(--surface);color:var(--ink)}
+.exw-grip span{opacity:.8}
 .xcb{background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 35%,transparent);border-left:4px solid var(--blue);border-radius:10px;padding:10px 14px;font-size:14.5px;color:var(--ink)}
 .xcb>b.t{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
 .xcb p{margin:0 0 8px}.xcb p:last-child{margin-bottom:0}
@@ -72,7 +78,7 @@
 .xm .xtot span{display:inline-block;min-width:90px;border-bottom:1.5px solid var(--ink);height:34px;vertical-align:bottom}
 .xbar{background:var(--gold-soft);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14.5px}
 .xbar b.t{display:block;color:var(--gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
-@media (max-width:760px){.xm.cor .xq{grid-template-columns:minmax(0,1fr)}.xm.cor .xc{margin-top:8px}}
+@media (max-width:760px){.xq{grid-template-columns:minmax(0,1fr)}.xc{margin-top:8px}}
 @media print{.xm-bar,.xm-fab{display:none}}
 `;
   document.head.appendChild(css);
@@ -92,6 +98,7 @@
   const phil = d => window.curve(x => 1600 / (x + 4) - 10 + d, 8, 92, 2);
 
   /* ---------- Rendu ---------- */
+  const zoneHTML = r => '<div class="exw" data-r0="' + r + '" style="aspect-ratio:1/' + r + ";--r:" + r + '"></div><div class="exw-grip" title="Tirer pour agrandir ou réduire la zone d’écriture"><span>Tirer pour agrandir</span></div>';
   function qcmGrid(n) {
     const half = Math.ceil(n / 2);
     let rows = "";
@@ -110,7 +117,7 @@
     Q.forEach((q, i) => {
       s += '<div class="xq xq-qcm"><div class="xl"><p class="xqq"><b>' + (i + 1) + ".</b> " + q.q + '</p><ol class="xo">' +
         q.o.map((o, k) => "<li><b>" + LET[k] + ".</b><span>" + o + "</span></li>").join("") + "</ol>" +
-        '<div class="exw" style="aspect-ratio:1/.16;--r:.16"></div></div>' +
+        zoneHTML(.26)+"</div>" +
         '<div class="xc"><div class="xcb"><b class="t">Correction</b><p><span class="xk">' + q.a.split("").join(", ") + "</span>" + q.e + "</p></div></div></div>";
     });
     return s;
@@ -118,8 +125,8 @@
   function itemHTML(it) {
     if (it.sub) return '<p class="xsub">' + it.sub + "</p>";
     if (it.html) return it.html;
-    const z = it.z || .5;
-    return '<div class="xq"><div class="xl">' + it.q + '<div class="exw" style="aspect-ratio:1/' + z + ";--r:" + z + '"></div></div>' +
+    const z = Math.round((it.z || .5) * 1.5 * 100) / 100;
+    return '<div class="xq"><div class="xl">' + it.q + zoneHTML(z) + "</div>" +
       '<div class="xc"><div class="xcb"><b class="t">Correction</b>' + it.c + "</div></div></div>";
   }
   function examHTML(S) {
@@ -144,6 +151,27 @@
       if (window.INK && INK.refresh) { INK.refresh(); setTimeout(INK.refresh, 60); }
     };
     btns.forEach(b => b.addEventListener("click", () => set(!root.classList.contains("cor"))));
+    /* Poignées : agrandir / réduire une zone d'écriture (taille mémorisée sur l'appareil) */
+    const KEY = "xm-zones-" + S.id; let sizes = {};
+    try { sizes = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+    const zones = [...root.querySelectorAll(".exw")];
+    const setR = (z, r) => { z.style.aspectRatio = "1/" + r; z.style.setProperty("--r", r); };
+    zones.forEach((z, k) => { if (sizes[k]) setR(z, sizes[k]); });
+    root.querySelectorAll(".exw-grip").forEach((gEl, k) => {
+      const z = zones[k]; let d = null;
+      gEl.addEventListener("pointerdown", e => {
+        e.preventDefault(); e.stopPropagation(); gEl.setPointerCapture(e.pointerId); gEl.classList.add("drag");
+        const r = z.getBoundingClientRect(); d = { y: e.clientY, h: r.height, w: r.width };
+      });
+      gEl.addEventListener("pointermove", e => {
+        if (!d) return;
+        const h = Math.max(d.w * .12, d.h + e.clientY - d.y), r = Math.round(h / d.w * 1000) / 1000;
+        setR(z, r); sizes[k] = r; if (window.INK && INK.refresh) INK.refresh();
+      });
+      const end = () => { if (!d) return; d = null; gEl.classList.remove("drag"); try { localStorage.setItem(KEY, JSON.stringify(sizes)); } catch (e) {} };
+      gEl.addEventListener("pointerup", end); gEl.addEventListener("pointercancel", end);
+      gEl.addEventListener("dblclick", () => { const r0 = +z.dataset.r0; setR(z, r0); delete sizes[k]; try { localStorage.setItem(KEY, JSON.stringify(sizes)); } catch (e) {} if (window.INK && INK.refresh) INK.refresh(); });
+    });
     set(false);
   }
   function fiche(S) {
