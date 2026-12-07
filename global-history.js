@@ -46,6 +46,16 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 GH.shuf=shuf;
 const CSS=`
 .fr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 16px;margin:0 0 18px}
+.fr-sc{margin:0 0 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.fr-sc>summary,.fr-s>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:12px 16px;font-weight:600}
+.fr-sc>summary::-webkit-details-marker,.fr-s>summary::-webkit-details-marker{display:none}
+.fr-sc>summary:before,.fr-s>summary:before{content:"▸";color:var(--accent);display:inline-block;transition:transform .2s}
+.fr-sc[open]>summary:before,.fr-s[open]>summary:before{transform:rotate(90deg)}
+.fr-sc>summary small,.fr-s>summary small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:13px}
+.fr-sc>.in{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:0 12px 12px}
+.fr-s{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.fr-s>summary{padding:10px 14px;font-family:var(--f-display);font-size:17px}
+.fr-s>.fr{margin:0 10px 10px}
 .fr-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
 .fr-top b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:6px}
 .fr-cat{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 10px;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -321,7 +331,114 @@ sections:[
  ['1848 · 1867','Manifesto; Capital','Marx.','idee'],
  ['1869','Suez Canal','Shortens the route to India.','eco'],
  ['2013','Belt and Road Initiative','The New Silk Roads.','eco']
-],'The course at a glance')+`<p class="tiny">Centuries in bold are those used in the matching exercises of past exams.</p>`},
+],'The course at a glance')+`<p class="tiny">Centuries in bold are those used in the matching exercises of past exams.</p>`+'<details class="fr-sc"><summary>Timelines by century (13th → 19th) <small>Click a century to open its timeline.</small></summary><div class="in">'+[
+ ['13th century','1201–1300 · Venice, Mongols, Marco Polo',GH.frise([
+  ['1202','Fibonacci, <i>Liber Abaci</i>','Spreads Hindu-Arabic numerals and merchant arithmetic in Europe.','idee'],
+  ['1204','Fourth Crusade','Venice (Doge Dandolo) diverts the crusade, takes Constantinople and carves out an Aegean empire.','pol'],
+  ['1206','Genghis Khan, Great Khan','Mongols unified: start of the largest land empire.','pol'],
+  ['1215','Magna Carta','The English king accepts limits on his power, notably over taxation.','pol'],
+  ['1252','Gold florin (Florence)','Gold coinage returns to Western Europe (Genoa mints gold the same year).','eco'],
+  ['c. 1250–1350','Pax Mongolica','The Mongols secure the Silk Roads: merchants and missionaries travel.','eco'],
+  ['1271–1295','Marco Polo’s journey','Venice → Kublai Khan’s court → return by sea.','nav'],
+  ['c. 1277','Genoese galleys to Bruges','First direct sea link Mediterranean → North Sea via Gibraltar.','nav'],
+  ['1279','End of the Song, Yuan China','Kublai Khan completes the conquest of China.','pol'],
+  ['1284','Venetian ducat','3.5 g gold coin: the benchmark currency of Mediterranean trade for centuries.','eco'],
+  ['1291','Fall of Acre','End of the Crusader states; the Vivaldi brothers (Genoa) try to reach India via the Atlantic.','pol'],
+  ['1298','<i>The Travels</i>','Marco Polo, a prisoner of Genoa, dictates his account.','idee']
+ ],'13th century')],
+ ['14th century','1301–1400 · Crises, plague, Italian bankers',GH.frise([
+  ['1314','Flanders muda','Regular Venetian galley convoys to Bruges and London.','eco'],
+  ['1324','Mansa Musa’s pilgrimage','The king of Mali spends so much gold in Cairo that its value falls.','eco'],
+  ['1325–1354','Ibn Battuta’s travels','From Morocco to China: the reach of the Muslim world and the Indian Ocean.','nav'],
+  ['1337','Hundred Years’ War begins','France against England (until 1453): war is costly for kings.','pol'],
+  ['1343–1346','Bardi and Peruzzi collapse','Florentine banks fail when Edward III defaults.','eco'],
+  ['1347–1352','Black Death','Arrives via Caffa and Messina; a third of Europe dies, wages rise.','eco'],
+  ['1356','First Hanseatic diet','Lübeck gathers the merchant towns of the Baltic and North Sea.','eco'],
+  ['1368','Ming dynasty','End of the Yuan; China gradually turns inward (maritime bans).','pol'],
+  ['1378','Ciompi revolt','Wool workers rise up in Florence.','pol'],
+  ['1378–1381','War of Chioggia','Venice defeats Genoa and dominates Levant trade.','pol'],
+  ['1397','Medici Bank','Founded in Florence: branches across Europe, bills of exchange.','eco']
+ ],'14th century')],
+ ['15th century','1401–1500 · Zheng He, Portugal, Columbus',GH.frise([
+  ['1405–1433','Zheng He’s expeditions','7 giant Chinese fleets as far as East Africa, then a halt.','nav'],
+  ['1415','Capture of Ceuta','Henry the Navigator: start of Portuguese expansion.','nav'],
+  ['1419–1427','Madeira and the Azores','Atlantic islands settled; sugar on Madeira.','nav'],
+  ['1434','Cape Bojador','Gil Eanes passes the limit of the known African coast.','nav'],
+  ['1444','Lagos slave market','First enslaved Africans sold in Portugal.','eco'],
+  ['c. 1450','Gutenberg’s press','Movable type in Mainz; Bible c. 1455.','tech'],
+  ['1453','Fall of Constantinople','The Ottomans control routes to Asia (Hundred Years’ War also ends).','pol'],
+  ['1487–1488','Bartolomeu Dias','Rounds the Cape of Good Hope.','nav'],
+  ['1492','Granada and Columbus','End of the Reconquista; Columbus reaches the Caribbean.','nav'],
+  ['1494','Treaty of Tordesillas','The world split between Castile and Portugal.','pol'],
+  ['1494','Pacioli, double entry','The <i>Summa</i> spreads double-entry bookkeeping.','idee'],
+  ['1497–1499','Vasco da Gama','Sea route to Calicut (India).','nav'],
+  ['1500','Cabral in Brazil','Trap: 1500 still belongs to the <b>15th century</b>.','nav']
+ ],'15th century')],
+ ['16th century','1501–1600 · Iberian empires, American silver',GH.frise([
+  ['1510–1511','Goa and Malacca','Albuquerque builds the Portuguese Estado da Índia.','pol'],
+  ['1517','Protestant Reformation','Luther’s 95 Theses.','idee'],
+  ['1518','First slave-trade licences','Charles V authorises the direct slave trade to Spanish America (future asiento).','eco'],
+  ['1519','Charles V emperor','An empire “on which the sun never sets”.','pol'],
+  ['1519–1521','Cortés and the Aztecs','Conquest of Tenochtitlan.','pol'],
+  ['1519–1522','Magellan / Elcano','First circumnavigation.','nav'],
+  ['1531','Antwerp exchange','Antwerp, Europe’s financial hub and market for Portuguese spices.','eco'],
+  ['1545','Potosí','Huge silver mines: American silver floods the world, as far as China.','eco'],
+  ['1557','Philip II bankrupt; Macau','First Spanish default; the Portuguese settle in Macau.','eco'],
+  ['1565–1571','Manila galleon','Return route across the Pacific (1565); Manila founded (1571).','nav'],
+  ['1568','Dutch Revolt','Start of the Eighty Years’ War against Spain.','pol'],
+  ['1585','Fall of Antwerp','Merchants and capital flee to Amsterdam.','pol'],
+  ['1588','Spanish Armada','The Spanish fleet fails against England.','pol'],
+  ['1600','East India Company','Charter of 31 December 1600: trap, still the <b>16th century</b>.','eco']
+ ],'16th century')],
+ ['17th century','1601–1700 · Amsterdam’s Golden Age',GH.frise([
+  ['1602','VOC','First great joint-stock company, monopoly on Asia.','eco'],
+  ['1609','Bank of Amsterdam; <i>Mare Liberum</i>','Stable bank money; Grotius defends freedom of the seas; Twelve Years’ Truce.','eco'],
+  ['1619','Batavia','Coen founds the VOC’s Asian headquarters (Jakarta).','nav'],
+  ['1621','WIC','Dutch West India Company: Americas, Africa, slave trade.','eco'],
+  ['1626','New Amsterdam','Manhattan purchased; becomes New York in 1664.','nav'],
+  ['1636–1637','Tulip mania','Speculative bubble on tulip bulbs.','eco'],
+  ['1644','Fall of the Ming','The Manchus found the Qing dynasty.','pol'],
+  ['1648','Westphalia / Münster','Spain recognises the Dutch Republic.','pol'],
+  ['1651','Navigation Act','English mercantilism against Dutch carrying trade; Anglo-Dutch wars.','eco'],
+  ['1652','Cape Town','Van Riebeeck founds a VOC supply station.','nav'],
+  ['1664','Colbert’s East India Company','French mercantilism copies the Dutch model.','eco'],
+  ['1672','Rampjaar','“Disaster year”: the Dutch Republic attacked on all sides.','pol'],
+  ['1688','Glorious Revolution','William of Orange king of England: credible public finance.','pol'],
+  ['1694','Bank of England','Funds public debt and England’s wars.','eco']
+ ],'17th century')],
+ ['18th century','1701–1800 · Slave trade, Enlightenment, machines',GH.frise([
+  ['1712','Newcomen engine','Steam pump for coal mines.','tech'],
+  ['1713','Treaty of Utrecht','Britain gains the asiento (slave trade to Spanish America).','pol'],
+  ['1720','Law and South Sea crashes','Financial bubbles in Paris and London.','eco'],
+  ['1733','Flying shuttle','John Kay speeds up weaving.','tech'],
+  ['1756–1763','Seven Years’ War','A global imperial war; France loses Canada.','pol'],
+  ['1757','Plassey; Canton system','The EIC gains Bengal; China limits European trade to Canton.','pol'],
+  ['1758','<i>Tableau économique</i>','Quesnay and the physiocrats: land alone creates wealth.','idee'],
+  ['1764–1769','Jenny, water frame, Watt','Spinning machines; Watt’s patent (1769).','tech'],
+  ['1776','<i>The Wealth of Nations</i>','Adam Smith; American independence the same year.','idee'],
+  ['1789','French Revolution','Debt from Franco-British wars is one cause.','pol'],
+  ['1791','Saint-Domingue revolution','Slave revolt in the leading sugar colony (Haiti in 1804).','pol'],
+  ['1793','Macartney mission','Emperor Qianlong refuses to open China to British trade.','pol'],
+  ['1799','VOC dissolved','End of the greatest company of the 17th century.','eco']
+ ],'18th century')],
+ ['19th century','1801–1900 · Industry, opium, Great Divergence',GH.frise([
+  ['1807','British slave trade abolished','The Royal Navy then hunts slave ships.','pol'],
+  ['1815','Waterloo, Congress of Vienna','European peace and British naval supremacy.','pol'],
+  ['1817','Ricardo, comparative advantage','<i>Principles of Political Economy</i>: basis of free trade.','idee'],
+  ['1825–1830','First railways','Stockton–Darlington (1825), Liverpool–Manchester (1830).','tech'],
+  ['1833','British slavery abolished','Planters are compensated, not the enslaved.','pol'],
+  ['1839–1842','First Opium War','Treaty of Nanjing: British Hong Kong, open ports.','pol'],
+  ['1846','Corn Laws repealed','Britain chooses free trade.','eco'],
+  ['1848','<i>Communist Manifesto</i>','Marx and Engels; revolutions across Europe.','idee'],
+  ['1851','Great Exhibition','The Crystal Palace shows off the “workshop of the world”.','tech'],
+  ['1853–1854','Commodore Perry in Japan','Japan forced open.','nav'],
+  ['1856–1860','Second Opium War','Summer Palace sacked; opium legalised.','pol'],
+  ['1867','<i>Capital</i>','Marx analyses industrial capitalism.','idee'],
+  ['1868','Meiji era','Japan industrialises at speed.','pol'],
+  ['1869','Suez Canal','Shortens the route to India and Asia.','eco'],
+  ['1884–1885','Berlin Conference','Europeans carve up Africa.','pol']
+ ],'19th century')]
+].map(s=>'<details class="fr-s"><summary>'+s[0]+' <small>'+s[1]+'</small></summary>'+s[2]+'</details>').join('')+'</div></details>'},
 {id:'plan',title:'1. The course: outline and objectives',html:`
 <p>A course in <b>economic history (13th–19th c.)</b> in <b>9 sessions</b>. Everything must be submitted <b>in English</b> (outline, position paper, slides, presentation, synthesis, final exam).</p>
 <div class="tbl"><table><tr><th>Part</th><th>Content</th><th>Sheet</th></tr>
