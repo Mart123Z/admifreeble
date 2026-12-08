@@ -7944,6 +7944,10 @@ M.courses.push({"id": "aptb", "name": "APTB", "short": "APTB", "accent": "aptb",
  {"id":"xm-eco-3","num":"E3","extra":true,"label":"Examen final 3","title":"Macroéconomie · Sujet blanc n° 3","lede":"QCM de 20 questions, PIB et croissance, choc pétrolier dans AD-AS, politique monétaire en changes flottants, Phillips et Friedman, marché du travail."});}
 Object.assign(META,{"xm-eco-1":{"fid":"xm-eco-1","fc":0,"q":0,"q1":0,"series":[],"method":true,"tabs":["Sujet et copie"]},"xm-eco-2":{"fid":"xm-eco-2","fc":0,"q":0,"q1":0,"series":[],"method":true,"tabs":["Sujet et copie"]},"xm-eco-3":{"fid":"xm-eco-3","fc":0,"q":0,"q1":0,"series":[],"method":true,"tabs":["Sujet et copie"]}});
 ["xm-eco-1","xm-eco-2","xm-eco-3"].forEach(id=>{CH[id]=()=>window.XMECO.fiche(id)});
+/* Grand Test : épreuves blanches de 100 questions + actualités (fabriques et données dans grand-test.js) */
+M.courses.push({"id": "grand", "name": "Grand Test", "short": "Grand Test", "accent": "grand", "unit": "Test", "footer": "Grand Test · épreuves blanches de 100 questions (barème 1 / 2 / 3 points, réponses multiples, réponse E, points négatifs) et fiche d’actualité. Corrigés proposés ; actualité vérifiée au 8 décembre 2026.", "chapters": [{"id": "gt-actu", "num": "★", "label": "Actualités", "title": "Actualités à retenir (2026)", "lede": "France, économie, banques centrales, Iran, Gaza, États-Unis, Europe, prix et sport : ce qu’il faut savoir pour les questions d’actualité, à jour au 8 décembre 2026."}, {"id": "gt-1", "num": "1", "label": "Grand test 1", "title": "Sujet de référence (ancien grand test)", "lede": "Les 100 questions de l’ancien grand test, à faire en conditions réelles avec grille de réponses, points négatifs et corrigé détaillé."}, {"id": "gt-2", "num": "2", "label": "Grand test 2", "title": "Sujet inédit n° 2", "lede": "100 nouvelles questions au même format : maths, macro, micro, droit, Excel, Global History, Business Exploration, English, Scratch et actualité 2026."}]});
+Object.assign(META,{"gt-actu": {"fid": "gtactu", "fc": 29, "q": 30, "q1": 7, "series": [{"key": "best", "n": 7}, {"key": "best1", "n": 8}, {"key": "best2", "n": 15}, {"key": "bestmix", "n": 20}], "tabs": ["Fiche de révision", "Synthèse", "Flashcards", "QCM"]}, "gt-1": {"fid": "gt-1", "fc": 0, "q": 0, "q1": 0, "series": [], "method": true, "tabs": ["Épreuve", "Corrigé", "Modalités"]}, "gt-2": {"fid": "gt-2", "fc": 0, "q": 0, "q1": 0, "series": [], "method": true, "tabs": ["Épreuve", "Corrigé", "Modalités"]}});
+["gt-actu","gt-1","gt-2"].forEach(id=>{CH[id]=()=>window.GT.fiche(id)});
 const ALL=[];M.courses.forEach(c=>c.chapters.forEach((ch,i)=>ALL.push({c,ch,i})));
 const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -8100,6 +8104,7 @@ window.__appStart=function(){NOTES.reload();if(!window.__appStarted){window.__ap
 <script src="synth-figs.js"></script>
 <script src="wb.js?v=2"></script>
 <script src="eco-exams.js?v=2"></script>
+<script src="grand-test.js?v=1"></script>
 <script src="ink.js?v=4"></script>
 <script src="qcm-draft.js?v=2"></script>
 <script src="firebase-config.js"></script>
