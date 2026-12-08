@@ -55,6 +55,7 @@ details[open]>summary>.mchev{transform:rotate(90deg)}
 .mx-eg{border:0;border-left:3px solid var(--blue);border-radius:0;background:transparent}
 .mx-eg>summary{padding:4px 12px}.mx-eg>.mx-b{padding:0 14px 4px}
 .mintro{font-size:15.5px}
+.mx .tbl{overflow-x:auto}.mx .tbl td,.mx .tbl th{white-space:nowrap}
 .prose th .katex{text-transform:none}
 .mcalc{font-size:15px;line-height:1.75}
 .mcalc .katex-display{margin:.35em 0}
