@@ -48,6 +48,14 @@ details[open]>summary>.mchev{transform:rotate(90deg)}
 .mx-sol>summary .mchev{color:var(--ok)}
 .mx-sol[open]{padding-bottom:12px;background:color-mix(in srgb,var(--ok) 5%,transparent);border-radius:0 0 12px 12px}
 .mx-sol>div>*:last-child{margin-bottom:0}
+.mlb{margin:0 0 14px}.mlb>p.mlb-h{margin:0 0 4px}
+.mlb b.t{font-weight:700}
+.mlb-nb b.t{color:var(--gold)}.mlb-rap b.t{color:var(--blue)}.mlb-met b.t{color:var(--muted)}
+.mlb .mfd{margin-left:0}
+.mx-eg{border:0;border-left:3px solid var(--blue);border-radius:0;background:transparent}
+.mx-eg>summary{padding:4px 12px}.mx-eg>.mx-b{padding:0 14px 4px}
+.mintro{font-size:15.5px}
+.prose th .katex{text-transform:none}
 .mcalc{font-size:15px;line-height:1.75}
 .mcalc .katex-display{margin:.35em 0}
 .mtwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 22px;align-items:start}
@@ -116,7 +124,17 @@ table.ef td .katex{white-space:nowrap}
   /* ---------- Encadrés du cours (même mise en forme partout) ---------- */
   const BOX = { def: "Définition", thm: "Théorème", prop: "Proposition", ret: "À retenir", nb: "NB", rq: "Remarque", rap: "Rappel", met: "Méthode", not: "Notation" };
   const CLS = { def: "def", thm: "thm", prop: "thm", ret: "ret", nb: "nb", rq: "nb", rap: "rap", met: "met", not: "def" };
-  const box = (k, html, title) => '<div class="mb mb-' + CLS[k] + '"><b class="t">' + (title || BOX[k]) + "</b>" + fmt(html) + "</div>";
+  /* Définitions, théorèmes, propositions et « À retenir » restent encadrés ; remarques, NB, rappels et
+     méthodes sont du texte normal précédé d'une étiquette (moins d'encadrés, plus lisible). */
+  const PLAIN = { rq: 1, nb: 1, rap: 1, met: 1 };
+  const box = (k, html, title) => {
+    const h = fmt(html), t = (title || BOX[k]);
+    if (PLAIN[k]) {
+      const inl = !/^\s*<(p|div|ul|ol|table|figure|svg)/i.test(h);
+      return '<div class="mlb mlb-' + CLS[k] + '">' + (inl ? '<p><b class="t">' + t + " :</b> " + h + "</p>" : '<p class="mlb-h"><b class="t">' + t + " :</b></p>" + h) + "</div>";
+    }
+    return '<div class="mb mb-' + CLS[k] + '"><b class="t">' + t + "</b>" + h + "</div>";
+  };
 
   /* ---------- Exemples et exercices ---------- */
   const CH_ = "<span class=\"mchev\" aria-hidden=\"true\">▶</span>";
