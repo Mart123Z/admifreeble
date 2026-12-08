@@ -18,26 +18,26 @@ MATHS.ch["maths-3"] = function () {
   E.e52 = { id: "e52", t: "52 p. 209", q: H`<p>Résoudre dans ¤\mathbb{R}¤ l’équation ¤6e^{2x}-1=\dfrac{1}{2}¤.</p>`,
     a: H`<p>¤D_f=\mathbb{R}¤</p>¤¤\begin{aligned}6e^{2x}-1=\frac{1}{2}&\iff 6e^{2x}=\frac{3}{2}\iff e^{2x}=\frac{3}{2\times 6}\iff e^{2x}=\frac{1}{4}\\&\iff \ln(e^{2x})=\ln\left(\tfrac{1}{4}\right)\iff 2x=\ln\left(\tfrac{1}{4}\right)\\&\iff x=\frac{1}{2}\ln\left(\tfrac{1}{4}\right)=-\frac{1}{2}\ln(4)=-\ln(2)\end{aligned}¤¤<p>¤S=\{-\ln(2)\}¤ (≈ −0,693)</p>` };
   E.e5 = { id: "e5", t: "5 p. 219", q: H`<p>Résoudre dans ¤\mathbb{R}¤ l’équation ¤\ln(-x)=\ln(x^2-6)¤.</p>`,
-    a: H`<p><b>1<sup>re</sup> condition</b> : ¤-x>0 \iff x<0 \iff x\in\,]-\infty\,;0[¤</p><p><b>2<sup>e</sup> condition</b> : ¤x^2-6>0 \iff (x-\sqrt{6})(x+\sqrt{6})>0¤</p>` +
+    a: H`<p><b>1<sup>re</sup> condition</b> : ¤-x>0 \iff x<0 \iff x\in\,]-\infty,0[¤</p><p><b>2<sup>e</sup> condition</b> : ¤x^2-6>0 \iff (x-\sqrt{6})(x+\sqrt{6})>0¤</p>` +
       signs(["−∞", "−√6", "√6", "+∞"], [["¤x^2-6¤", ["+", "0", "−", "0", "+"]]]) +
-      H`<p>¤\iff x\in\,]-\infty\,;-\sqrt{6}[\,\cup\,]\sqrt{6}\,;+\infty[¤. D’où ¤D_f=\,]-\infty\,;-\sqrt{6}[¤.</p>
+      H`<p>¤\iff x\in\,]-\infty,-\sqrt{6}[\,\cup\,]\sqrt{6},+\infty[¤. D’où ¤D_f=\,]-\infty,-\sqrt{6}[¤.</p>
 ¤¤\ln(-x)=\ln(x^2-6)\iff e^{\ln(-x)}=e^{\ln(x^2-6)}\iff -x=x^2-6\iff x^2+x-6=0¤¤
 <p>¤\Delta=1-4\times 1\times(-6)=25¤ : ¤x_1=\dfrac{-1+5}{2}=2\notin D_f¤ ; ¤x_2=\dfrac{-1-5}{2}=-3\in D_f¤.</p><p>D’où ¤S=\{-3\}¤.</p>` };
   E.e31 = { id: "e31", t: "31 p. 219", q: H`<p>Résoudre dans ¤\mathbb{R}¤ l’équation ¤\ln(x+3)+\ln(x+5)=1¤.</p>`,
-    a: H`<ul><li>¤x+3>0 \iff x>-3¤</li><li>¤x+5>0 \iff x>-5¤</li></ul><p>D’où ¤D_f=\,]-3\,;+\infty[¤.</p>
+    a: H`<ul><li>¤x+3>0 \iff x>-3¤</li><li>¤x+5>0 \iff x>-5¤</li></ul><p>D’où ¤D_f=\,]-3,+\infty[¤.</p>
 ¤¤\begin{aligned}\ln(x+3)+\ln(x+5)=1&\iff \ln\big((x+3)(x+5)\big)=1\\&\iff (x+3)(x+5)=e^1\\&\iff x^2+8x+15=e\\&\iff x^2+8x+15-e=0\end{aligned}¤¤
 ¤¤\Delta=8^2-4\times 1\times(15-e)=64-60+4e=4+4e\approx 14{,}873>0¤¤
 <p>D’où ¤x_1=\dfrac{-8+\sqrt{\Delta}}{2}\approx -2{,}0717\in D_f¤ et ¤x_2=\dfrac{-8-\sqrt{\Delta}}{2}\approx -5{,}928\notin D_f¤.</p>
 ¤¤S=\left\{\frac{-8+\sqrt{\Delta}}{2}\right\}=\left\{-4+\sqrt{1+e}\right\}\approx\{-2{,}0717\}¤¤` };
   E.e29 = { id: "e29", t: "29 p. 209", q: H`<p>Résoudre dans ¤\mathbb{R}¤ l’équation ¤\log_7(x)=3¤.</p>`,
-    a: H`<p>¤D_f=\,]0\,;+\infty[¤</p>¤¤\begin{aligned}\log_7(x)=3&\iff\frac{\ln(x)}{\ln(7)}=3\iff\ln(x)=3\ln(7)\\&\iff\ln(x)=\ln(7^3)\iff x=7^3\iff x=343\end{aligned}¤¤
+    a: H`<p>¤D_f=\,]0,+\infty[¤</p>¤¤\begin{aligned}\log_7(x)=3&\iff\frac{\ln(x)}{\ln(7)}=3\iff\ln(x)=3\ln(7)\\&\iff\ln(x)=\ln(7^3)\iff x=7^3\iff x=343\end{aligned}¤¤
 <p><b>Autre méthode</b> : ¤\log_7(x)=3 \Rightarrow 7^{\log_7(x)}=7^3 \Rightarrow x=343¤.</p><p>De même : ¤\ln(x)=A \iff \log_e(x)=A \iff x=e^A¤.</p>` };
   E.e43 = { id: "e43", t: "43 p. 209", q: H`<p>Résoudre dans ¤\mathbb{R}¤ l’équation ¤\log_x(12-x)=2¤.</p>`,
-    a: H`<p><b>1<sup>re</sup> condition</b> (la base est ¤b=x¤) : ¤x\in\,]0\,;1[\,\cup\,]1\,;+\infty[¤</p><p><b>2<sup>e</sup> condition</b> : ¤12-x>0 \iff x<12 \iff x\in\,]-\infty\,;12[¤</p><p>¤D_f=\,]0\,;1[\,\cup\,]1\,;12[¤</p>
+    a: H`<p><b>1<sup>re</sup> condition</b> (la base est ¤b=x¤) : ¤x\in\,]0,1[\,\cup\,]1,+\infty[¤</p><p><b>2<sup>e</sup> condition</b> : ¤12-x>0 \iff x<12 \iff x\in\,]-\infty,12[¤</p><p>¤D_f=\,]0,1[\,\cup\,]1,12[¤</p>
 ¤¤\begin{aligned}\log_x(12-x)=2&\iff\frac{\ln(12-x)}{\ln(x)}=2\iff\ln(12-x)=2\ln(x)=\ln(x^2)\\&\iff 12-x=x^2\iff x^2+x-12=0\end{aligned}¤¤
 <p>¤\Delta=49¤ : ¤x_1=\dfrac{-1+7}{2}=\dfrac{6}{2}=3\in D_f¤ ; ¤x_2=\dfrac{-1-7}{2}=\dfrac{-8}{2}=-4\notin D_f¤.</p><p>¤S=\{3\}¤</p>` };
   E.e4 = { id: "e4", t: "4 p. 219", q: H`<p>Résoudre dans ¤\mathbb{R}¤ l’équation ¤\log_2(x)+3\log_2(2)=\log_2\left(\dfrac{2}{x}\right)¤.</p>`,
-    a: H`<p><b>Condition 1</b> (la base) : ¤2\in\,]0\,;1[\,\cup\,]1\,;+\infty[¤, ok.</p><p><b>Condition 2</b> : ¤x>0¤.</p><p><b>Condition 3</b> : ¤\dfrac{2}{x}>0 \iff x>0¤.</p><p>D’où ¤D_f=\,]0\,;+\infty[¤.</p>
+    a: H`<p><b>Condition 1</b> (la base) : ¤2\in\,]0,1[\,\cup\,]1,+\infty[¤, ok.</p><p><b>Condition 2</b> : ¤x>0¤.</p><p><b>Condition 3</b> : ¤\dfrac{2}{x}>0 \iff x>0¤.</p><p>D’où ¤D_f=\,]0,+\infty[¤.</p>
 ¤¤\begin{aligned}&\iff \frac{\ln(x)}{\ln(2)}+3\,\frac{\ln(2)}{\ln(2)}=\frac{\ln(2/x)}{\ln(2)}\\&\iff \ln(x)+\ln(2^3)=\ln\left(\tfrac{2}{x}\right)\iff \ln(x)+\ln(8)=\ln\left(\tfrac{2}{x}\right)\\&\iff \ln(8x)=\ln\left(\tfrac{2}{x}\right)\iff 8x=\frac{2}{x}\iff 8x^2=2\iff x^2=\frac{1}{4}\\&\iff \left(x-\tfrac{1}{2}\right)\left(x+\tfrac{1}{2}\right)=0\iff x=-\tfrac{1}{2}\notin D_f\ \text{ ou }\ x=\tfrac{1}{2}\in D_f\end{aligned}¤¤<p>¤S=\left\{\tfrac{1}{2}\right\}¤</p>` };
   E.i1 = { id: "i1", t: "1", q: H`<p>On place un capital initial de 200 $ pendant une durée de 3 ans au taux d’intérêt annuel de 2 %. Déterminer la valeur acquise et le montant total des intérêts gagnés au terme des 3 années de placement, dans les 3 cas suivants :</p><ol type="a"><li>les intérêts sont composés annuellement ;</li><li>les intérêts sont composés semestriellement ;</li><li>les intérêts sont composés mensuellement.</li></ol><p>Quelle capitalisation choisir pour ce placement ?</p>`,
     a: H`<p><b>a)</b> ¤P=200¤ $ ; ¤i=¤ taux annuel ¤=0{,}02¤ ; ¤n=¤ nombre d’années ¤=3¤.</p>¤¤S=P(1+i)^n=200(1+0{,}02)^3=200(1{,}02)^3=212{,}24\ \$¤¤<p>Montant total des intérêts : ¤212{,}24-200=12{,}24¤ $.</p>
@@ -54,12 +54,12 @@ MATHS.ch["maths-3"] = function () {
 
   /* ===================== SYNTHÈSE ===================== */
   const S = [];
-  const lnexp = plot({ x: [-3, 7.5], y: [-3.5, 7.2], grid: true, tx: [1, 2, 3, 4, 5, 6, 7], ty: [1, 2, 3, 4, 5, 6, 7], c: [{ f: x => Math.exp(x), d: [-3, 2.05], k: "p", lab: "y = eˣ", at: [1.4, 6.6], an: "end" }, { f: x => x, k: "b", lab: "y = x", at: [6.2, 6.8], an: "end" }, { f: x => Math.log(x), d: [0.03, 7.5], k: "acc", lab: "y = ln(x)", at: [5.5, 2.3] }], p: [{ x: 0, y: 1, l: "(0 ; 1)", dx: -50, dy: -2 }, { x: 1, y: 0, l: "(1 ; 0)", dx: 4, dy: 16 }], h: 320 });
+  const lnexp = plot({ x: [-3, 7.5], y: [-3.5, 7.2], grid: true, tx: [1, 2, 3, 4, 5, 6, 7], ty: [1, 2, 3, 4, 5, 6, 7], c: [{ f: x => Math.exp(x), d: [-3, 2.05], k: "p", lab: "y = eˣ", at: [1.4, 6.6], an: "end" }, { f: x => x, k: "b", lab: "y = x", at: [6.2, 6.8], an: "end" }, { f: x => Math.log(x), d: [0.03, 7.5], k: "acc", lab: "y = ln(x)", at: [5.5, 2.3] }], p: [{ x: 0, y: 1, l: "(0, 1)", dx: -50, dy: -2 }, { x: 1, y: 0, l: "(1, 0)", dx: 4, dy: 16 }], h: 320 });
   S.push({ id: "lnexp", title: "I. Fonction ln(x) et fonction eˣ", html:
     H`<p>La fonction <b>logarithme népérien</b> ¤\ln¤ et la fonction <b>exponentielle</b> ¤x\mapsto e^x¤ (avec ¤e\approx 2{,}718¤) sont deux fonctions « miroirs » : l’une défait ce que fait l’autre. Elles servent à résoudre les équations où l’inconnue est en exposant, et en économie à travailler avec la croissance et les intérêts composés.</p>` + lnexp +
     '<div class="mtwo">' +
-    box("def", H`<p><b>¤\ln(x)¤</b></p><ul><li>¤D_f=\,]0\,;+\infty[¤</li><li>¤\ln(x)¤ est continue et dérivable sur ¤]0\,;+\infty[¤</li><li>¤\ln(x)¤ est strictement croissante sur ¤]0\,;+\infty[¤</li><li><i>Range</i> : ¤\ln(]0\,;+\infty[)=\,]-\infty\,;+\infty[¤</li></ul>` + vari(["0", "+∞"], [{ t: "−∞", h: false }, { t: "+∞", h: true }], "ln(x)"), "La fonction ln") +
-    box("def", H`<p><b>¤e^x¤</b></p><ul><li>¤D_f=\,]-\infty\,;+\infty[=\mathbb{R}¤</li><li>¤e^x¤ est continue et dérivable sur ¤]-\infty\,;+\infty[¤</li><li>¤e^x¤ est strictement croissante sur ¤]-\infty\,;+\infty[¤</li><li><i>Range</i> : ¤\exp(]-\infty\,;+\infty[)=\,]0\,;+\infty[¤</li></ul>` + vari(["−∞", "+∞"], [{ t: "0", h: false }, { t: "+∞", h: true }], "eˣ"), "La fonction exponentielle") + "</div>" +
+    box("def", H`<p><b>¤\ln(x)¤</b></p><ul><li>¤D_f=\,]0,+\infty[¤</li><li>¤\ln(x)¤ est continue et dérivable sur ¤]0,+\infty[¤</li><li>¤\ln(x)¤ est strictement croissante sur ¤]0,+\infty[¤</li><li><i>Range</i> : ¤\ln(]0,+\infty[)=\,]-\infty,+\infty[¤</li></ul>` + vari(["0", "+∞"], [{ t: "−∞", h: false }, { t: "+∞", h: true }], "ln(x)"), "La fonction ln") +
+    box("def", H`<p><b>¤e^x¤</b></p><ul><li>¤D_f=\,]-\infty,+\infty[=\mathbb{R}¤</li><li>¤e^x¤ est continue et dérivable sur ¤]-\infty,+\infty[¤</li><li>¤e^x¤ est strictement croissante sur ¤]-\infty,+\infty[¤</li><li><i>Range</i> : ¤\exp(]-\infty,+\infty[)=\,]0,+\infty[¤</li></ul>` + vari(["−∞", "+∞"], [{ t: "0", h: false }, { t: "+∞", h: true }], "eˣ"), "La fonction exponentielle") + "</div>" +
     H`<p>Retenez en particulier : on ne peut prendre le logarithme que d’un nombre <b>strictement positif</b>, et une exponentielle est <b>toujours strictement positive</b>.</p>` +
     box("prop", H`<p>Les courbes de ¤\ln(x)¤ et de ¤e^x¤ sont symétriques par rapport à la droite ¤y=x¤, donc ¤e^x¤ et ¤\ln(x)¤ sont des fonctions réciproques.</p>`, "Propriété 1") +
     box("rap", H`<p>¤f¤ et ¤g¤ sont des fonctions réciproques ssi ¤f\circ g(x)=g\circ f(x)=x¤. On a donc :</p>⟦⟦e^{\ln(x)}=x\ \ (x>0)\qquad\text{et}\qquad \ln(e^x)=x⟧⟧`) +
@@ -108,8 +108,8 @@ MATHS.ch["maths-3"] = function () {
 
   /* ===================== FLASHCARDS ===================== */
   const flashcards = [
-    { tag: "ln", q: "Domaine, variations et <i>range</i> de ¤\\ln(x)¤ ?", a: "¤D=\\,]0\\,;+\\infty[¤, continue, strictement croissante, <i>range</i> ¤\\mathbb{R}¤." },
-    { tag: "exp", q: "Domaine, variations et <i>range</i> de ¤e^x¤ ?", a: "¤D=\\mathbb{R}¤, continue, strictement croissante, <i>range</i> ¤]0\\,;+\\infty[¤ (toujours ¤>0¤)." },
+    { tag: "ln", q: "Domaine, variations et <i>range</i> de ¤\\ln(x)¤ ?", a: "¤D=\\,]0\,+\\infty[¤, continue, strictement croissante, <i>range</i> ¤\\mathbb{R}¤." },
+    { tag: "exp", q: "Domaine, variations et <i>range</i> de ¤e^x¤ ?", a: "¤D=\\mathbb{R}¤, continue, strictement croissante, <i>range</i> ¤]0\,+\\infty[¤ (toujours ¤>0¤)." },
     { tag: "ln / exp", q: "Lien entre ¤\\ln¤ et ¤e^x¤ ?", a: "Fonctions réciproques (courbes symétriques par rapport à ¤y=x¤) : ¤e^{\\ln(x)}=x¤ (¤x>0¤) et ¤\\ln(e^x)=x¤." },
     { tag: "Propriétés", q: "¤\\ln(ab)¤, ¤\\ln\\left(\\frac{a}{b}\\right)¤, ¤\\ln(a^n)¤, ¤\\ln\\left(\\frac{1}{a}\\right)¤ ?", a: "¤\\ln(a)+\\ln(b)¤ ; ¤\\ln(a)-\\ln(b)¤ ; ¤n\\ln(a)¤ ; ¤-\\ln(a)¤." },
     { tag: "Propriétés", q: "¤e^{a+b}¤, ¤e^{a-b}¤, ¤e^{-a}¤, ¤(e^a)^n¤ ?", a: "¤e^a e^b¤ ; ¤\\dfrac{e^a}{e^b}¤ ; ¤\\dfrac{1}{e^a}¤ ; ¤e^{an}¤." },
@@ -132,7 +132,7 @@ MATHS.ch["maths-3"] = function () {
   const ess = {
     idea: "¤\\ln¤ et ¤e^x¤ sont <b>réciproques</b> : on les utilise pour faire « descendre » une inconnue d’un exposant ou pour se débarrasser d’un logarithme. Le logarithme en <b>base b</b> se ramène à ¤\\ln¤, la <b>Cobb-Douglas</b> se linéarise avec ¤\\ln¤, et les <b>intérêts composés</b> suivent ¤S=P(1+i)^n¤.",
     blocks: [
-      { k: "form", t: "ln et exp", items: [["¤\\ln¤", "¤D=\\,]0;+\\infty[¤, croissante, <i>range</i> ¤\\mathbb{R}¤"], ["¤e^x¤", "¤D=\\mathbb{R}¤, croissante, <i>range</i> ¤]0;+\\infty[¤"], ["Réciproques", "¤e^{\\ln x}=x¤ (¤x>0¤), ¤\\ln(e^x)=x¤"], ["Valeurs", "¤\\ln 1=0¤, ¤\\ln e=1¤, ¤e^0=1¤"]] },
+      { k: "form", t: "ln et exp", items: [["¤\\ln¤", "¤D=\\,]0,+\\infty[¤, croissante, <i>range</i> ¤\\mathbb{R}¤"], ["¤e^x¤", "¤D=\\mathbb{R}¤, croissante, <i>range</i> ¤]0,+\\infty[¤"], ["Réciproques", "¤e^{\\ln x}=x¤ (¤x>0¤), ¤\\ln(e^x)=x¤"], ["Valeurs", "¤\\ln 1=0¤, ¤\\ln e=1¤, ¤e^0=1¤"]] },
       { k: "form", t: "Propriétés", items: [["¤\\ln(ab)¤", "¤\\ln a+\\ln b¤"], ["¤\\ln\\frac{a}{b}¤", "¤\\ln a-\\ln b¤"], ["¤\\ln a^n¤", "¤n\\ln a¤ ; ¤\\ln\\frac{1}{a}=-\\ln a¤"], ["¤e^{a+b}¤", "¤e^ae^b¤ ; ¤e^{a-b}=\\frac{e^a}{e^b}¤"], ["¤e^{-a}¤", "¤\\frac{1}{e^a}¤ ; ¤(e^a)^n=e^{an}¤"]] },
       { k: "mem", t: "Schéma : ¤\\ln¤ et ¤e^x¤ symétriques par rapport à ¤y=x¤", items: [plot({ x: [-3, 6], y: [-3, 6], c: [{ f: x => Math.exp(x), d: [-3, 1.8], k: "p", lab: "eˣ", at: [1.6, 5.4], an: "end" }, { f: x => x, k: "old", lab: "y = x", at: [5.6, 5.0], an: "end" }, { f: x => Math.log(x), d: [0.05, 6], k: "acc", lab: "ln x", at: [4.8, 2.1] }], p: [{ x: 0, y: 1 }, { x: 1, y: 0 }], h: 220, w: 300 })] },
       { k: "form", t: "Équations", items: [["¤e^{u}=k¤", "¤u=\\ln k¤ (¤k>0¤)"], ["¤\\ln u=\\ln v¤", "¤u=v¤, avec ¤u>0¤ et ¤v>0¤"], ["¤\\ln u=k¤", "¤u=e^k¤"], ["Toujours", "domaine d’abord, vérifier les solutions"]] },
@@ -151,7 +151,7 @@ MATHS.ch["maths-3"] = function () {
       { q: H`<p>1. Simplifier ¤\ln(e^{4x})¤ et ¤e^{\ln 5}¤.</p>`, pt: "1,5 pt", z: .2, c: H`<p>¤\ln(e^{4x})=4x¤ ; ¤e^{\ln 5}=5¤.</p>` },
       { q: H`<p>2. Écrire ¤\ln\left(\dfrac{x^2y}{z}\right)¤ en fonction de ¤\ln x¤, ¤\ln y¤, ¤\ln z¤.</p>`, pt: "2 pts", z: .25, c: H`<p>¤2\ln x+\ln y-\ln z¤</p>` },
       { q: H`<p>3. Résoudre ¤e^{3x}=12¤.</p>`, pt: "2 pts", z: .25, c: H`<p>¤3x=\ln 12 \iff x=\dfrac{\ln 12}{3}\approx 0{,}828¤.</p>` },
-      { q: H`<p>4. Résoudre ¤\log_2(x)=5¤.</p>`, pt: "1,5 pt", z: .2, c: H`<p>¤D=\,]0;+\infty[¤ ; ¤\ln x=5\ln 2=\ln 2^5¤ donc ¤x=32¤.</p>` },
+      { q: H`<p>4. Résoudre ¤\log_2(x)=5¤.</p>`, pt: "1,5 pt", z: .2, c: H`<p>¤D=\,]0,+\infty[¤ ; ¤\ln x=5\ln 2=\ln 2^5¤ donc ¤x=32¤.</p>` },
       { q: H`<p>5. On place 1 000 $ à 3 % par an, intérêts composés annuellement, pendant 4 ans. Valeur acquise ?</p>`, pt: "3 pts", z: .3, c: H`<p>¤S=1000(1{,}03)^4\approx 1\,125{,}51¤ $.</p>` }] }] };
   const ev1 = { id: "mev-3-1", title: T, sub: "Évaluation d’entraînement n° 1 · Chapitre 3 : logarithme et exponentielle", cover: cover("1 h 30", 20),
     intro: "Sujet d’entraînement sur le chapitre 3 uniquement. Écris sous chaque question, puis ouvre la correction : elle s’affiche à droite de ta copie.",
@@ -162,10 +162,10 @@ MATHS.ch["maths-3"] = function () {
       { h: "EXERCICE 2. ÉQUATIONS EXPONENTIELLES", pts: "5 points", items: [
         { q: H`<p>a. ¤e^{2x+1}=5¤</p>`, pt: "1,5 pt", z: .25, c: H`<p>¤2x+1=\ln 5 \iff x=\dfrac{\ln 5-1}{2}\approx 0{,}305¤</p>` },
         { q: H`<p>b. ¤3e^{x}-2=10¤</p>`, pt: "1,5 pt", z: .25, c: H`<p>¤e^x=4 \iff x=\ln 4\approx 1{,}386¤</p>` },
-        { q: H`<p>c. ¤e^{2x}-5e^{x}+6=0¤ (poser ¤X=e^x¤)</p>`, pt: "2 pts", z: .4, c: H`<p>¤X^2-5X+6=0¤ : ¤\Delta=1¤, ¤X=2¤ ou ¤X=3¤ (tous deux ¤>0¤).</p><p>¤e^x=2 \iff x=\ln 2¤ ; ¤e^x=3 \iff x=\ln 3¤. ¤S=\{\ln 2\,;\ln 3\}¤</p>` }] },
+        { q: H`<p>c. ¤e^{2x}-5e^{x}+6=0¤ (poser ¤X=e^x¤)</p>`, pt: "2 pts", z: .4, c: H`<p>¤X^2-5X+6=0¤ : ¤\Delta=1¤, ¤X=2¤ ou ¤X=3¤ (tous deux ¤>0¤).</p><p>¤e^x=2 \iff x=\ln 2¤ ; ¤e^x=3 \iff x=\ln 3¤. ¤S=\{\ln 2,\ln 3\}¤</p>` }] },
       { h: "EXERCICE 3. ÉQUATIONS LOGARITHMIQUES", pts: "5 points", items: [
-        { q: H`<p>a. ¤\ln(x-1)+\ln(x+1)=\ln 8¤</p>`, pt: "2 pts", z: .4, c: H`<p>¤D_f=\,]1\,;+\infty[¤. ¤\ln\big((x-1)(x+1)\big)=\ln 8 \iff x^2-1=8 \iff x=3¤ ou ¤x=-3\notin D_f¤. ¤S=\{3\}¤</p>` },
-        { q: H`<p>b. ¤\ln(2x+3)=\ln(x^2)¤</p>`, pt: "2 pts", z: .4, c: H`<p>¤D_f¤ : ¤x>-\tfrac{3}{2}¤ et ¤x\neq 0¤. ¤2x+3=x^2 \iff x^2-2x-3=0¤ : ¤\Delta=16¤, ¤x=3¤ ou ¤x=-1¤, tous deux dans ¤D_f¤. ¤S=\{-1\,;3\}¤</p>` },
+        { q: H`<p>a. ¤\ln(x-1)+\ln(x+1)=\ln 8¤</p>`, pt: "2 pts", z: .4, c: H`<p>¤D_f=\,]1,+\infty[¤. ¤\ln\big((x-1)(x+1)\big)=\ln 8 \iff x^2-1=8 \iff x=3¤ ou ¤x=-3\notin D_f¤. ¤S=\{3\}¤</p>` },
+        { q: H`<p>b. ¤\ln(2x+3)=\ln(x^2)¤</p>`, pt: "2 pts", z: .4, c: H`<p>¤D_f¤ : ¤x>-\tfrac{3}{2}¤ et ¤x\neq 0¤. ¤2x+3=x^2 \iff x^2-2x-3=0¤ : ¤\Delta=16¤, ¤x=3¤ ou ¤x=-1¤, tous deux dans ¤D_f¤. ¤S=\{-1,3\}¤</p>` },
         { q: H`<p>c. ¤\log_3(x)=4¤</p>`, pt: "1 pt", z: .2, c: H`<p>¤x=3^4=81¤</p>` }] },
       { h: "EXERCICE 4. COBB-DOUGLAS", pts: "2 points", intro: H`<p>Une entreprise a pour fonction de production ¤Y=5K^{0,4}L^{0,6}¤.</p>`, items: [
         { q: H`<p>Linéariser cette fonction et interpréter le coefficient 0,4.</p>`, pt: "2 pts", z: .35, c: H`<p>¤\ln Y=\ln 5+0{,}4\ln K+0{,}6\ln L¤.</p><p>À travail constant, si le capital augmente de 1 %, la production augmente de 0,4 %.</p>` }] },
@@ -186,9 +186,9 @@ MATHS.ch["maths-3"] = function () {
         { q: H`<p>b. ¤2^{x}=10¤</p>`, pt: "1,5 pt", z: .25, c: H`<p>¤x\ln 2=\ln 10 \iff x=\dfrac{\ln 10}{\ln 2}\approx 3{,}32¤</p>` },
         { q: H`<p>c. ¤4e^{3x-1}+2=10¤</p>`, pt: "2 pts", z: .3, c: H`<p>¤e^{3x-1}=2 \iff 3x-1=\ln 2 \iff x=\dfrac{\ln 2+1}{3}\approx 0{,}564¤</p>` }] },
       { h: "EXERCICE 3. ÉQUATIONS LOGARITHMIQUES", pts: "5 points", items: [
-        { q: H`<p>a. ¤\ln(x)+\ln(x-3)=\ln(10)¤</p>`, pt: "2 pts", z: .4, c: H`<p>¤D_f=\,]3\,;+\infty[¤. ¤x(x-3)=10 \iff x^2-3x-10=0¤ : ¤x=5¤ ou ¤x=-2\notin D_f¤. ¤S=\{5\}¤</p>` },
-        { q: H`<p>b. ¤\log_x(6-x)=2¤</p>`, pt: "2 pts", z: .4, c: H`<p>¤D_f=\,]0\,;1[\,\cup\,]1\,;6[¤. ¤\ln(6-x)=\ln(x^2) \iff x^2+x-6=0¤ : ¤x=2¤ ou ¤x=-3\notin D_f¤. ¤S=\{2\}¤</p>` },
-        { q: H`<p>c. ¤\ln(x+2)-\ln(x)=1¤</p>`, pt: "1 pt", z: .3, c: H`<p>¤D_f=\,]0\,;+\infty[¤. ¤\dfrac{x+2}{x}=e \iff x+2=ex \iff x=\dfrac{2}{e-1}\approx 1{,}164¤</p>` }] },
+        { q: H`<p>a. ¤\ln(x)+\ln(x-3)=\ln(10)¤</p>`, pt: "2 pts", z: .4, c: H`<p>¤D_f=\,]3,+\infty[¤. ¤x(x-3)=10 \iff x^2-3x-10=0¤ : ¤x=5¤ ou ¤x=-2\notin D_f¤. ¤S=\{5\}¤</p>` },
+        { q: H`<p>b. ¤\log_x(6-x)=2¤</p>`, pt: "2 pts", z: .4, c: H`<p>¤D_f=\,]0,1[\,\cup\,]1,6[¤. ¤\ln(6-x)=\ln(x^2) \iff x^2+x-6=0¤ : ¤x=2¤ ou ¤x=-3\notin D_f¤. ¤S=\{2\}¤</p>` },
+        { q: H`<p>c. ¤\ln(x+2)-\ln(x)=1¤</p>`, pt: "1 pt", z: .3, c: H`<p>¤D_f=\,]0,+\infty[¤. ¤\dfrac{x+2}{x}=e \iff x+2=ex \iff x=\dfrac{2}{e-1}\approx 1{,}164¤</p>` }] },
       { h: "EXERCICE 4. COBB-DOUGLAS", pts: "2 points", intro: H`<p>¤Y=10K^{0,3}L^{0,7}¤.</p>`, items: [
         { q: H`<p>Linéariser ¤Y¤. Si le capital augmente de 2 % à travail constant, de combien augmente environ la production ?</p>`, pt: "2 pts", z: .35, c: H`<p>¤\ln Y=\ln 10+0{,}3\ln K+0{,}7\ln L¤. Environ ¤0{,}3\times 2=0{,}6¤ %.</p>` }] },
       { h: "EXERCICE 5. INTÉRÊTS", pts: "4 points", items: [

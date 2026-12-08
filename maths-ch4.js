@@ -21,12 +21,12 @@ MATHS.ch["maths-4"] = function () {
 <p>¤\det\begin{pmatrix}6&5\\1&1\end{pmatrix}=6-5=1\neq 0¤, donc l’inverse de la matrice existe.</p>
 ¤¤AX=B\iff A^{-1}AX=A^{-1}B\iff IX=A^{-1}B\iff X=A^{-1}B¤¤
 ¤¤\text{avec}\quad A^{-1}=\frac{1}{1}\begin{pmatrix}1&-5\\-1&6\end{pmatrix}=\begin{pmatrix}1&-5\\-1&6\end{pmatrix}¤¤
-¤¤A^{-1}B=\begin{pmatrix}1&-5\\-1&6\end{pmatrix}\begin{pmatrix}2\\-3\end{pmatrix}=\begin{pmatrix}2+15\\-2-18\end{pmatrix}=\begin{pmatrix}17\\-20\end{pmatrix}¤¤<p>D’où ¤S=\{(17\,;-20)\}¤.</p>` };
+¤¤A^{-1}B=\begin{pmatrix}1&-5\\-1&6\end{pmatrix}\begin{pmatrix}2\\-3\end{pmatrix}=\begin{pmatrix}2+15\\-2-18\end{pmatrix}=\begin{pmatrix}17\\-20\end{pmatrix}¤¤<p>D’où ¤S=\{(17,-20)\}¤.</p>` };
   E.e25 = { id: "e25", t: "25 p. 301", q: H`<p>Résoudre matriciellement le système suivant :</p>¤¤\begin{cases}x+3y=7\\ 3x-y=1\end{cases}¤¤`,
     a: H`<p>Avec ¤AX=B¤ :</p>¤¤\begin{pmatrix}1&3\\3&-1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}7\\1\end{pmatrix}¤¤
 <p>Et ¤\det(A)=1\times(-1)-3\times 3=-1-9=-10\neq 0¤.</p>¤¤\text{D’où}\quad A^{-1}=\frac{1}{-10}\begin{pmatrix}-1&-3\\-3&1\end{pmatrix}¤¤
 ¤¤AX=B\iff A^{-1}AX=A^{-1}B\iff IX=A^{-1}B\iff X=A^{-1}B¤¤
-¤¤A^{-1}B=\frac{1}{-10}\begin{pmatrix}-1&-3\\-3&1\end{pmatrix}\begin{pmatrix}7\\1\end{pmatrix}=\frac{1}{-10}\begin{pmatrix}-10\\-20\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}¤¤<p>¤S=\{(1\,;2)\}¤</p>` };
+¤¤A^{-1}B=\frac{1}{-10}\begin{pmatrix}-1&-3\\-3&1\end{pmatrix}\begin{pmatrix}7\\1\end{pmatrix}=\frac{1}{-10}\begin{pmatrix}-10\\-20\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}¤¤<p>¤S=\{(1,2)\}¤</p>` };
 
   /* ===================== SYNTHÈSE ===================== */
   const S = [];
@@ -101,7 +101,7 @@ MATHS.ch["maths-4"] = function () {
     ex: [{ h: "QUESTIONS RAPIDES", pts: "10 points", items: [
       { q: H`<p>1. Soient ¤A=\begin{pmatrix}2&1\\0&3\end{pmatrix}¤ et ¤B=\begin{pmatrix}1&-1\\4&2\end{pmatrix}¤. Calculer ¤A+B¤ et ¤AB¤.</p>`, pt: "3 pts", z: .35, c: H`¤¤A+B=\begin{pmatrix}3&0\\4&5\end{pmatrix}\qquad AB=\begin{pmatrix}2+4&-2+2\\0+12&0+6\end{pmatrix}=\begin{pmatrix}6&0\\12&6\end{pmatrix}¤¤` },
       { q: H`<p>2. Calculer le déterminant et l’inverse de ¤M=\begin{pmatrix}4&3\\1&1\end{pmatrix}¤.</p>`, pt: "3 pts", z: .3, c: H`<p>¤\det(M)=4-3=1\neq 0¤ ; ¤M^{-1}=\begin{pmatrix}1&-3\\-1&4\end{pmatrix}¤.</p>` },
-      { q: H`<p>3. Résoudre matriciellement ¤\begin{cases}2x+y=5\\ x+y=3\end{cases}¤.</p>`, pt: "4 pts", z: .4, c: H`<p>¤A=\begin{pmatrix}2&1\\1&1\end{pmatrix}¤, ¤\det A=1¤, ¤A^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}¤.</p>¤¤X=A^{-1}B=\begin{pmatrix}5-3\\-5+6\end{pmatrix}=\begin{pmatrix}2\\1\end{pmatrix}\qquad S=\{(2\,;1)\}¤¤` }] }] };
+      { q: H`<p>3. Résoudre matriciellement ¤\begin{cases}2x+y=5\\ x+y=3\end{cases}¤.</p>`, pt: "4 pts", z: .4, c: H`<p>¤A=\begin{pmatrix}2&1\\1&1\end{pmatrix}¤, ¤\det A=1¤, ¤A^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}¤.</p>¤¤X=A^{-1}B=\begin{pmatrix}5-3\\-5+6\end{pmatrix}=\begin{pmatrix}2\\1\end{pmatrix}\qquad S=\{(2,1)\}¤¤` }] }] };
   const ev1 = { id: "mev-4-1", title: T, sub: "Évaluation d’entraînement n° 1 · Chapitre 4 : résolution matricielle", cover: cover("1 h 30", 20),
     intro: "Sujet d’entraînement sur le chapitre 4 uniquement. Écris sous chaque question, puis ouvre la correction : elle s’affiche à droite de ta copie.",
     ex: [
@@ -115,7 +115,7 @@ MATHS.ch["maths-4"] = function () {
       { h: "EXERCICE 3. MATRICE × VECTEUR", pts: "3 points", items: [
         { q: H`<p>Calculer ¤\begin{pmatrix}2&-1\\4&3\end{pmatrix}\begin{pmatrix}3\\-2\end{pmatrix}¤.</p>`, pt: "3 pts", z: .3, c: H`¤¤\begin{pmatrix}6+2\\12-6\end{pmatrix}=\begin{pmatrix}8\\6\end{pmatrix}¤¤` }] },
       { h: "EXERCICE 4. RÉSOLUTION MATRICIELLE", pts: "6 points", items: [
-        { q: H`<p>Résoudre matriciellement ¤\begin{cases}3x+2y=12\\ x-y=-1\end{cases}¤ en détaillant toutes les étapes, puis vérifier.</p>`, pt: "6 pts", z: .9, c: H`<p>¤A=\begin{pmatrix}3&2\\1&-1\end{pmatrix}¤, ¤X=\begin{pmatrix}x\\y\end{pmatrix}¤, ¤B=\begin{pmatrix}12\\-1\end{pmatrix}¤.</p><p>¤\det A=-3-2=-5\neq 0¤ ; ¤A^{-1}=-\dfrac{1}{5}\begin{pmatrix}-1&-2\\-1&3\end{pmatrix}¤.</p>¤¤X=A^{-1}B=-\frac{1}{5}\begin{pmatrix}-12+2\\-12-3\end{pmatrix}=-\frac{1}{5}\begin{pmatrix}-10\\-15\end{pmatrix}=\begin{pmatrix}2\\3\end{pmatrix}¤¤<p>Vérification : ¤6+6=12¤ et ¤2-3=-1¤. ¤S=\{(2\,;3)\}¤</p>` }] }
+        { q: H`<p>Résoudre matriciellement ¤\begin{cases}3x+2y=12\\ x-y=-1\end{cases}¤ en détaillant toutes les étapes, puis vérifier.</p>`, pt: "6 pts", z: .9, c: H`<p>¤A=\begin{pmatrix}3&2\\1&-1\end{pmatrix}¤, ¤X=\begin{pmatrix}x\\y\end{pmatrix}¤, ¤B=\begin{pmatrix}12\\-1\end{pmatrix}¤.</p><p>¤\det A=-3-2=-5\neq 0¤ ; ¤A^{-1}=-\dfrac{1}{5}\begin{pmatrix}-1&-2\\-1&3\end{pmatrix}¤.</p>¤¤X=A^{-1}B=-\frac{1}{5}\begin{pmatrix}-12+2\\-12-3\end{pmatrix}=-\frac{1}{5}\begin{pmatrix}-10\\-15\end{pmatrix}=\begin{pmatrix}2\\3\end{pmatrix}¤¤<p>Vérification : ¤6+6=12¤ et ¤2-3=-1¤. ¤S=\{(2,3)\}¤</p>` }] }
     ] };
   const ev2 = { id: "mev-4-2", title: T, sub: "Évaluation d’entraînement n° 2 · Chapitre 4 : résolution matricielle", cover: cover("1 h 30", 20),
     intro: "Deuxième sujet d’entraînement sur le chapitre 4. Écris sous chaque question, puis ouvre la correction à droite.",
@@ -126,9 +126,9 @@ MATHS.ch["maths-4"] = function () {
         { q: H`<p>a. Calculer l’inverse de ¤P=\begin{pmatrix}7&3\\2&1\end{pmatrix}¤.</p>`, pt: "2,5 pts", z: .3, c: H`<p>¤\det P=7-6=1¤ : ¤P^{-1}=\begin{pmatrix}1&-3\\-2&7\end{pmatrix}¤.</p>` },
         { q: H`<p>b. Pour quelles valeurs de ¤k¤ la matrice ¤\begin{pmatrix}k&2\\3&6\end{pmatrix}¤ est-elle inversible ?</p>`, pt: "2,5 pts", z: .3, c: H`<p>¤\det=6k-6\neq 0 \iff k\neq 1¤.</p>` }] },
       { h: "EXERCICE 3. ÉCRITURE MATRICIELLE", pts: "4 points", items: [
-        { q: H`<p>Écrire ¤\begin{cases}5x+2y=1\\ 2x+y=0\end{cases}¤ sous la forme ¤AX=B¤, expliquer pourquoi ¤X=A^{-1}B¤, puis résoudre.</p>`, pt: "4 pts", z: .6, c: H`<p>¤A=\begin{pmatrix}5&2\\2&1\end{pmatrix}¤, ¤B=\begin{pmatrix}1\\0\end{pmatrix}¤. ¤\det A=1\neq 0¤ donc ¤A^{-1}¤ existe et ¤A^{-1}AX=A^{-1}B \iff IX=A^{-1}B \iff X=A^{-1}B¤.</p>¤¤A^{-1}=\begin{pmatrix}1&-2\\-2&5\end{pmatrix}\qquad X=\begin{pmatrix}1\\-2\end{pmatrix}¤¤<p>¤S=\{(1\,;-2)\}¤</p>` }] },
+        { q: H`<p>Écrire ¤\begin{cases}5x+2y=1\\ 2x+y=0\end{cases}¤ sous la forme ¤AX=B¤, expliquer pourquoi ¤X=A^{-1}B¤, puis résoudre.</p>`, pt: "4 pts", z: .6, c: H`<p>¤A=\begin{pmatrix}5&2\\2&1\end{pmatrix}¤, ¤B=\begin{pmatrix}1\\0\end{pmatrix}¤. ¤\det A=1\neq 0¤ donc ¤A^{-1}¤ existe et ¤A^{-1}AX=A^{-1}B \iff IX=A^{-1}B \iff X=A^{-1}B¤.</p>¤¤A^{-1}=\begin{pmatrix}1&-2\\-2&5\end{pmatrix}\qquad X=\begin{pmatrix}1\\-2\end{pmatrix}¤¤<p>¤S=\{(1,-2)\}¤</p>` }] },
       { h: "EXERCICE 4. RÉSOLUTION MATRICIELLE", pts: "6 points", items: [
-        { q: H`<p>Résoudre matriciellement ¤\begin{cases}2x+5y=-4\\ 3x-y=11\end{cases}¤ et vérifier.</p>`, pt: "6 pts", z: .9, c: H`<p>¤\det A=2\times(-1)-3\times 5=-17¤ ; ¤A^{-1}=-\dfrac{1}{17}\begin{pmatrix}-1&-5\\-3&2\end{pmatrix}¤.</p>¤¤X=-\frac{1}{17}\begin{pmatrix}4-55\\12+22\end{pmatrix}=-\frac{1}{17}\begin{pmatrix}-51\\34\end{pmatrix}=\begin{pmatrix}3\\-2\end{pmatrix}¤¤<p>Vérification : ¤6-10=-4¤ et ¤9+2=11¤. ¤S=\{(3\,;-2)\}¤</p>` }] }
+        { q: H`<p>Résoudre matriciellement ¤\begin{cases}2x+5y=-4\\ 3x-y=11\end{cases}¤ et vérifier.</p>`, pt: "6 pts", z: .9, c: H`<p>¤\det A=2\times(-1)-3\times 5=-17¤ ; ¤A^{-1}=-\dfrac{1}{17}\begin{pmatrix}-1&-5\\-3&2\end{pmatrix}¤.</p>¤¤X=-\frac{1}{17}\begin{pmatrix}4-55\\12+22\end{pmatrix}=-\frac{1}{17}\begin{pmatrix}-51\\34\end{pmatrix}=\begin{pmatrix}3\\-2\end{pmatrix}¤¤<p>Vérification : ¤6-10=-4¤ et ¤9+2=11¤. ¤S=\{(3,-2)\}¤</p>` }] }
     ] };
 
   return { fid: "maths-ch4", label: "Chapitre 4", title: "Résolution matricielle d’un système linéaire", sections: S, parts, flashcards, ess, quick: ev0, evals: [ev1, ev2] };
