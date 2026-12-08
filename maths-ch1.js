@@ -159,6 +159,7 @@ MATHS.ch["maths-1"] = function () {
     box("def", H`⟦⟦f(x)=\frac{P_m(x)}{P_n(x)}\qquad D_f=\{x\in\mathbb{R}\ |\ P_n(x)\neq 0\}⟧⟧`, "Domaine de définition d’une fonction rationnelle") });
 
   S.push({ id: "dom", title: "II. Domaine de définition", html:
+    H`<p>Le <b>domaine de définition</b> ¤D_f¤ d’une fonction est l’ensemble des réels ¤x¤ pour lesquels on peut calculer ¤f(x)¤. En pratique, il y a deux interdits :</p><ul><li>on ne divise jamais par 0 : un dénominateur doit être <b>différent de 0</b> ;</li><li>on ne prend pas la racine carrée d’un nombre négatif : ce qui est sous la racine doit être <b>positif ou nul</b> (et strictement positif si la racine est au dénominateur).</li></ul><p>Méthode : on écrit les conditions, on les résout (avec un tableau de signes quand il y a un quotient ou un trinôme), puis on écrit ¤D_f¤ sous forme d’intervalles.</p>` +
     X(E.d5) + X(E.d7) +
     box("rap", H`<p><b>Signe de ¤ax+b¤, ¤a\neq 0¤</b></p>` + signs(["−∞", "−b/a", "+∞"], [["¤ax+b¤", ["signe contraire de a", "0", "signe de a"]]])) +
     X(E.d12) + X(E.d14) +
@@ -171,21 +172,27 @@ MATHS.ch["maths-1"] = function () {
     X(E.dsup) });
 
   S.push({ id: "egal", title: "III. Égalité de fonctions", html:
+    H`<p>Deux fonctions peuvent avoir la même formule « en apparence » sans être égales : il faut comparer à la fois leurs <b>domaines</b> et leurs <b>valeurs</b>.</p>` +
     box("def", H`<p>Soient ¤f¤ et ¤g¤ deux fonctions réelles. ¤f¤ et ¤g¤ sont égales si et seulement si :</p><ol><li>¤f¤ et ¤g¤ ont le même ensemble de définition ¤D¤ ;</li><li>⟦\forall x\in D,\ f(x)=g(x)⟧.</li></ol>`) +
+    H`<p>Pour montrer que deux fonctions <b>ne sont pas</b> égales, il suffit donc de trouver une différence : des domaines différents, ou une seule valeur de ¤x¤ où ¤f(x)\neq g(x)¤.</p>` +
     X(E.eg1) + X(E.eg2) });
 
   S.push({ id: "abs", title: "IV. Fonction valeur absolue", html:
+    H`<p>La valeur absolue d’un nombre, c’est ce nombre « sans son signe » : c’est sa distance à 0, donc elle est toujours positive ou nulle.</p>` +
     box("def", H`⟦⟦f(x)=|x|\qquad\begin{cases}|x|=x & \text{si } x\geq 0\\ |x|=-x & \text{si } x\leq 0\end{cases}⟧⟧<p>¤|5|=5¤ ; ¤|-5|=5=-(-5)¤</p><p>⟦\forall x\in\mathbb{R},\ |x|\geq 0⟧</p>`) +
     H`<h3 class="mh3">Représentation graphique de ¤f(x)=|x|¤</h3>¤¤f(x)=|x|=\begin{cases}x & \text{si } x\geq 0\\ -x & \text{si } x\leq 0\end{cases}¤¤` +
     plot({ x: [-4, 4], y: [-1.5, 4], tx: [-1, 1], ty: [1], c: [{ f: x => Math.abs(x), k: "acc", lab: "f(x) = |x|", at: [2.4, 3.4] }], g: [[1, 1], [-1, 1]], yl: "f(x)", h: 250 }) +
     box("rq", H`<p>¤f¤ est continue sur ¤\mathbb{R}¤.<br>¤f¤ est dérivable sur ¤\mathbb{R}^*¤.</p>`) +
+    H`<p>Pour représenter une fonction du type ¤|ax+b|¤, on l’écrit sans valeur absolue en étudiant le signe de ¤ax+b¤ : on obtient deux morceaux de droites qui se rejoignent là où ¤ax+b=0¤.</p>` +
     X(E.abs) });
 
   S.push({ id: "comb", title: "V. Combinaisons et composée de fonctions", html:
     H`<h3 class="mh3">A. Combinaison de fonctions</h3>` +
+    H`<p>À partir de deux fonctions ¤f¤ et ¤g¤, on peut en fabriquer de nouvelles en les additionnant, en les multipliant, en les divisant… On calcule simplement avec les images ¤f(x)¤ et ¤g(x)¤. Attention au domaine du quotient : on enlève les ¤x¤ qui annulent ¤g(x)¤.</p>` +
     box("def", H`<p>Soient ¤f¤ et ¤g¤ 2 fonctions réelles et ¤a¤ et ¤b¤ 2 réels quelconques.</p><ol><li>⟦(f+g)(x)=f(x)+g(x)⟧</li><li>⟦(f-g)(x)=f(x)-g(x)⟧</li><li>⟦(f\times g)(x)=f(x)\,g(x)⟧</li><li>⟦\left(\frac{f}{g}\right)(x)=\frac{f(x)}{g(x)},\ g(x)\neq 0⟧</li><li>⟦(af+bg)(x)=af(x)+bg(x)⟧</li></ol>`) +
     X(E.c1) +
     H`<h3 class="mh3">B. Composition de fonctions</h3>` +
+    H`<p>Composer, c’est enchaîner deux fonctions : on applique d’abord ¤g¤, puis ¤f¤ au résultat. Pour calculer ¤(f\circ g)(x)¤, on remplace donc chaque ¤x¤ de la formule de ¤f¤ par l’expression entière de ¤g(x)¤, entre parenthèses.</p>` +
     box("def", H`<p>Soient ¤f¤ et ¤g¤ 2 fonctions réelles.</p>⟦⟦(f\circ g)(x)=f\big(g(x)\big)⟧⟧⟦⟦(g\circ f)(x)=g\big(f(x)\big)⟧⟧`) +
     X(E.c1b) +
     box("rap", H`<div class="mtwo"><div>⟦⟦(ab)^n=a^nb^n⟧⟧⟦⟦a^m\,a^n=a^{m+n}⟧⟧⟦⟦a^{-n}=\frac{1}{a^n}⟧⟧</div><div>⟦⟦a^0=1⟧⟧⟦⟦\frac{a^n}{a^m}=a^{n-m}⟧⟧</div></div>`, "Rappel : puissances") +
@@ -194,6 +201,7 @@ MATHS.ch["maths-1"] = function () {
     X(E.c6) });
 
   S.push({ id: "inv", title: "VI. Inverse d’une fonction", html:
+    H`<p>La fonction réciproque ¤f^{-1}¤ « défait » ce que fait ¤f¤ : si ¤f¤ envoie ¤x¤ sur ¤y¤, alors ¤f^{-1}¤ renvoie ¤y¤ sur ¤x¤. Ce n’est possible que si chaque image a un seul antécédent : c’est la notion de fonction <i>one to one</i>.</p>` +
     H`<h3 class="mh3">A. Fonction <i>one to one</i> (bijective)</h3><div class="mtwo"><div>` +
     venn({ f: "f", L: ["a", "b", "c"], R: ["1", "3", "7"], a: [[0, 0], [1, 2], [2, 1]] }) +
     H`<p>¤f¤ est <i>one to one</i> car chaque image admet 1 et 1 seul antécédent.</p></div><div>` +
@@ -214,23 +222,30 @@ MATHS.ch["maths-1"] = function () {
     H`</div><p>¤f¤ est une fonction strictement monotone et continue sur ¤\mathbb{R}¤, donc elle est <i>one-to-one</i>, donc elle admet une réciproque sur ¤\mathbb{R}¤.</p>
 ¤¤f : \begin{array}{l}\mathbb{R}\to\mathbb{R}\\ x\mapsto y=ax+b\end{array}\qquad\qquad f^{-1} : \begin{array}{l}\mathbb{R}\to\mathbb{R}\\ y\mapsto x=\frac{1}{a}y-\frac{b}{a}\end{array}¤¤` +
     box("ret", H`<p>La réciproque de la fonction affine ¤f(x)=ax+b¤ (¤a\neq 0¤) sur ¤\mathbb{R}¤ est</p>⟦⟦f^{-1}(x)=\frac{1}{a}x-\frac{b}{a}⟧⟧`) +
+    H`<p>Méthode pour trouver la réciproque : on écrit ¤y=f(x)¤, on isole ¤x¤ en fonction de ¤y¤, puis on échange les noms des variables.</p>` +
     X(E.verif) });
 
   S.push({ id: "quad", title: "VII. Réciproque (inverse) de la fonction quadratique", html:
+    H`<p>Une parabole descend puis remonte (ou l’inverse) : elle n’est donc pas strictement monotone sur ¤\mathbb{R}¤ et n’admet pas de réciproque sur ¤\mathbb{R}¤ tout entier. On la coupe en deux au niveau du <b>sommet</b> : sur chaque moitié, elle est strictement monotone et continue, donc elle admet une réciproque (théorèmes 1 et 2).</p>` +
     H`<p>Soit ¤f(x)=ax^2+bx+c¤, ¤a\neq 0¤.</p><div class="mtwo">` +
     plot({ x: [-2.5, 3], y: [-2, 4], c: [{ f: x => 0.9 * (x - 0.4) ** 2 - 1.2, k: "acc", lab: "a > 0", at: [1.9, 3.4] }], yl: "f(x)", h: 220, w: 300 }) +
     plot({ x: [-2.5, 3], y: [-2.5, 3], c: [{ f: x => -0.9 * (x - 0.4) ** 2 + 2, k: "acc", lab: "a < 0", at: [1.9, 2.5] }], yl: "f(x)", h: 220, w: 300 }) +
     "</div>" +
     box("ret", H`<p>Si ¤a>0¤, ¤f(x)¤ admet un <b>minimum</b> en ⟦x=-\frac{b}{2a}⟧.</p><p>Si ¤a<0¤, ¤f(x)¤ admet un <b>maximum</b> en ⟦x=-\frac{b}{2a}⟧.</p>`) +
+    H`<p>Pour étudier une parabole, on cherche donc d’abord son sommet, puis ses points d’intersection avec les axes, et on en déduit les intervalles où elle est monotone.</p>` +
     X(E.p121) + X(E.carre) + X(E.r9) +
     box("prop", H`<p>¤f(x)=ax^2+bx+c¤, ¤a\neq 0¤. On peut écrire</p>⟦⟦f(x)=a(x-\alpha)^2+\beta\qquad\text{où}\quad \alpha=-\frac{b}{2a}\quad\text{et}\quad \beta=f(\alpha)⟧⟧`, "Proposition") +
+    H`<p>Grâce à cette forme (dite <b>canonique</b>), on isole facilement ¤x¤ : ¤y=a(x-\alpha)^2+\beta \iff (x-\alpha)^2=\dfrac{y-\beta}{a}¤, puis on prend la racine carrée sans oublier la valeur absolue ¤|x-\alpha|¤, qu’on enlève selon l’intervalle choisi.</p>` +
     X(E.q1) + X(E.q2) });
 
   S.push({ id: "eco", title: "VIII. Application à l’économie", html:
+    H`<p>Les fonctions quadratiques servent à <b>optimiser</b> : le revenu, le profit ou le coût d’une entreprise s’écrivent souvent ¤ax^2+bx+c¤. Leur maximum (si ¤a<0¤) ou leur minimum (si ¤a>0¤) est atteint au sommet, en ¤-\dfrac{b}{2a}¤. Il suffit donc d’écrire la bonne fonction, puis d’appliquer la formule du sommet.</p>` +
     box("nb", H`<p>Le profit, c’est le revenu auquel on enlève le coût de fabrication.</p><ul><li>⟦\text{Profit}=\text{Revenu}-\text{Coût total}⟧</li><li>⟦\text{Revenu}=\text{Quantité vendue}\times\text{Prix unitaire}⟧</li><li>⟦\text{Coût total}=\text{Coût fixe}+\text{Coût variable}⟧ (coût fixe, exemple : payer un loyer)</li><li>⟦\text{Coût variable}=\text{Coût variable unitaire}\times\text{Quantité}⟧</li></ul>`) +
+    H`<p>Méthode : exprimer le revenu et le coût en fonction d’une seule variable (le prix ou la quantité), calculer le profit, repérer ¤a¤, ¤b¤ et ¤c¤, puis calculer le sommet et la valeur correspondante.</p>` +
     X(E.e29) + X(E.e30) + X(E.e31) });
 
   S.push({ id: "serie", title: "Exercices p. 106", html:
+    H`<p>Série d’exercices d’entraînement sur les parties I et II : calculer des images (on remplace ¤x¤ par la valeur ou l’expression donnée, entre parenthèses) et déterminer des domaines de définition.</p>` +
     X(E.s5) + X(E.s7) + X(E.s11) + X(E.s12) + X(E.s14) + X(E.s16) + X(E.s17) + X(E.s19) + X(E.s21) + X(E.s23) });
 
   const parts = [

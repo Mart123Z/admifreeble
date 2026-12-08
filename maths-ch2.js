@@ -94,7 +94,7 @@ MATHS.ch["maths-2"] = function () {
   /* ===================== SYNTHÈSE ===================== */
   const S = [];
   S.push({ id: "droites", title: "I. Droites", html:
-    H`<h3 class="mh3">Exercices p. 154</h3>` + X(E.d3) +
+    H`<p>Une droite (non verticale) a une équation de la forme ¤y=ax+b¤. Le nombre ¤a¤ est sa <b>pente</b> (ou coefficient directeur) : quand ¤x¤ augmente de 1, ¤y¤ augmente de ¤a¤. Le nombre ¤b¤ est l’<b>ordonnée à l’origine</b> (<i>y-intercept</i>) : c’est la valeur de ¤y¤ quand ¤x=0¤.</p><p>Pour trouver l’équation d’une droite, on calcule d’abord la pente (avec deux points, ou à partir d’une droite parallèle ou perpendiculaire), puis on trouve ¤b¤ en remplaçant ¤x¤ et ¤y¤ par les coordonnées d’un point de la droite.</p><h3 class="mh3">Exercices p. 154</h3>` + X(E.d3) +
     box("rap", '<div class="mtwo">' + plot({ x: [-1.5, 5], y: [-1, 4.2], origin: false, tx: [{ v: 1.2, t: "x_A" }, { v: 4, t: "x_B" }], ty: [{ v: 1.6, t: "y_A" }, { v: 3.5, t: "y_B" }], c: [{ f: x => 0.68 * x + 0.78, k: "acc", lab: "D", at: [4.4, 3.5] }], p: [{ x: 1.2, y: 1.6, l: "A", dx: -14 }, { x: 4, y: 3.5, l: "B", dx: -4, dy: -9 }], g: [[1.2, 1.6], [4, 3.5]], h: 200, w: 300 }) + H`<div><p>La pente de ¤D¤ est</p>⟦⟦a=\frac{y_B-y_A}{x_B-x_A}⟧⟧</div></div>`) +
     X(E.d9) +
     box("rap", '<div class="mtwo"><div>' + H`<p>L’équation d’une droite ¤D¤ de pente ¤a¤ est</p>⟦⟦y=ax+b⟧⟧<p>¤b¤ : <i>y-intercept</i> (ordonnée à l’origine).</p></div>` + plot({ x: [-3, 3], y: [-2, 3], c: [{ f: x => 0.5 * x + 0.7, k: "acc", lab: "y = ax + b", at: [-2.9, -0.9] }], p: [{ x: 0, y: 0.7, l: "y-intercept", dx: 8, dy: -8 }], h: 190, w: 300 }) + "</div>") +
@@ -111,26 +111,28 @@ MATHS.ch["maths-2"] = function () {
   const c2 = plot({ x: [-3, 3], y: [-3, 3], c: [{ f: x => 0.6 * x + 0.8, k: "acc", lab: "D = D′", at: [1.2, 2.4] }], h: 200, w: 280 });
   const c3 = plot({ x: [-3, 3], y: [-3, 3], c: [{ f: x => -0.6 * x + 0.3, k: "acc", lab: "D", at: [1.6, 0.2] }, { f: x => -0.6 * x - 0.9, k: "b", lab: "D′", at: [1.4, -2.3] }], h: 200, w: 280 });
   S.push({ id: "sys2", title: "II. Système d’équations linéaires à 2 inconnues", html:
-    H`<h3 class="mh3">A. Résolution graphique</h3><p>Résoudre dans ¤\mathbb{R}^2¤ le système</p>¤¤(S)\begin{cases}ax+by=c & L_1\\ a'x+b'y=c' & L_2\end{cases}¤¤` +
+    H`<p>Un système de 2 équations linéaires à 2 inconnues, c’est deux équations du type ¤ax+by=c¤ qui doivent être vraies <b>en même temps</b>. Chaque équation est celle d’une droite : résoudre le système revient à chercher les points communs aux deux droites.</p><h3 class="mh3">A. Résolution graphique</h3><p>Résoudre dans ¤\mathbb{R}^2¤ le système</p>¤¤(S)\begin{cases}ax+by=c & L_1\\ a'x+b'y=c' & L_2\end{cases}¤¤` +
     H`<div class="mtwo"><div><p><b>1<sup>er</sup> cas : ¤D¤ et ¤D'¤ ne sont pas parallèles</b></p>${c1}<p>Le système ¤S¤ admet 1 seule solution : ¤S=\{(x_0\,;y_0)\}¤.</p></div>
 <div><p><b>2<sup>e</sup> cas : ¤D=D'¤ (les 2 droites sont confondues)</b></p>${c2}<p>Le système ¤S¤ admet une infinité de solutions : ¤S=\{(x,y)\ |\ ax+by=c\}¤.</p></div>
 <div><p><b>3<sup>e</sup> cas : ¤D\parallel D'¤ et ¤D\neq D'¤</b></p>${c3}<p>Le système n’admet aucune solution : ¤S=\varnothing¤.</p></div></div>` +
     H`<h3 class="mh3">B. Déterminant d’un système de 2 équations linéaires à 2 inconnues</h3>` +
     box("def", H`¤¤(S)\begin{cases}ax+by=c\\ a'x+b'y=c'\end{cases}¤¤⟦⟦\det(S)=\begin{vmatrix}a&b\\a'&b'\end{vmatrix}=a\times b'-a'\times b⟧⟧<ul><li>Si ⟦\det(S)\neq 0⟧, alors ¤S¤ admet 1 et 1 seule solution.</li><li>Si ⟦\det(S)=0⟧, alors ¤S¤ admet soit une infinité de solutions, soit aucune solution.</li></ul>`) +
-    H`<h3 class="mh3">C. Méthode de résolution : addition</h3>` + X(E.add) +
-    H`<h3 class="mh3">D. Méthode de substitution</h3>` + X(E.sub) + X(E.inf) + X(E.vide) });
+    H`<h3 class="mh3">C. Méthode de résolution : addition</h3><p>On combine les lignes (en les multipliant par des nombres bien choisis, puis en les additionnant ou en les soustrayant) pour faire disparaître une inconnue. On trouve alors la seconde inconnue, puis on remplace pour trouver la première.</p>` + X(E.add) +
+    H`<h3 class="mh3">D. Méthode de substitution</h3><p>On exprime une inconnue en fonction de l’autre dans une des équations, puis on remplace (on « substitue ») cette expression dans l’autre équation, qui n’a plus qu’une inconnue.</p>` + X(E.sub) +
+    H`<p>Quand le déterminant est nul, la combinaison des lignes fait disparaître les deux inconnues. Si l’on obtient ¤0=0¤ (toujours vrai), les droites sont confondues : il y a une infinité de solutions. Si l’on obtient ¤0=k¤ avec ¤k\neq 0¤ (toujours faux), les droites sont parallèles : il n’y a aucune solution.</p>` + X(E.inf) + X(E.vide) });
 
   S.push({ id: "sys3", title: "III. Système d’équations linéaires de 3 équations à 3 inconnues", html:
-    X(E.s3) + H`<h3 class="mh3">Exercices p. 177</h3>` + X(E.e1) + X(E.uv) + X(E.e15) });
+    H`<p>Avec 3 inconnues ¤x¤, ¤y¤, ¤z¤, on utilise les mêmes méthodes, de façon méthodique : on élimine ¤x¤ des lignes 2 et 3, puis ¤y¤ de la ligne 3. Le système devient « en escalier » : la dernière ligne donne ¤z¤, on remonte pour trouver ¤y¤, puis ¤x¤. Pensez à placer en première ligne l’équation dont le coefficient de ¤x¤ vaut 1.</p>` +
+    X(E.s3) + H`<h3 class="mh3">Exercices p. 177</h3><p>Exercices d’application des méthodes d’addition et de substitution, à 2 puis à 3 inconnues.</p>` + X(E.e1) + X(E.uv) + X(E.e15) });
 
   S.push({ id: "eco", title: "IV. Application économique", html:
-    H`<h3 class="mh3">A. Point d’équilibre</h3>` +
+    H`<p>En économie, l’offre et la demande d’un produit sont deux fonctions qui relient le prix ¤p¤ à la quantité ¤q¤. Les systèmes d’équations permettent de trouver le prix et la quantité pour lesquels le marché est à l’équilibre, de mesurer l’effet d’une taxe, et de savoir à partir de quelle production une entreprise devient rentable.</p><h3 class="mh3">A. Point d’équilibre</h3>` +
     box("def", H`⟦⟦\text{Offre}=\text{Demande}⟧⟧<p>Offre : ¤p=f(q)¤ ; demande : ¤p=g(q)¤. Pour déterminer le point d’équilibre, il faut résoudre</p>⟦⟦\begin{cases}p=f(q)\\ p=g(q)\end{cases}⟧⟧`) +
     X(E.eq1) + X(E.eq5) + X(E.eq15) + X(E.ex181) +
     box("ret", H`<p>Quand on impose une taxe de ¤t¤ $ par unité sur le prix de vente, la fonction de demande ne change pas : c’est la fonction de l’offre qui change.</p>⟦⟦p_{\text{après taxe}}=p_{\text{avant taxe}}+t⟧⟧<p>Exercice 15 p. 186 : ¤p=\dfrac{1}{2}q+200¤ devient ¤p=\dfrac{1}{2}q+202¤, et le point d’équilibre passe de ¤(50\,;225)¤ à ¤(49\,;226{,}5)¤.</p>`, "Remarque concernant les taxes") +
     H`<h3 class="mh3">B. Seuil de rentabilité (<i>break-even point</i>)</h3>` +
     box("def", H`<p>Le seuil de rentabilité est atteint quand le revenu total est égal au coût total :</p>⟦⟦R(q)=C(q)\iff \Pi(q)=0⟧⟧`) +
-    X(E.br9) + X(E.br17) });
+    H`<p>Avant le seuil, les coûts sont supérieurs au revenu : l’entreprise perd de l’argent. Après le seuil, elle fait du profit. Avec un prix unitaire ¤p¤, un coût fixe ¤C_F¤ et un coût variable unitaire ¤c¤, le profit vaut ¤\Pi(q)=(p-c)q-C_F¤.</p>` + X(E.br9) + X(E.br17) });
 
   const parts = [
     { t: "I. Droites", ex: [E.d3, E.d9, E.d14, E.d18, E.d21, E.d22, E.d51, E.d55] },
