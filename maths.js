@@ -88,6 +88,7 @@ details[open]>summary>.mchev{transform:rotate(90deg)}
 table.ef td{font-family:var(--f-body)}
 .eb .mfd{margin:2px 0 6px}
 .eb svg{max-width:100%;height:auto}
+.eb .mtwo{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.eb .mfig{margin:2px 0}
 table.ef td .katex{white-space:nowrap}
 `;
   document.head.appendChild(css);
@@ -288,13 +289,13 @@ table.ef td .katex{white-space:nowrap}
     const sections = C.sections.map(s => ({ id: s.id, title: fmt(s.title), html: s.html }));
     const ess = C.ess ? { idea: fmt(C.ess.idea), blocks: C.ess.blocks.map(b => Object.assign({}, b, { t: fmt(b.t), items: b.items && b.items.map(x => Array.isArray(x) ? x.map(fmt) : fmt(x)), rows: b.rows && b.rows.map(r => r.map(fmt)), head: b.head })) } : null;
     const tabs = [{ id: "exos", label: "Exercices", count: C.parts.reduce((n, p) => n + p.ex.filter(Boolean).length, 0), render(p) { exTab(p, C); } }];
-    (C.evals || []).forEach((E, k) => tabs.push({ id: "eval" + (k + 1), label: "Évaluation " + (k + 1), render(p) { p.innerHTML = evalHTML(E); evalWire(p, E); } }));
+    (C.quick ? [C.quick] : []).concat(C.evals || []).forEach((E, k) => { const n = C.quick ? k : k + 1; tabs.push({ id: "eval" + n, label: "Évaluation " + n, render(p) { p.innerHTML = evalHTML(E); evalWire(p, E); } }); });
     return {
       id: C.fid, sections, flashcards: C.flashcards.map(c => ({ tag: c.tag, q: fmt(c.q), a: fmt(c.a) })), qcm: [], qcmSeries: [],
       extraTabs: tabs, ess, essMeta: { course: "Méthodes quantitatives et mathématiques", label: C.label, title: C.title },
-      only: ["fiche", "synthese", "exos", "flash", "eval1", "eval2"], tabOrder: ["fiche", "synthese", "exos", "flash", "eval1", "eval2"],
+      only: ["fiche", "synthese", "exos", "flash", "eval0", "eval1", "eval2"], tabOrder: ["fiche", "synthese", "exos", "flash", "eval0", "eval1", "eval2"],
       hideLabel: "Masquer les formules", hideHelp: "Mode mémoire active : clique sur une formule floutée pour la révéler. Pour flouter d’autres passages, sélectionne-les puis « Masquer ».",
-      dlCours: "Télécharger le cours manuscrit (PDF)"
+      dlNotes: "Télécharger le cours manuscrit (PDF)"
     };
   }
 
