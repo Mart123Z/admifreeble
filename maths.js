@@ -88,6 +88,7 @@ details[open]>summary>.mchev{transform:rotate(90deg)}
 table.ef td{font-family:var(--f-body)}
 .eb .mfd{margin:2px 0 6px}
 .eb svg{max-width:100%;height:auto}
+.eb .mtwo{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.eb .mfig{margin:2px 0}
 table.ef td .katex{white-space:nowrap}
 `;
   document.head.appendChild(css);
