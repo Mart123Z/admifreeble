@@ -293,6 +293,18 @@ MATHS.ch["maths-1"] = function () {
 
   /* ===================== ÉVALUATIONS D'ENTRAÎNEMENT ===================== */
   const cover = d => ["<b>Durée</b> : " + d, "<b>Calculatrice</b> : non programmable autorisée", "<b>Documents</b> : aucun", "<b>Barème</b> : sur 20 points"];
+  const ev0 = {
+    id: "mev-1-0", title: "MÉTHODES QUANTITATIVES ET MATHÉMATIQUES", sub: "Évaluation éclair n° 0 · Chapitre 1 : les fonctions", cover: ["<b>Durée</b> : 15 minutes", "<b>Calculatrice</b> : non programmable autorisée", "<b>Documents</b> : aucun", "<b>Barème</b> : sur 10 points"],
+    intro: "Petite évaluation de 15 minutes pour vérifier les bases du chapitre 1. Réponds sous chaque question, puis ouvre la correction à droite.",
+    ex: [
+      { h: "QUESTIONS RAPIDES", pts: "10 points", items: [
+        { q: H`<p>1. Déterminer le domaine de définition de ¤f(x)=\dfrac{x+2}{x^2-4x+3}¤.</p>`, pt: "2 pts", z: .3, c: H`<p>¤x^2-4x+3=(x-1)(x-3)¤ (¤\Delta=16-12=4¤, racines 1 et 3).</p><p>¤D_f=\mathbb{R}\setminus\{1\,;3\}¤</p>` },
+        { q: H`<p>2. Déterminer le domaine de définition de ¤g(x)=\sqrt{6-2x}¤.</p>`, pt: "1,5 pt", z: .22, c: H`<p>¤6-2x\geq 0 \iff x\leq 3¤ : ¤D_g=\,]-\infty\,;3]¤</p>` },
+        { q: H`<p>3. Soient ¤f(x)=x^2+1¤ et ¤g(x)=x-2¤. Calculer ¤(f\circ g)(x)¤ et ¤(g\circ f)(x)¤.</p>`, pt: "2 pts", z: .3, c: H`<p>¤(f\circ g)(x)=(x-2)^2+1=x^2-4x+5¤</p><p>¤(g\circ f)(x)=x^2+1-2=x^2-1¤</p>` },
+        { q: H`<p>4. Donner la réciproque de ¤f(x)=4x-8¤.</p>`, pt: "1,5 pt", z: .22, c: H`<p>¤f^{-1}(x)=\dfrac{1}{4}x-\dfrac{-8}{4}=\dfrac{1}{4}x+2¤</p>` },
+        { q: H`<p>5. La demande d’un produit est ¤p=-2q+400¤. Quelle quantité maximise le revenu ? Quel est ce revenu ?</p>`, pt: "3 pts", z: .35, c: H`<p>¤R(q)=pq=-2q^2+400q¤ ; ¤a=-2<0¤ : maximum en ¤q=-\dfrac{400}{2\times(-2)}=100¤.</p><p>¤R(100)=-20000+40000=20\,000¤ $.</p>` }] }
+    ]
+  };
   const ev1 = {
     id: "mev-1-1", title: "MÉTHODES QUANTITATIVES ET MATHÉMATIQUES", sub: "Évaluation d’entraînement n° 1 · Chapitre 1 : les fonctions", cover: cover("1 h 30"),
     intro: "Sujet d’entraînement sur le chapitre 1 uniquement. Écris sous chaque question, puis ouvre la correction : elle s’affiche à droite de ta copie.",
@@ -341,5 +353,5 @@ MATHS.ch["maths-1"] = function () {
     ]
   };
 
-  return { fid: "maths-ch1", label: "Chapitre 1", title: "Les fonctions", sections: S, parts, flashcards, ess, evals: [ev1, ev2] };
+  return { fid: "maths-ch1", label: "Chapitre 1", title: "Les fonctions", sections: S, parts, flashcards, ess, quick: ev0, evals: [ev1, ev2] };
 };
