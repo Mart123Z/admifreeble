@@ -341,10 +341,13 @@ body{margin:0}
 .side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--surface);padding:22px 14px 40px}
 .brand{display:block;text-decoration:none;color:var(--ink);padding:4px 10px 16px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .brand b{font-family:var(--f-display);font-size:24px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;line-height:1.15}
-.brand-logo{width:30px;height:30px;flex:none;color:var(--accent)}
+.brand-logo{width:30px;height:30px;flex:none;color:var(--logo)}
+:root{--logo:#A3172C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--logo:#E4596D}}
+:root[data-theme="dark"]{--logo:#E4596D}
 .brand small{display:block;padding-left:40px}
 .mbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin-bottom:14px}
-.g-logo{display:block;width:56px;height:56px;color:var(--accent);margin:0 0 12px}
+.g-logo{display:block;width:56px;height:56px;color:var(--logo);margin:0 0 12px}
 .brand small{color:var(--muted);font-size:12.5px}
 /* Sélecteur de semestre + lien vers le calculateur de moyenne */
 .side .brand{border-bottom:0;margin-bottom:0;padding-bottom:12px}
