@@ -10,6 +10,7 @@ Contenu du dossier
   pdf/                  les PDF téléchargeables
   global-history.js     cours Global History (version anglaise par défaut + bouton EN/FR)
   global-history-fr.js  version française du cours, chargée quand on choisit FR
+  espagnol.js           LV1 Espagnol (unités 4, 6, 7 + examen blanc), cours en espagnol avec bouton ES/FR
   img/                  images du cours Global History
   ink.js                annotations au stylet sur le cours (compte admin uniquement)
   qcm-draft.js          brouillon par-dessus les questions de QCM (admin uniquement, effacé à chaque question)
