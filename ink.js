@@ -23,7 +23,8 @@
   const MAXLEN = 900000;
   const r1 = v => Math.round(v * 10) / 10;
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  const isAdmin = () => !!(window.FB && window.FB.isAdmin);
+  /* pas d’annotations sur téléphone, même pour l’admin (rien d’affiché, rien à dessiner) */
+  const isAdmin = () => window.DEV !== "phone" && !!(window.FB && window.FB.isAdmin);
   const curId = () => (typeof CUR !== "undefined" ? CUR : null);
 
   const I = {

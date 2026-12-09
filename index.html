@@ -331,7 +331,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 
 /* Coque : barre latérale des cours (couleur par matière) + zone de lecture. */
 body{margin:0}
-.shell{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+.shell{display:grid;grid-template-columns:var(--side-w,280px) minmax(0,1fr);min-height:100vh}
 .side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--surface);padding:22px 14px 40px}
 .brand{display:block;text-decoration:none;color:var(--ink);padding:4px 10px 16px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .brand b{font-family:var(--f-display);font-size:21px;display:block;line-height:1.15}
@@ -643,7 +643,27 @@ html.locked .shell{display:none}
 </style>
 <link rel="stylesheet" href="extras.css?v=20261202j">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-</head><body>
+<script>/* Type d'appareil : html[data-dev] = phone | tablet | desktop (window.DEV).
+   Téléphone : écran tactile dont le petit côté fait moins de 600 px.
+   iPad : Safari se présente comme un Mac, on le reconnaît à son écran tactile.
+   Sur tablette en paysage, la barre latérale s'élargit pour que la page garde
+   la même largeur qu'en portrait (le texte ne se décale plus en tournant l'iPad). */
+(function(){
+  var d=document.documentElement,sw=Math.min(screen.width,screen.height),tp=navigator.maxTouchPoints||0;
+  var coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+  var ipad=/Macintosh/.test(navigator.userAgent)&&tp>1;
+  var dev=(coarse||ipad)&&tp>0?(sw<600?'phone':'tablet'):'desktop';
+  d.dataset.dev=dev;window.DEV=dev;
+  if(dev!=='tablet')return;
+  var pad=function(w){return Math.min(36,Math.max(16,w*.03));};
+  function fit(){
+    var w=window.innerWidth;
+    if(w<=920){d.style.removeProperty('--side-w');return;}
+    var target=sw-2*pad(sw),side=Math.round(w-2*pad(w)-target);
+    d.style.setProperty('--side-w',Math.min(480,Math.max(280,side))+'px');
+  }
+  fit();window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,100);});
+})();</script></head><body>
 <div id="gate" data-state="loading"><div class="g-card">
 <div class="eyebrow">Révisions</div><h1>Admifreeble</h1>
 <p class="g-sub">Connecte-toi pour retrouver ta progression et tes post-its sur tous tes appareils.</p>
@@ -7253,7 +7273,7 @@ window.__appStart=function(){NOTES.reload();if(!window.__appStarted){window.__ap
 <script src="maths-ch7.js?v=1"></script>
 <script src="maths-ch8.js?v=1"></script>
 <script src="grand-test.js?v=1"></script>
-<script src="ink.js?v=4"></script>
+<script src="ink.js?v=5"></script>
 <script src="qcm-draft.js?v=2"></script>
 <script src="firebase-config.js"></script>
 <script type="module" src="auth.js"></script>
