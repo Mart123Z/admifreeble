@@ -25,11 +25,12 @@
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   /* pas d’annotations sur téléphone, même pour l’admin (rien d’affiché, rien à dessiner) */
   const isAdmin = () => window.DEV !== "phone" && !!(window.FB && window.FB.isAdmin);
-  /* Global History : une surface d'annotation par langue. Le français garde l'ancien
-     enregistrement (ink-global-N) ; l'anglais a le sien (ink-global-N-en). */
+  /* Global History : une surface d'annotation par langue. L'anglais (langue par défaut,
+     où sont les annotations existantes) garde l'ancien enregistrement (ink-global-N) ;
+     le français a le sien (ink-global-N-fr). */
   const curId = () => {
     if (typeof CUR === "undefined" || !CUR) return null;
-    return /^global-/.test(CUR) && window.GHB && GHB.cur() === "en" ? CUR + "-en" : CUR;
+    return /^global-/.test(CUR) && window.GHB && GHB.cur() === "fr" ? CUR + "-fr" : CUR;
   };
 
   const I = {
