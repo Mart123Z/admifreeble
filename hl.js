@@ -129,6 +129,10 @@
     }
   }
 
+  /* Global History : un surlignage reste dans la langue où il a été fait (hl.l = "fr" | "en") */
+  const ghLang = () => (CUR && /^global-/.test(CUR) && window.GHB ? GHB.cur() : null);
+  const sameLang = h => { const L = ghLang(); return !L || !h.l || h.l === L; };
+
   /* ---------- Application sur les onglets ---------- */
   function roots() {
     const out = [];
@@ -137,7 +141,7 @@
   }
   function refresh() {
     if (!CUR) return;
-    const notes = NOTES.get(CUR).filter(n => n.hl);
+    const notes = NOTES.get(CUR).filter(n => n.hl && sameLang(n.hl));
     roots().forEach(([tab, root]) => {
       unwrap(root);
       const txt = fullText(root);
@@ -240,6 +244,7 @@
     const rect = pending.rect;
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     const note = { id, t: "", ts: Date.now(), hl: { tab: pending.tab, s: pending.s, e: pending.e, q: pending.q, c: color } };
+    if (ghLang()) note.hl.l = ghLang();
     const a = NOTES.get(CUR); a.unshift(note); NOTES.put(CUR, a);
     window.getSelection().removeAllRanges(); hideBar();
     renderNotes(CUR);
