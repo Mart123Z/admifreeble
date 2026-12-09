@@ -340,7 +340,11 @@ body{margin:0}
 .shell{display:grid;grid-template-columns:var(--side-w,280px) minmax(0,1fr);min-height:100vh}
 .side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--surface);padding:22px 14px 40px}
 .brand{display:block;text-decoration:none;color:var(--ink);padding:4px 10px 16px;border-bottom:1px solid var(--line);margin-bottom:12px}
-.brand b{font-family:var(--f-display);font-size:21px;display:block;line-height:1.15}
+.brand b{font-family:var(--f-display);font-size:24px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;line-height:1.15}
+.brand-logo{width:28px;height:28px;flex:none;border-radius:7px}
+.brand small{display:block;padding-left:38px}
+.mbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin-bottom:14px}
+.g-logo{display:block;width:56px;height:56px;border-radius:13px;margin:0 0 14px}
 .brand small{color:var(--muted);font-size:12.5px}
 /* Sélecteur de semestre + lien vers le calculateur de moyenne */
 .side .brand{border-bottom:0;margin-bottom:0;padding-bottom:12px}
@@ -633,7 +637,7 @@ html.locked .shell{display:none}
 #gate[data-state="off"]{display:none}
 .g-card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px 26px 24px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -18px rgba(0,0,0,.18)}
 .g-card .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.g-card h1{font-size:32px;margin:6px 0 4px}
+.g-card h1{font-size:40px;font-weight:700;letter-spacing:-.01em;margin:6px 0 4px}
 .g-card .g-sub{color:var(--muted);font-size:14.5px;margin:0 0 22px}
 .g-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:20px}
 .g-tabs button{border:0;background:none;padding:8px 6px;border-radius:8px;cursor:pointer;font-weight:500;color:var(--muted)}
@@ -684,7 +688,7 @@ html.locked .shell{display:none}
   fit();window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,100);});
 })();</script></head><body>
 <div id="gate" data-state="loading"><div class="g-card">
-<div class="eyebrow">Révisions</div><h1>Admifreeble</h1>
+<img class="g-logo" src="icons/icon.svg?v=2" alt="" width="56" height="56"><div class="eyebrow">Révisions</div><h1>Admifreeble</h1>
 <p class="g-sub">Connecte-toi pour retrouver ta progression et tes post-its sur tous tes appareils.</p>
 <div class="g-tabs" role="tablist"><button type="button" role="tab" data-mode="login" aria-selected="true">Se connecter</button><button type="button" role="tab" data-mode="signup" aria-selected="false">Créer un compte</button></div>
 <form id="gate-form" novalidate>
@@ -700,8 +704,8 @@ html.locked .shell{display:none}
 <p class="g-foot">Service gratuit, sans publicité.</p>
 </div></div>
 <div class="shell">
- <aside class="side" aria-label="Cours et chapitres"><a class="brand" href="#accueil"><b>Admifreeble</b><small>Par cours, puis par chapitre</small></a><div class="sem"></div><div class="acct"><span>Connecté : <b class="acct-name"></b></span><button type="button" class="acct-out">Se déconnecter</button><span class="acct-sync">Progression enregistrée sur ton compte</span></div><nav></nav></aside>
- <main class="main"><div class="mnav"><div class="acct"><span>Connecté : <b class="acct-name"></b></span><button type="button" class="acct-out">Se déconnecter</button><span class="acct-sync">Progression enregistrée sur ton compte</span></div><div class="sem"></div><label for="mnavsel" class="eyebrow" style="display:block;margin-bottom:6px">Aller à</label><select id="mnavsel"></select></div><div class="view"></div></main>
+ <aside class="side" aria-label="Cours et chapitres"><a class="brand" href="#accueil"><b><img class="brand-logo" src="icons/icon.svg?v=2" alt="" width="28" height="28">Admifreeble</b><small>Par cours, puis par chapitre</small></a><div class="sem"></div><div class="acct"><span>Connecté : <b class="acct-name"></b></span><button type="button" class="acct-out">Se déconnecter</button><span class="acct-sync">Progression enregistrée sur ton compte</span></div><nav></nav></aside>
+ <main class="main"><div class="mnav"><a class="mbrand" href="#accueil"><img class="brand-logo" src="icons/icon.svg?v=2" alt="" width="28" height="28">Admifreeble</a><div class="acct"><span>Connecté : <b class="acct-name"></b></span><button type="button" class="acct-out">Se déconnecter</button><span class="acct-sync">Progression enregistrée sur ton compte</span></div><div class="sem"></div><label for="mnavsel" class="eyebrow" style="display:block;margin-bottom:6px">Aller à</label><select id="mnavsel"></select></div><div class="view"></div></main>
 </div>
 <script>
 window.ECO = (function(){
