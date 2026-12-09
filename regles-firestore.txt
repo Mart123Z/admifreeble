@@ -7,6 +7,7 @@ service cloud.firestore {
     function isAdmin() { return signedIn() && request.auth.token.email == 'mat@fiches-ieseg.example.com'; }
 
     // Progression, statuts et post-its : chaque compte ne voit que les siens.
+    // (Scrollib LIT ce document pour afficher la progression Admifrib, sans jamais l'écrire.)
     match /users/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
@@ -35,6 +36,13 @@ service cloud.firestore {
         && request.resource.data.body is string && request.resource.data.body.size() <= 4000;
       allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
       allow update, delete: if isAdmin();
+    }
+
+    // ===== AJOUT POUR SCROLLIB (seul changement) =====
+    // Progression du scroll (Je sais / Je sais pas, likes, réglages) : un document par compte,
+    // dans une collection à part, donc aucun risque de conflit avec Admifrib.
+    match /scrollib/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
     }
   }
 }
