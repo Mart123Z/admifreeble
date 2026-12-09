@@ -60,6 +60,70 @@
   /* ---------- Ancrage sur les blocs du cours ---------- */
   function anchors(L) { return [...L.panel.querySelectorAll(BLOCK)].filter(el => !el.closest(NOT_ANCHOR)); }
   function sig(el) { return el.tagName + ":" + (el.getAttribute("src") || (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40)); }
+
+  /* ---------- Ancrage au mot (texte) ----------
+     Un trait commencé sur du texte est aussi accroché à la lettre sous le stylet : il la suit
+     quand les lignes se coupent autrement (iPad ↔ ordinateur, fenêtre plus large…).
+     a.t = position de la lettre dans le texte du bloc, a.q = le texte à cet endroit (contrôle),
+     a.dx / a.dy = écart entre cette lettre et le coin du bloc au moment de l'écriture. */
+  const TEXT_SKIP = NOT_ANCHOR + ",script,style";
+  function textNodes(el) {
+    const out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => n.parentElement && n.parentElement.closest(TEXT_SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    for (let n = w.nextNode(); n; n = w.nextNode()) out.push(n);
+    return out;
+  }
+  const blockText = (el, tc) => { if (tc && tc.has(el)) return tc.get(el); const t = textNodes(el).map(n => n.data).join(""); if (tc) tc.set(el, t); return t; };
+  function charRect(el, idx) {
+    let k = idx;
+    for (const n of textNodes(el)) {
+      if (k < n.data.length) {
+        const rg = document.createRange(); rg.setStart(n, k); rg.setEnd(n, k + 1);
+        const r = rg.getClientRects()[0] || rg.getBoundingClientRect();
+        return r && (r.width || r.height) ? r : null;
+      }
+      k -= n.data.length;
+    }
+    return null;
+  }
+  /* Lettre du bloc el la plus proche de (cx, cy), ou null (marge, schéma…).
+     Calculé lettre par lettre : marche aussi quand le bloc n'est pas à l'écran. */
+  function wordAt(el, cx, cy) {
+    if (!el || el.matches(FIG)) return null;
+    const rg = document.createRange();
+    let idx = 0, best = -1, bd = Infinity, br = null;
+    for (const n of textNodes(el)) {
+      const d = n.data;
+      for (let k = 0; k < d.length; k++) {
+        if (/\s/.test(d[k])) continue;
+        rg.setStart(n, k); rg.setEnd(n, k + 1);
+        const r = rg.getClientRects()[0]; if (!r) continue;
+        const dx = Math.max(r.left - cx, 0, cx - r.right), dy = Math.max(r.top - cy, 0, cy - r.bottom), dd = dx * dx + dy * dy * 4;
+        if (dd < bd) { bd = dd; best = idx + k; br = r; if (!dd) break; }
+      }
+      if (!bd) break;
+      idx += d.length;
+    }
+    if (best < 0) return null;
+    if (cy < br.top - 28 || cy > br.bottom + 28 || cx < br.left - 80 || cx > br.right + 80) return null;
+    return { idx: best, r: br, q: blockText(el).slice(best, best + 16) };
+  }
+  function setWord(a, el, w) {
+    const b = el.getBoundingClientRect();
+    a.t = w.idx; a.q = w.q; a.dx = r1(w.r.left - b.left); a.dy = r1(w.r.top - b.top);
+  }
+  /* Position de la lettre d'ancrage aujourd'hui (le texte a pu bouger un peu : on retrouve a.q) */
+  function wordRect(a, el, tc) {
+    const txt = blockText(el, tc);
+    let idx = a.t;
+    if (txt.slice(idx, idx + a.q.length) !== a.q) {
+      let best = -1, i = txt.indexOf(a.q);
+      while (i >= 0) { if (best < 0 || Math.abs(i - a.t) < Math.abs(best - a.t)) best = i; i = txt.indexOf(a.q, i + 1); }
+      if (best < 0) return null;
+      idx = best;
+    }
+    return charRect(el, idx);
+  }
   function findAnchor(L, cx, cy, list) {
     for (const el of document.elementsFromPoint(cx, cy)) {
       if (!L.panel.contains(el) || el === L.panel || el.closest(NOT_ANCHOR)) continue;
@@ -83,10 +147,11 @@
     const r = el.getBoundingClientRect();
     const a = { i: list.indexOf(el), g: sig(el), x: r1(r.left - ref.left), y: r1(r.top - ref.top) };
     if (el.matches(FIG)) a.w0 = r1(r.width);
+    else { const w = wordAt(el, cx, cy); if (w) setWord(a, el, w); }
     return a;
   }
   /* Position actuelle d'une ancre (null si le bloc est masqué) */
-  function resolve(a, list, sigs, ref) {
+  function resolve(a, list, sigs, ref, tc) {
     if (a.i < 0) return { x: a.x, y: a.y, s: 1 };
     const S = k => { if (!sigs.has(k)) sigs.set(k, sig(list[k])); return sigs.get(k); };
     let el = list[a.i] && S(a.i) === a.g ? list[a.i] : null;
@@ -97,8 +162,16 @@
     }
     if (!el) return { x: a.x, y: a.y, s: 1 };   /* introuvable : dernière position connue */
     const r = el.getBoundingClientRect(); if (!r.width && !r.height) return null;
-    return { x: r.left - ref.left, y: r.top - ref.top, s: a.w0 ? r.width / a.w0 : 1 };
+    if (a.t !== undefined && !a.w0) {                 /* accroché à une lettre : il la suit */
+      const w = wordRect(a, el, tc);
+      if (w) return { x: w.left - ref.left - a.dx, y: w.top - ref.top - a.dy, s: 1, el };
+    }
+    return { x: r.left - ref.left, y: r.top - ref.top, s: a.w0 ? r.width / a.w0 : 1, el };
   }
+  /* Anciennes annotations (sans lettre d'ancrage) : sur l'iPad, où elles ont été écrites et
+     s'affichent au bon endroit, on retrouve la lettre sous leur premier point et on l'enregistre.
+     Ensuite elles s'affichent aussi au bon endroit sur l'ordinateur. */
+  const UPGRADE = () => window.DEV === "tablet";
 
   /* Clé de stockage d'un calque : l'onglet, ou « fc|carte|face » pour une flashcard */
   function skey(L) { if (!L.card) return L.tab; const k = L.getKey(); return k ? "fc|" + k + "|" + L.side : null; }
@@ -133,16 +206,23 @@
     L.cache = [];
     const key = skey(L);
     if (isHidden(L) || !pref.show || !D || !key) { L.svg.innerHTML = ""; return; }
-    const ref = L.svg.getBoundingClientRect(), list = L.card ? [] : anchors(L), sigs = new Map(), W = L.panel.offsetWidth || 1;
-    let h = "", p = "";
+    const ref = L.svg.getBoundingClientRect(), list = L.card ? [] : anchors(L), sigs = new Map(), tc = new Map(), W = L.panel.offsetWidth || 1;
+    let h = "", p = "", upgraded = 0;
     for (const it of (D.tabs[key] || [])) {
-      const o = it.a.c ? { x: 0, y: 0, s: W / 1000 } : resolve(it.a, list, sigs, ref); if (!o) continue;
+      const o = it.a.c ? { x: 0, y: 0, s: W / 1000 } : resolve(it.a, list, sigs, ref, tc); if (!o) continue;
+      if (o.el && it.a.t === undefined && !it.a.w0 && !it.a.nw && UPGRADE()) {
+        const w = wordAt(o.el, ref.left + o.x + it.p[0], ref.top + o.y + it.p[1]);
+        if (w) { setWord(it.a, o.el, w); const b = o.el.getBoundingClientRect(); o.x = b.left - ref.left; o.y = b.top - ref.top; }
+        else it.a.nw = 1;                             /* dans une marge : rien à accrocher */
+        upgraded++;
+      }
       const pts = it.p.map((v, k) => r1((k % 2 ? o.y : o.x) + v * o.s)), w = r1(it.w * o.s);
       L.cache.push({ id: it.id, p: pts, w });
       const s = '<path data-id="' + it.id + '" class="' + (it.t === "hl" ? "ink-h" : "ink-p") + '" d="' + pathD(pts) + '" stroke-width="' + w + '" ' + colorAttr(it.c) + "/>";
       if (it.t === "hl") h += s; else p += s;
     }
     L.svg.innerHTML = "<g>" + h + "</g><g>" + p + "</g>";
+    if (upgraded) changed();
     if (act && act.L === L && act.live) L.svg.appendChild(act.live);
   }
   const queued = new Set(); let raf = 0;
