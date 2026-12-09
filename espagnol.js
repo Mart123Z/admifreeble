@@ -17,13 +17,16 @@ html[data-course="espagnol"]{--accent:#A3172C;--accent-soft:#F8E4E6;--accent-ink
 html[data-course="espagnol"][data-theme="dark"]{--accent:#F08A92;--accent-soft:#3A1A1E;--accent-ink:#2A0A0E}
 html:not([data-lang="fr"]) .L-fr{display:none!important}
 html[data-lang="fr"] .L-es{display:none!important}
-.lang-sw{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:0 4px 18px rgba(0,0,0,.14);overflow:hidden}
-.lang-sw button{border:0;background:none;padding:9px 14px;font-weight:600;font-size:14px;cursor:pointer;color:var(--muted);min-width:48px}
-.lang-sw button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.lang-sw small{display:block;font-weight:500;font-size:10.5px;letter-spacing:.04em}
-@media print{.lang-sw{display:none}}
+.ghlang.esl{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface);flex:none;vertical-align:middle;margin:2px 0 4px;color:inherit;font-size:inherit}
+.ghlang.esl button{border:0;background:none;padding:4px 10px;font:600 11.5px/1.2 var(--f-mono);letter-spacing:.06em;color:var(--muted);cursor:pointer;min-height:26px}
+.ghlang.esl button+button{border-left:1px solid var(--line)}
+.ghlang.esl button[aria-pressed="true"]{background:var(--c-lv1,var(--accent));color:#fff;cursor:default}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ghlang.esl button[aria-pressed="true"]{color:#06222C}}
+:root[data-theme="dark"] .ghlang.esl button[aria-pressed="true"]{color:#06222C}
+.ghlang.esl button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.esl-bar{position:absolute;top:0;right:96px;z-index:5}.esl-bar .ghlang.esl{margin:0}.esl-bar .ghlang.esl button{min-height:29px}
+@media print{.ghlang.esl{display:none}}
 .ess-idea .L-es b:first-child,.ess-idea .L-fr b:first-child{display:inline;font-size:inherit;letter-spacing:normal;text-transform:none;color:inherit;margin:0}
-html:not([data-course="lv1"]):not([data-course="espagnol"]) .lang-sw{display:none}
 .dr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;margin:0 0 20px}
 .dr h3{font-family:var(--f-display);font-size:20px;margin:0 0 4px}
 .dr .ins{color:var(--muted);font-size:14px;margin:0 0 10px}
@@ -54,13 +57,14 @@ html:not([data-course="lv1"]):not([data-course="espagnol"]) .lang-sw{display:non
 if(typeof document!=='undefined'){
   if(!document.getElementById('esp-css')){const st=document.createElement('style');st.id='esp-css';st.textContent=CSS;document.head.appendChild(st);}
   document.documentElement.dataset.lang=getL();
-  const mk=()=>{if(document.querySelector('.lang-sw'))return;const d=document.createElement('div');d.className='lang-sw';d.setAttribute('role','group');d.setAttribute('aria-label','Langue du cours');
-    d.innerHTML='<button type="button" data-l="es">ES<small>español</small></button><button type="button" data-l="fr">FR<small>français</small></button>';
-    const sync=()=>d.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===document.documentElement.dataset.lang)));
-    d.onclick=e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.dataset.lang=b.dataset.l;setL(b.dataset.l);sync();};
-    sync();document.body.appendChild(d);};
-  if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk);
+  const sync=()=>document.querySelectorAll('[data-esl]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.esl===document.documentElement.dataset.lang)));
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-esl]');if(!b)return;e.preventDefault();const l=b.dataset.esl;if(l===document.documentElement.dataset.lang)return;document.documentElement.dataset.lang=l;setL(l);sync();},true);
+  /* page autonome (hors site) : la pastille se place en haut, dans l'en-tête du chapitre */
+  const place=()=>{if(document.querySelector('.crumbs')||document.querySelector('[data-esl]'))return;const th=document.querySelector('button.theme');if(th){const w=document.createElement('div');w.className='esl-bar';w.innerHTML=ESP.btn();th.parentNode.insertBefore(w,th);requestAnimationFrame(()=>{w.style.right=(th.offsetWidth+8)+'px'});}};
+  ESP.place=place;
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(place,50));else setTimeout(place,50);
 }
+ESP.btn=function(){const L=getL();return '<span class="ghlang esl" role="group" aria-label="Idioma / Langue">'+['es','fr'].map(l=>'<button type="button" data-esl="'+l+'" aria-pressed="'+(l===L)+'" title="'+(l==='es'?'Versión en español':'Version française')+'">'+l.toUpperCase()+'</button>').join('')+'</span>'};
 /* ---------- normalisation des réponses ---------- */
 const norm=s=>String(s).toLowerCase().replace(/[¿?¡!.,;:«»"()]/g,' ').replace(/\s+/g,' ').trim();
 const noacc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ñ/g,'n');
