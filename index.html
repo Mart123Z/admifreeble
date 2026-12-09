@@ -336,6 +336,23 @@ body{margin:0}
 .brand{display:block;text-decoration:none;color:var(--ink);padding:4px 10px 16px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .brand b{font-family:var(--f-display);font-size:21px;display:block;line-height:1.15}
 .brand small{color:var(--muted);font-size:12.5px}
+/* Sélecteur de semestre + lien vers le calculateur de moyenne */
+.side .brand{border-bottom:0;margin-bottom:0;padding-bottom:12px}
+.sem{display:grid;gap:10px;padding:0 10px 14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.sem-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sem-l{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sem-y{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sem-p{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.sem-p button{font:inherit;font-family:var(--f-mono);font-size:13px;font-weight:600;border:0;background:none;color:var(--ink);padding:7px 0;border-radius:9px;cursor:pointer;transition:background .15s,color .15s}
+.sem-p button:hover:not(:disabled){background:var(--surface)}
+.sem-p button[aria-checked="true"]{background:var(--ink);color:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.sem-p button:disabled{color:var(--muted);opacity:.4;cursor:not-allowed}
+.sem-p button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sem-avg{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13.5px;font-weight:600}
+.sem-avg:hover{border-color:var(--c-home);background:var(--paper)}
+.sem-avg svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--c-home);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sem-avg .x{margin-left:auto;color:var(--muted);font-size:12px}
+.mnav .sem{padding:0 0 12px}
 .side .grp{margin-bottom:6px}
 .side summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;font-weight:600;font-size:14.5px}
 .side summary::-webkit-details-marker{display:none}
@@ -644,8 +661,8 @@ html.locked .shell{display:none}
 <p class="g-foot">Service gratuit, sans publicité.</p>
 </div></div>
 <div class="shell">
- <aside class="side" aria-label="Cours et chapitres"><a class="brand" href="#accueil"><b>Admifreeble</b><small>Par cours, puis par chapitre</small></a><div class="acct"><span>Connecté : <b class="acct-name"></b></span><button type="button" class="acct-out">Se déconnecter</button><span class="acct-sync">Progression enregistrée sur ton compte</span></div><nav></nav></aside>
- <main class="main"><div class="mnav"><div class="acct"><span>Connecté : <b class="acct-name"></b></span><button type="button" class="acct-out">Se déconnecter</button><span class="acct-sync">Progression enregistrée sur ton compte</span></div><label for="mnavsel" class="eyebrow" style="display:block;margin-bottom:6px">Aller à</label><select id="mnavsel"></select></div><div class="view"></div></main>
+ <aside class="side" aria-label="Cours et chapitres"><a class="brand" href="#accueil"><b>Admifreeble</b><small>Par cours, puis par chapitre</small></a><div class="sem"></div><div class="acct"><span>Connecté : <b class="acct-name"></b></span><button type="button" class="acct-out">Se déconnecter</button><span class="acct-sync">Progression enregistrée sur ton compte</span></div><nav></nav></aside>
+ <main class="main"><div class="mnav"><div class="acct"><span>Connecté : <b class="acct-name"></b></span><button type="button" class="acct-out">Se déconnecter</button><span class="acct-sync">Progression enregistrée sur ton compte</span></div><div class="sem"></div><label for="mnavsel" class="eyebrow" style="display:block;margin-bottom:6px">Aller à</label><select id="mnavsel"></select></div><div class="view"></div></main>
 </div>
 <script>
 window.ECO = (function(){
@@ -7070,7 +7087,7 @@ const pc=x=>Math.floor(x*100+1e-9);
 function gprog(){const AL=ALL.filter(x=>!noProg(x.ch.id));const all=AL.map(x=>done01(x.ch.id)),g=all.length?all.reduce((a,b)=>a+b,0)/all.length:0;
   const full=AL.filter(x=>done01(x.ch.id)>=1).length;
   return '<section class="gprog" aria-label="Ma progression"><div class="gp-main"><div class="gp-ring" style="--p:'+pc(g)+'"><b>'+pc(g)+'<small>%</small></b></div><div class="gp-t"><h2>Ma progression globale</h2><p>'+full+' / '+AL.length+' chapitres et examens blancs terminés à 100 %. Un chapitre est terminé quand toutes ses flashcards sont maîtrisées <i>et</i> toutes ses séries de QCM faites.</p></div></div>'+
-   '<ul class="gp-list">'+M.courses.filter(c=>cdone01(c)!==null).map(c=>{const v=cdone01(c);return '<li style="--cc:var(--c-'+c.accent+')"><span class="gp-n">'+esc(c.short)+'</span><span class="gp-b"><i style="width:'+pc(v)+'%"></i></span><span class="gp-v">'+pc(v)+' %</span></li>'}).join('')+'</ul></section>'}
+   '<ul class="gp-list">'+CS().filter(c=>cdone01(c)!==null).map(c=>{const v=cdone01(c);return '<li style="--cc:var(--c-'+c.accent+')"><span class="gp-n">'+esc(c.short)+'</span><span class="gp-b"><i style="width:'+pc(v)+'%"></i></span><span class="gp-v">'+pc(v)+' %</span></li>'}).join('')+'</ul></section>'}
 /* ---------- Statut des chapitres : seul l'utilisateur le change (gris → bleu → jaune → vert) ---------- */
 const ST=[{k:'',l:'Pas de statut'},{k:'todo',l:'À faire'},{k:'doing',l:'En cours'},{k:'done',l:'Complété'},{k:'redo',l:'À repasser'}];
 function stGet(id){const o=S.get('hub-status',{});return (o&&o[id])||''}
@@ -7104,15 +7121,28 @@ function grpsHtml(c,side,cur){const op=S.get('hub-mod-open',{})||{};return c.gro
   const sub='<ul class="gsub-l">'+g.items.map(it=>grpItem(it,side,cur)).join('')+'</ul>';
   if(side)return '<li class="gmod-s">'+stBtn(g.id)+'<details class="gmd" data-g="'+g.id+'"'+(op[g.id]||g.items.some(it=>it.ch&&it.ch===cur)?' open':'')+'><summary><span class="n">'+esc(g.num)+'</span><span class="gm-t">'+esc(g.name)+'</span><span class="chev">▶</span></summary>'+sub+'</details></li>';
   return '<li class="gmod">'+stBtn(g.id)+'<span class="gm"><span class="lab">'+esc(g.label)+'</span><span class="ti">'+esc(g.name)+'</span><span class="gm-c">'+cnt+'</span></span></li><li class="gsub">'+sub+'</li>'}).join('')}
+/* ---------- Semestres : chaque cours porte « sem » (1 par défaut) ; un semestre sans cours reste grisé ---------- */
+const SEMS=[1,2,3,4,5], semOf=c=>c.sem||1, semHas=n=>M.courses.some(c=>semOf(c)===n);
+let SEM=S.get('hub-sem',1); if(!semHas(SEM)) SEM=1;
+const CS=()=>M.courses.filter(c=>semOf(c)===SEM);
+const AVG_URL='https://mart123z.github.io/moyennes-ieseg/';
+const AVG_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h.01M12 18h.01"/></svg>';
+function semBar(){const html='<div class="sem-h"><span class="sem-l">Semestre</span><span class="sem-y">2026-2027</span></div><div class="sem-p" role="radiogroup" aria-label="Semestre">'+SEMS.map(n=>{const ok=semHas(n);return '<button type="button" role="radio" data-sem="'+n+'" aria-checked="'+(n===SEM)+'"'+(ok?' title="Semestre '+n+'"':' disabled title="Semestre '+n+' : bientôt disponible"')+'>S'+n+'</button>'}).join('')+'</div>'+
+  '<a class="sem-avg" href="'+AVG_URL+'" target="_blank" rel="noopener noreferrer">'+AVG_ICON+'Calculer ma moyenne<span class="x" aria-hidden="true">↗</span></a>';
+  document.querySelectorAll('.sem').forEach(el=>{el.innerHTML=html})}
+document.addEventListener('click',e=>{const b=e.target.closest('.sem button[data-sem]');if(!b||b.disabled)return;const n=+b.dataset.sem;if(n===SEM)return;
+  SEM=n;S.set('hub-sem',n);const h=(location.hash||'').slice(1),x=ALL.find(y=>y.ch.id===h);
+  if(x&&semOf(x.c)!==n) location.hash='#accueil'; else route()});
 function buildSide(cur){
+  semBar();
   const open=S.get('hub-open',{}); const curC=cur&&ALL.find(x=>x.ch.id===cur);
-  side.innerHTML='<a class="homelink" href="#accueil"'+(cur?'':' aria-current="page"')+'><span class="dot" style="background:var(--c-home)"></span>Accueil</a>'+(window.EXTRA?EXTRA.nav(cur):'')+M.courses.map(c=>{
+  side.innerHTML='<a class="homelink" href="#accueil"'+(cur?'':' aria-current="page"')+'><span class="dot" style="background:var(--c-home)"></span>Accueil</a>'+(window.EXTRA?EXTRA.nav(cur):'')+CS().map(c=>{
     const isOpen=open[c.id]!==false||(curC&&curC.c.id===c.id)||(cur==='eco-notations'&&c.id==='eco');
     return '<details class="grp" data-c="'+c.id+'"'+(isOpen?' open':'')+'><summary><span class="dot" style="background:var(--c-'+c.accent+')"></span>'+esc(c.name)+'<span class="chev">▶</span></summary><ol>'+(c.groups?grpsHtml(c,1,cur):c.subs?c.subs.map(l=>'<li class="lang'+(l.off?' off':'')+'"><span class="flag" aria-hidden="true">'+l.flag+'</span><span>'+esc(l.name)+'</span>'+(l.off?'<em class="na">Non abordé</em>':'')+'</li>').join(''):c.chapters.length?'':'<li class="ch-soon">Bientôt disponible</li>')+(c.groups?[]:c.chapters).map(ch=>'<li>'+stBtn(ch.id)+'<a href="#'+ch.id+'"'+(ch.id===cur?' aria-current="page"':'')+'><span class="n">'+esc(ch.num)+'</span><span>'+esc(ch.title)+'</span></a></li>').join('')+(c.id==='eco'&&window.NOTA?NOTA.side(cur):'')+'</ol></details>'}).join('');
   side.querySelectorAll('details.grp').forEach(d=>d.addEventListener('toggle',e=>{if(e.target!==d)return;const o=S.get('hub-open',{});o[d.dataset.c]=d.open;S.set('hub-open',o)}));
   side.querySelectorAll('details.gmd').forEach(d=>d.addEventListener('toggle',()=>{const o=S.get('hub-mod-open',{})||{};if(d.open)o[d.dataset.g]=1;else delete o[d.dataset.g];S.set('hub-mod-open',o)}));
   const sel=document.querySelector('.mnav select');
-  sel.innerHTML='<option value="accueil">Accueil · tous les cours</option>'+(window.EXTRA?EXTRA.opts(cur):'')+M.courses.map(c=>'<optgroup label="'+esc(c.name)+'">'+c.chapters.map(ch=>'<option value="'+ch.id+'"'+(ch.id===cur?' selected':'')+'>'+esc(ch.label+' · '+ch.title)+'</option>').join('')+(c.id==='eco'&&window.NOTA?NOTA.opt(cur):'')+'</optgroup>').join('');
+  sel.innerHTML='<option value="accueil">Accueil · tous les cours</option>'+(window.EXTRA?EXTRA.opts(cur):'')+CS().map(c=>'<optgroup label="'+esc(c.name)+'">'+c.chapters.map(ch=>'<option value="'+ch.id+'"'+(ch.id===cur?' selected':'')+'>'+esc(ch.label+' · '+ch.title)+'</option>').join('')+(c.id==='eco'&&window.NOTA?NOTA.opt(cur):'')+'</optgroup>').join('');
   sel.onchange=()=>{location.hash=sel.value};
 }
 function home(){
@@ -7120,15 +7150,15 @@ function home(){
   const CHS=ALL.filter(x=>!x.ch.final), nch=CHS.length, nser=ALL.reduce((s,x)=>s+(META[x.ch.id].series||[]).length,0), nfin=ALL.filter(x=>x.ch.final).reduce((s,x)=>s+META[x.ch.id].series.length,0), nfc=ALL.reduce((s,x)=>s+META[x.ch.id].fc,0), nq=ALL.reduce((s,x)=>s+META[x.ch.id].q,0), known=ALL.reduce((s,x)=>s+prog(x.ch.id).k,0);
   const last=S.get('hub-last',null), lastC=last&&ALL.find(x=>x.ch.id===last);
   main.innerHTML='<div class="hero"><div class="eyebrow">Révisions</div><h1>Admifreeble</h1><p class="lede">Toutes tes matières au même endroit, rangées par cours puis par chapitre. Chaque chapitre garde sa synthèse, ses schémas, ses outils interactifs, ses corrigés et ses flashcards, avec plusieurs séries de QCM pour s’entraîner. Chaque matière se termine par des QCM finaux (examens blancs).</p>'+
-   '<div class="stats"><span><b>'+M.courses.length+'</b>cours</span><span><b>'+nch+'</b>chapitres</span><span><b>'+nfc+'</b>flashcards</span><span><b>'+nq+'</b>questions de QCM</span><span><b>'+nser+'</b>séries d’entraînement</span><span><b>'+nfin+'</b>examens blancs</span><span><b>'+known+'</b>cartes maîtrisées</span></div>'+
+   '<div class="stats"><span><b>'+CS().length+'</b>cours</span><span><b>'+nch+'</b>chapitres</span><span><b>'+nfc+'</b>flashcards</span><span><b>'+nq+'</b>questions de QCM</span><span><b>'+nser+'</b>séries d’entraînement</span><span><b>'+nfin+'</b>examens blancs</span><span><b>'+known+'</b>cartes maîtrisées</span></div>'+
    gprog()+(lastC?'<a class="resume" href="#'+lastC.ch.id+'">Reprendre : '+esc(lastC.ch.label+' · '+lastC.ch.title)+' →</a>':'')+'</div>'+(window.EXTRA?EXTRA.home():'')+
-   '<p class="st-legend">Clique sur le rond d’un chapitre pour indiquer où tu en es :'+ST.slice(1).concat(ST[0]).map(x=>'<span><button type="button" class="st" data-st="'+x.k+'" tabindex="-1" aria-hidden="true"><i></i></button>'+x.l+'</span>').join('')+'</p><div class="courses">'+M.courses.map(c=>'<section class="ccard" style="--cc:var(--c-'+c.accent+')"><header><h2>'+esc(c.name)+'</h2>'+(c.id==='global'&&window.GHB?GHB.btn():'')+(c.id==='lv1'&&window.ESP?ESP.btn():'')+'<span>'+(c.groups?c.groups.length+' modules · '+c.groups.map(g=>g.name).join(', '):c.chapters.length?c.chapters.filter(x=>!x.final&&!x.extra).length+' '+esc(c.unit.toLowerCase())+(c.chapters.filter(x=>!x.final&&!x.extra).length>1?'s':'')+(c.chapters.some(x=>x.extra)?' + '+c.chapters.filter(x=>x.extra).map(x=>x.label.toLowerCase()).join(' + '):''):c.subs?c.subs.length+' langues':c.groups?c.groups.length+' modules · '+c.groups.map(g=>g.name).join(', '):'Nouveau cours')+(c.teacher?' · '+esc(c.teacher):'')+'</span>'+(cdone01(c)===null?'':'<span class="cc-p" title="Avancement du cours"><span class="bar"><i style="width:'+pc(cdone01(c))+'%"></i></span><b>'+pc(cdone01(c))+' %</b></span>')+stBar(c)+'</header>'+bookBar(c)+(c.id==='eco'&&window.NOTA?NOTA.homeLink():'')+'<ol class="chlist">'+(c.groups?grpsHtml(c,0):c.subs?c.subs.map(l=>'<li class="lang'+(l.off?' off':'')+'"><span class="flag" aria-hidden="true">'+l.flag+'</span><span class="ti">'+esc(l.name)+'</span>'+(l.off?'<em class="na">Non abordé</em>':'<em class="soon">Fiches à venir</em>')+'</li>').join(''):c.chapters.length?'':'<li class="ch-soon">Les chapitres de ce cours arrivent bientôt.</li>')+(c.groups?[]:c.chapters).map(ch=>{const p=prog(ch.id),d=done01(ch.id);return '<li>'+stBtn(ch.id)+'<a href="#'+ch.id+'"><span class="lab">'+esc(ch.label)+'</span><span class="ti">'+esc(ch.title)+'</span>'+(noProg(ch.id)?'<span class="pr pr-m"><span class="pr-t">'+(META[ch.id].method?'Méthode · exemple et exercice corrigés':'Fiche de formules et synthèse')+'</span></span>':'<span class="pr'+(d>=1?' full':'')+'"><span class="pr-t">'+(ch.final?p.done+' / '+p.ns+' examens faits':(p.fc?p.k+' / '+p.fc+' cartes · ':'')+'QCM '+p.done+'/'+p.ns)+(p.pct!==null?'<span class="pr-s" title="Moyenne de tes meilleurs scores aux QCM">score '+p.pct+' %</span>':'')+'</span><span class="pr-l"><span class="bar"><i style="width:'+pc(d)+'%"></i></span><b>'+(d>=1?'✓ 100 %':pc(d)+' %')+'</b></span></span>')+'</a></li>'}).join('')+'</ol></section>').join('')+'</div>'+
+   '<p class="st-legend">Clique sur le rond d’un chapitre pour indiquer où tu en es :'+ST.slice(1).concat(ST[0]).map(x=>'<span><button type="button" class="st" data-st="'+x.k+'" tabindex="-1" aria-hidden="true"><i></i></button>'+x.l+'</span>').join('')+'</p><div class="courses">'+CS().map(c=>'<section class="ccard" style="--cc:var(--c-'+c.accent+')"><header><h2>'+esc(c.name)+'</h2>'+(c.id==='global'&&window.GHB?GHB.btn():'')+(c.id==='lv1'&&window.ESP?ESP.btn():'')+'<span>'+(c.groups?c.groups.length+' modules · '+c.groups.map(g=>g.name).join(', '):c.chapters.length?c.chapters.filter(x=>!x.final&&!x.extra).length+' '+esc(c.unit.toLowerCase())+(c.chapters.filter(x=>!x.final&&!x.extra).length>1?'s':'')+(c.chapters.some(x=>x.extra)?' + '+c.chapters.filter(x=>x.extra).map(x=>x.label.toLowerCase()).join(' + '):''):c.subs?c.subs.length+' langues':c.groups?c.groups.length+' modules · '+c.groups.map(g=>g.name).join(', '):'Nouveau cours')+(c.teacher?' · '+esc(c.teacher):'')+'</span>'+(cdone01(c)===null?'':'<span class="cc-p" title="Avancement du cours"><span class="bar"><i style="width:'+pc(cdone01(c))+'%"></i></span><b>'+pc(cdone01(c))+' %</b></span>')+stBar(c)+'</header>'+bookBar(c)+(c.id==='eco'&&window.NOTA?NOTA.homeLink():'')+'<ol class="chlist">'+(c.groups?grpsHtml(c,0):c.subs?c.subs.map(l=>'<li class="lang'+(l.off?' off':'')+'"><span class="flag" aria-hidden="true">'+l.flag+'</span><span class="ti">'+esc(l.name)+'</span>'+(l.off?'<em class="na">Non abordé</em>':'<em class="soon">Fiches à venir</em>')+'</li>').join(''):c.chapters.length?'':'<li class="ch-soon">Les chapitres de ce cours arrivent bientôt.</li>')+(c.groups?[]:c.chapters).map(ch=>{const p=prog(ch.id),d=done01(ch.id);return '<li>'+stBtn(ch.id)+'<a href="#'+ch.id+'"><span class="lab">'+esc(ch.label)+'</span><span class="ti">'+esc(ch.title)+'</span>'+(noProg(ch.id)?'<span class="pr pr-m"><span class="pr-t">'+(META[ch.id].method?'Méthode · exemple et exercice corrigés':'Fiche de formules et synthèse')+'</span></span>':'<span class="pr'+(d>=1?' full':'')+'"><span class="pr-t">'+(ch.final?p.done+' / '+p.ns+' examens faits':(p.fc?p.k+' / '+p.fc+' cartes · ':'')+'QCM '+p.done+'/'+p.ns)+(p.pct!==null?'<span class="pr-s" title="Moyenne de tes meilleurs scores aux QCM">score '+p.pct+' %</span>':'')+'</span><span class="pr-l"><span class="bar"><i style="width:'+pc(d)+'%"></i></span><b>'+(d>=1?'✓ 100 %':pc(d)+' %')+'</b></span></span>')+'</a></li>'}).join('')+'</ol></section>').join('')+'</div>'+
    '<p class="howto">La progression d’un chapitre compte pour moitié les flashcards maîtrisées et pour moitié les séries de QCM faites : elle n’atteint 100 % que quand tout est fait. Le « score » est la moyenne de tes meilleurs résultats aux QCM. Tout est enregistré sur ton compte : tu la retrouves sur n’importe quel appareil. Les encadrés « Complément » signalent ce qui ne vient pas des diapositives ; les corrigés sont des propositions sauf mention contraire.</p>';
   buildSide(null); window.scrollTo(0,0);
 }
 function chapter(id){
   const x=ALL.find(y=>y.ch.id===id); if(!x) return home();
-  const {c,ch,i}=x; S.set('hub-last',id);
+  const {c,ch,i}=x; S.set('hub-last',id); if(semOf(c)!==SEM){SEM=semOf(c);S.set('hub-sem',SEM)}
   document.documentElement.dataset.course=c.accent; document.title=ch.title+' · '+c.short;
   const prev=c.chapters[i-1], next=c.chapters[i+1];
   CUR=id;

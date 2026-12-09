@@ -98,3 +98,11 @@ TABLEAU BLANC (compte admin uniquement)
   - Le bouton « Tableau blanc » d'un chapitre n'apparaît que pour le compte admin.
     Les tableaux déjà créés par les élèves restent stockés dans Firebase
     (users/{uid}/boards) mais ne sont plus accessibles depuis le site.
+
+---------------------------------------------------------------
+SEMESTRES (S1 à S5)
+  - Le sélecteur S1…S5 en haut de la barre latérale n'affiche que les cours du semestre choisi
+    (barre latérale, menu mobile et accueil). Le choix est mémorisé.
+  - Un cours sans champ « sem » compte pour S1. Pour un cours de S2 : ajoute "sem": 2 dans son
+    M.courses.push({...}). Le bouton S2 se dégrise tout seul dès qu'un cours y est rattaché.
+  - Le lien « Calculer ma moyenne » ouvre https://mart123z.github.io/moyennes-ieseg/
