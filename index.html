@@ -362,6 +362,10 @@ body{margin:0}
 .sem-avg .t{display:grid;line-height:1.2;min-width:0}
 .sem-avg .t small{font-weight:500;font-size:12px;color:var(--muted)}
 .sem-apps{display:grid;gap:6px}
+.sem-avg .nm{display:flex;align-items:center;gap:6px}
+.sem-avg .free{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1E7A46;background:rgba(30,122,70,.12);border-radius:5px;padding:1px 5px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sem-avg .free{color:#74C69D;background:rgba(116,198,157,.14)}}
+:root[data-theme="dark"] .sem-avg .free{color:#74C69D;background:rgba(116,198,157,.14)}
 .sem-avg.cur{background:rgba(163,23,44,.09);border-color:rgba(163,23,44,.32)}
 .sem-avg.cur:hover{background:rgba(163,23,44,.14);border-color:rgba(163,23,44,.5)}
 .sem-avg.cur .x{color:#A3172C;font-size:11px;font-weight:600}
@@ -7166,7 +7170,7 @@ const SAM_URL='https://mart123z.github.io/SAiM/';
 /* Applis de l'écosystème : logo, nom, sous-titre */
 const appLink=(url,logo,name,sub)=>'<a class="sem-avg" href="'+url+'" target="_blank" rel="noopener noreferrer"><img src="img/logo-'+logo+'.svg" alt="" width="26" height="26"><span class="t">'+name+'<small>'+sub+'</small></span><span class="x" aria-hidden="true">↗</span></a>';
 function semBar(){const html='<div class="sem-h"><span class="sem-l">Semestre</span><span class="sem-y">2026-2027</span></div><div class="sem-p" role="radiogroup" aria-label="Semestre">'+SEMS.map(n=>{const ok=semHas(n);return '<button type="button" role="radio" data-sem="'+n+'" aria-checked="'+(n===SEM)+'"'+(ok?' title="Semestre '+n+'"':' disabled title="Semestre '+n+' : bientôt disponible"')+'>S'+n+'</button>'}).join('')+'</div>'+
-  '<div class="sem-apps"><a class="sem-avg cur" href="#accueil" aria-current="true"><img src="img/logo-admifreeble.svg" alt="" width="26" height="26"><span class="t">Admifreeble<small>Fiches de révision</small></span><span class="x">Ici</span></a>'+appLink(AVG_URL,'mieseg','Mieseg','Calculer ma moyenne')+appLink(SCROLL_URL,'scrollib','Scrollib','Réviser en scrollant')+appLink(SAM_URL,'sam','SAM','Mon assistant IA')+'</div>';
+  '<div class="sem-apps"><a class="sem-avg cur" href="#accueil" aria-current="true"><img src="img/logo-admifreeble.svg" alt="" width="26" height="26"><span class="t">Admifreeble<small>Fiches de révision</small></span><span class="x">Ici</span></a>'+appLink(AVG_URL,'mieseg','Mieseg','Calculer ma moyenne')+appLink(SCROLL_URL,'scrollib','Scrollib','Réviser en scrollant')+appLink(SAM_URL,'sam','<span class="nm">SAM<em class="free">Gratuit</em></span>','IA basée uniquement sur les cours')+'</div>';
   document.querySelectorAll('.sem').forEach(el=>{el.innerHTML=html})}
 document.addEventListener('click',e=>{const b=e.target.closest('.sem button[data-sem]');if(!b||b.disabled)return;const n=+b.dataset.sem;if(n===SEM)return;
   SEM=n;S.set('hub-sem',n);const h=(location.hash||'').slice(1),x=ALL.find(y=>y.ch.id===h);
