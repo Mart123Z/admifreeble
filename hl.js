@@ -9,6 +9,8 @@
   const SKIP = ".toolbar,style,script,.hl-bar,.memo-pill,.sy-fig";
   let bar = null, pop = null, pending = null, lastDown = 0, win = null, winId = null, lastColor = "jaune";
   const EYE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 9 4.5 10 7-.4 1-1.2 2.3-2.4 3.5M6.6 6.6C4.5 8 3.2 10 2 12c1 2.5 5 7 10 7 1.9 0 3.6-.6 5-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  /* Bouton au logo de SAiM : poser une question à SAM sur le passage (sam-ask.js) */
+  const SAM_BTN = attr => '<span class="hl-sep"></span><button type="button" class="hl-act hl-sam" ' + attr + ' title="Demander à SAM" aria-label="Demander à SAM"><svg class="sam-logo" viewBox="8 8 84 84" aria-hidden="true" focusable="false"><use href="#samask-logo"/></svg></button>';
   const NOTE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/></svg>';
 
   /* ---------- Texte et positions ---------- */
@@ -173,7 +175,7 @@
   function ensureUI() {
     if (bar) return;
     bar = document.createElement("div"); bar.className = "hl-bar"; bar.hidden = true; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Surligner le passage");
-    bar.innerHTML = '<span class="hl-l">Surligner</span>' + swatches(null, "data-new") + '<span class="hl-sep"></span><button type="button" class="hl-act hl-note" data-newnote title="Surligner et ouvrir une note au-dessus du cours">' + NOTE_ICON + 'Note</button><span class="hl-sep hl-bsep"></span><button type="button" class="hl-act hl-note hl-blurb" data-blur title="Flouter ce passage en mode mémoire">' + EYE_ICON + 'Masquer</button>';
+    bar.innerHTML = '<span class="hl-l">Surligner</span>' + swatches(null, "data-new") + '<span class="hl-sep"></span><button type="button" class="hl-act hl-note" data-newnote title="Surligner et ouvrir une note au-dessus du cours">' + NOTE_ICON + 'Note</button><span class="hl-sep hl-bsep"></span><button type="button" class="hl-act hl-note hl-blurb" data-blur title="Flouter ce passage en mode mémoire">' + EYE_ICON + 'Masquer</button>' + SAM_BTN("data-sam");
     pop = document.createElement("div"); pop.className = "hl-bar hl-pop"; pop.hidden = true; pop.setAttribute("role", "toolbar");
     document.body.append(bar, pop);
     /* Safari (Mac) efface la sélection au moment du clic : avec la souris, on agit dès
@@ -209,7 +211,7 @@
       while (s < e && /\s/.test(txt[s])) s++;
       while (e > s && /\s/.test(txt[e - 1])) e--;
       if (e - s < 2 || e - s > 1500) return null;
-      return { tab, s, e, q: txt.slice(s, e), rect: r.getBoundingClientRect() };
+      return { tab, s, e, q: txt.slice(s, e), rect: r.getBoundingClientRect(), node: startEl, root };
     }
     return null;
   }
@@ -278,7 +280,7 @@
     ensureUI(); hideBar();
     const id = m.dataset.hl, n = NOTES.get(CUR).find(x => x.id === id); if (!n) return;
     pop.dataset.id = id; pop.dataset.ub = ub || ""; pop.dataset.k = "";
-    pop.innerHTML = swatches(n.hl.c, "data-set") + '<span class="hl-sep"></span><button type="button" class="hl-act hl-note" data-open>' + NOTE_ICON + (n.t ? "Ouvrir la note" : "Écrire une note") + '</button><button type="button" class="hl-act" data-side title="Voir dans Mes notes">Mes notes</button><button type="button" class="hl-act del" data-del>Retirer</button>' + (ub ? '<span class="hl-sep"></span><button type="button" class="hl-act" data-unblur>' + EYE_ICON + 'Ne plus masquer</button>' : "");
+    pop.innerHTML = swatches(n.hl.c, "data-set") + '<span class="hl-sep"></span><button type="button" class="hl-act hl-note" data-open>' + NOTE_ICON + (n.t ? "Ouvrir la note" : "Écrire une note") + '</button><button type="button" class="hl-act" data-side title="Voir dans Mes notes">Mes notes</button><button type="button" class="hl-act del" data-del>Retirer</button>' + (ub ? '<span class="hl-sep"></span><button type="button" class="hl-act" data-unblur>' + EYE_ICON + 'Ne plus masquer</button>' : "") + SAM_BTN("data-samhl");
     place(pop, m.getBoundingClientRect());
   }
 
@@ -298,6 +300,7 @@
       const b = t.closest("[data-new]"); if (b) { lastColor = b.dataset.new; create(lastColor); }
       else if (t.closest("[data-newnote]")) create(lastColor, viaDown ? "later" : true);
       else if (t.closest("[data-blur]")) addBlur();
+      else if (t.closest("[data-sam]")) askSam();
       return true;
     }
     if (pop && t.closest(".hl-pop") === pop) {
@@ -308,6 +311,7 @@
       else if (b.hasAttribute("data-open")) { const m = main.querySelector('mark.hl[data-hl="' + id + '"]'); openWinLater(id, m && m.getBoundingClientRect(), viaDown); }
       else if (b.hasAttribute("data-side")) openNote(id, true);
       else if (b.hasAttribute("data-del")) remove(id);
+      else if (b.hasAttribute("data-samhl")) askSamHl(id);
       hidePop(); return true;
     }
     return false;
@@ -351,6 +355,19 @@
   document.addEventListener("change", e => { if (e.target.id === "hideKeys") main.querySelectorAll("mark.ub.shown").forEach(x => x.classList.remove("shown")); });
   window.addEventListener("hashchange", () => { hideBar(); hidePop(); closeWin(); });
   window.addEventListener("resize", () => { hideBar(); hidePop(); if (win && !win.hidden) clampWin(); });
+
+  /* ---------- Question à SAM (fenêtre de sam-ask.js) ---------- */
+  function withSam(fn) { (window.SAMASK ? Promise.resolve() : import("./sam-ask.js?v=1")).then(() => fn(window.SAMASK)).catch(e => console.warn("SAM", e)); }
+  function askSam() {
+    const p = pending; if (!p) return;
+    window.getSelection().removeAllRanges(); hideBar();
+    withSam(S2 => S2.open({ kind: "passage", tab: p.tab, tabLabel: (TABS[p.tab] || {}).label, q: p.q, section: S2.sectionOf(p.root, p.node) }, p.rect));
+  }
+  function askSamHl(id) {
+    const n = NOTES.get(CUR).find(x => x.id === id); if (!n || !n.hl) return;
+    const m = main.querySelector('mark.hl[data-hl="' + id + '"]'), root = m && roots().find(([, r]) => r.contains(m));
+    withSam(S2 => S2.open({ kind: "passage", tab: n.hl.tab, tabLabel: (TABS[n.hl.tab] || {}).label, q: n.hl.q, section: root ? S2.sectionOf(root[1], m) : "" }, m && m.getBoundingClientRect()));
+  }
 
   /* ---------- Fenêtre post-it flottante, déplaçable, au-dessus du cours ---------- */
   const POS_KEY = "hlwin-pos";                       /* préférence d'affichage, propre à ce navigateur */

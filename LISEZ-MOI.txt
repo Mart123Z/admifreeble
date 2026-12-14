@@ -14,6 +14,11 @@ Contenu du dossier
   img/                  images du cours Global History
   ink.js                annotations au stylet sur le cours (compte admin uniquement)
   qcm-draft.js          brouillon par-dessus les questions de QCM (admin uniquement, effacé à chaque question)
+  sam-ask.js / .css     post-it SAM : logo SAiM dans la barre de surlignage (Synthèse, Fiche) et sur les
+                        QCM, flashcards et Grand Test ; poser une question à SAM sans quitter le cours.
+                        Utilise les clés d'API de SAiM sur l'appareil ; la conversation est rangée dans
+                        l'historique de SAiM (étiquette « Admifreeble »).
+  sam-md.css            affichage des réponses de SAM, généré depuis SAiM/app.css (ne pas modifier à la main)
 
 Deux services gratuits, sans carte bancaire :
   - Firebase (Google) : comptes + sauvegarde (offre « Spark » gratuite)

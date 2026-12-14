@@ -1,0 +1,68 @@
+/* Post-it SAM : poser une question à SAM (SAiM) depuis un passage, un QCM ou une flashcard.
+   Le logo est celui de SAiM (trait seul, dégradé des trois applis ; version claire en mode sombre). */
+.sg1{stop-color:#A3172C}.sg2{stop-color:#5B3FA0}.sg3{stop-color:#1F4E8C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sg1{stop-color:#E4596D}:root:not([data-theme="light"]) .sg2{stop-color:#B9A4F2}:root:not([data-theme="light"]) .sg3{stop-color:#8DB4EE}}
+:root[data-theme="dark"] .sg1{stop-color:#E4596D}:root[data-theme="dark"] .sg2{stop-color:#B9A4F2}:root[data-theme="dark"] .sg3{stop-color:#8DB4EE}
+.sam-logo{display:block;width:22px;height:22px;overflow:visible}
+
+/* Bouton dans la barre de surlignage (et dans le menu d'un passage déjà surligné) */
+.hl-act.hl-sam{display:inline-grid;place-items:center;padding:3px 6px}
+.hl-act.hl-sam svg.sam-logo{width:22px;height:22px;fill:none;stroke:none}
+
+/* Bouton rond posé sur une question (QCM, flashcard, Grand Test) */
+.sam-q{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:transform .12s,border-color .12s;flex:none;vertical-align:middle}
+.sam-q:hover{border-color:#5B3FA0;transform:scale(1.06)}
+.sam-q:focus-visible{outline:2.5px solid #5B3FA0;outline-offset:2px}
+.sam-q .sam-logo{width:20px;height:20px}
+.q-text>.sam-q{float:right;margin:2px 0 6px 12px}
+.face>.sam-q{position:absolute;top:14px;right:14px;z-index:2}
+.face.has-sam>.tag{margin-right:42px}
+.gt-qh>.sam-q{margin-left:auto;width:30px;height:30px}
+.gt-qh>.sam-q .sam-logo{width:18px;height:18px}
+
+/* Fenêtre post-it, déplaçable */
+.samw{position:fixed;z-index:75;width:min(390px,calc(100vw - 16px));height:min(540px,calc(100vh - 16px));display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -14px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.08);overflow:hidden;font-family:var(--f);font-size:15px;line-height:1.5}
+.samw[hidden]{display:none}
+.samw.drag{box-shadow:0 26px 50px -14px rgba(0,0,0,.5);opacity:.97}
+.samw-h{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(163,23,44,.07),rgba(91,63,160,.07) 52%,rgba(31,78,140,.07))}
+.samw.drag .samw-h{cursor:grabbing}
+.samw-grip{width:10px;height:16px;background:radial-gradient(circle,var(--muted) 1.2px,transparent 1.5px) 0 0/5px 5px;opacity:.7;flex:none}
+.samw-h .sam-logo{width:24px;height:24px;flex:none}
+.samw-h b{font-family:var(--f-title);font-size:18px;margin-right:auto;letter-spacing:-.01em}
+.samw-btn{border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.samw-btn:hover{color:var(--ink);background:var(--soft)}
+.samw-x{border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 6px;border-radius:8px}
+.samw-x:hover{color:var(--ink);background:var(--soft)}
+.samw-ctx{margin:10px 12px 0;padding:7px 10px;border-left:3px solid var(--acc);background:var(--bg);border-radius:8px;font-size:12.5px;color:var(--muted);max-height:96px;overflow:auto;flex:none}
+.samw-ctx small{display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.samw-ctx q{color:var(--ink2);quotes:"« " " »"}
+.samw-list{flex:1;min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.samw-u{align-self:flex-end;max-width:86%;background:var(--soft2);border-radius:18px;padding:8px 13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.samw-a{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start}
+.samw-a>.sam-logo{width:22px;height:22px;margin-top:3px}
+.samw-a .m-body{min-width:0;background:var(--bg);border-radius:12px;padding:9px 12px;font-size:14.5px;overflow-wrap:anywhere}
+.samw-a .m-body.pending{color:var(--muted)}
+.samw .cursor::after{content:"";display:inline-block;width:7px;height:14px;margin-left:3px;background:currentColor;border-radius:2px;vertical-align:-2px;animation:samw-cur 1s steps(2) infinite}
+@keyframes samw-cur{50%{opacity:0}}
+.samw-err{background:var(--red-s);border-radius:12px;padding:9px 12px;font-size:14px}
+.samw-err b{color:var(--red)}
+.samw-hello{color:var(--muted);font-size:14px;margin:auto 4px;text-align:center}
+.samw-hello a{color:var(--acc);font-weight:600}
+.samw-in{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--line);flex:none}
+.samw-in textarea{flex:1;min-width:0;resize:none;font:inherit;font-size:15px;line-height:1.4;padding:8px 12px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-height:140px}
+.samw-in textarea:focus{outline:none;border-color:var(--acc)}
+.samw-send{flex:none;border:0;border-radius:999px;padding:9px 15px;background:var(--grad);color:var(--grad-ink);font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.samw-send:disabled{opacity:.45;cursor:default}
+.samw-send.busy{background:var(--soft2);color:var(--ink)}
+.samw-f{font-size:11.5px;color:var(--muted);padding:0 12px 8px;flex:none}
+.samw-f a{color:inherit}
+/* Téléphone : collé en bas, toute la largeur */
+@media (max-width:600px){
+  .samw{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;height:min(72vh,560px)}
+  .samw-h{cursor:default}.samw-grip{display:none}
+}
+/* Le style des citations et des boutons d'Admifreeble ne doit pas déteindre sur les réponses de SAM */
+.samw .md blockquote{font-family:var(--f);font-style:normal;font-size:inherit;line-height:1.5;quotes:none}
+.samw .md blockquote::before,.samw .md blockquote::after{content:none}
+.samw .md pre .copy{border:0;box-shadow:none;min-height:0;line-height:1.4}
+.samw .md h1,.samw .md h2,.samw .md h3{color:var(--ink)}
