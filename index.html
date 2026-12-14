@@ -667,6 +667,7 @@ html.locked .shell{display:none}
 .acct b{color:var(--ink);font-weight:600}
 .acct-sync{flex-basis:100%;font-size:12px}.acct-sync.bad{color:var(--bad)}
 .acct-out{border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;padding:0;margin-left:auto;font-size:13px}
+.acct-link{color:var(--accent);font-weight:600;font-size:13px;text-decoration:none}.acct-link:hover{text-decoration:underline}
 .mnav .acct{padding:0 0 12px;margin-bottom:12px}
 </style>
 <link rel="stylesheet" href="extras.css?v=20261202j">
@@ -693,25 +694,11 @@ html.locked .shell{display:none}
   }
   fit();window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,100);});
 })();</script></head><body>
-<div id="gate" data-state="loading"><div class="g-card">
-<svg class="g-logo" viewBox="8 8 84 84" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 100 0)" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M25 86C29 71 34 56 40 47C43 42 48 42 51 47C56 56 58 65 61 71C63 76 69 78 72 72C76 63 75 45 67 34C61 26 51 22 43 11"/><path d="M42.6 22.0L43 11L53.6 14.0"/></g></svg><div class="eyebrow">Révisions</div><h1>Admifreeble</h1>
-<p class="g-sub">Connecte-toi pour retrouver ta progression et tes post-its sur tous tes appareils.</p>
-<div class="g-tabs" role="tablist"><button type="button" role="tab" data-mode="login" aria-selected="true">Se connecter</button><button type="button" role="tab" data-mode="signup" aria-selected="false">Créer un compte</button></div>
-<form id="gate-form" novalidate>
-<label class="g-field"><span>Nom d’utilisateur</span><input id="gate-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" required></label>
-<label class="g-field"><span>Mot de passe <button type="button" id="gate-eye">Afficher</button></span><input id="gate-pass" type="password" autocomplete="current-password" required></label>
-<label class="g-field" id="gate-confirm-row" hidden><span>Confirme le mot de passe</span><input id="gate-confirm" type="password" autocomplete="new-password"></label>
-<p id="gate-hint" hidden>Aucun e-mail demandé. Note bien ton mot de passe : sans e-mail, il ne peut pas être récupéré.</p>
-<button id="gate-submit" type="submit">Se connecter</button>
-</form>
-<p class="g-load">Chargement…</p>
-<p id="gate-msg" role="alert"></p>
-<button type="button" class="btn" id="gate-retry" hidden>Réessayer</button>
-<p class="g-foot">Service gratuit, sans publicité.</p>
-</div></div>
+<template id="gate-logo-src"><svg viewBox="8 8 84 84" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 100 0)" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M25 86C29 71 34 56 40 47C43 42 48 42 51 47C56 56 58 65 61 71C63 76 69 78 72 72C76 63 75 45 67 34C61 26 51 22 43 11"/><path d="M42.6 22.0L43 11L53.6 14.0"/></g></svg></template>
+<div id="gate" data-state="loading"></div>
 <div class="shell">
- <aside class="side" aria-label="Cours et chapitres"><a class="brand" href="#accueil"><b><svg class="brand-logo" viewBox="8 8 84 84" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 100 0)" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M25 86C29 71 34 56 40 47C43 42 48 42 51 47C56 56 58 65 61 71C63 76 69 78 72 72C76 63 75 45 67 34C61 26 51 22 43 11"/><path d="M42.6 22.0L43 11L53.6 14.0"/></g></svg>Admifreeble</b><small>Par cours, puis par chapitre</small></a><div class="sem"></div><div class="acct"><span>Connecté : <b class="acct-name"></b></span><button type="button" class="acct-out">Se déconnecter</button><span class="acct-sync">Progression enregistrée sur ton compte</span></div><nav></nav></aside>
- <main class="main"><div class="mnav"><a class="mbrand" href="#accueil"><svg class="brand-logo" viewBox="8 8 84 84" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 100 0)" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M25 86C29 71 34 56 40 47C43 42 48 42 51 47C56 56 58 65 61 71C63 76 69 78 72 72C76 63 75 45 67 34C61 26 51 22 43 11"/><path d="M42.6 22.0L43 11L53.6 14.0"/></g></svg>Admifreeble</a><div class="acct"><span>Connecté : <b class="acct-name"></b></span><button type="button" class="acct-out">Se déconnecter</button><span class="acct-sync">Progression enregistrée sur ton compte</span></div><div class="sem"></div><label for="mnavsel" class="eyebrow" style="display:block;margin-bottom:6px">Aller à</label><select id="mnavsel"></select></div><div class="view"></div></main>
+ <aside class="side" aria-label="Cours et chapitres"><a class="brand" href="#accueil"><b><svg class="brand-logo" viewBox="8 8 84 84" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 100 0)" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M25 86C29 71 34 56 40 47C43 42 48 42 51 47C56 56 58 65 61 71C63 76 69 78 72 72C76 63 75 45 67 34C61 26 51 22 43 11"/><path d="M42.6 22.0L43 11L53.6 14.0"/></g></svg>Admifreeble</b><small>Par cours, puis par chapitre</small></a><div class="sem"></div><div class="acct"><span>Connecté : <b class="acct-name"></b></span><a class="acct-link" href="https://mart123z.github.io/SAM/compte.html#mes-parents">Mon compte et parents</a><button type="button" class="acct-out">Se déconnecter</button><span class="acct-sync">Progression enregistrée sur ton compte</span></div><nav></nav></aside>
+ <main class="main"><div class="mnav"><a class="mbrand" href="#accueil"><svg class="brand-logo" viewBox="8 8 84 84" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 100 0)" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M25 86C29 71 34 56 40 47C43 42 48 42 51 47C56 56 58 65 61 71C63 76 69 78 72 72C76 63 75 45 67 34C61 26 51 22 43 11"/><path d="M42.6 22.0L43 11L53.6 14.0"/></g></svg>Admifreeble</a><div class="acct"><span>Connecté : <b class="acct-name"></b></span><a class="acct-link" href="https://mart123z.github.io/SAM/compte.html#mes-parents">Mon compte et parents</a><button type="button" class="acct-out">Se déconnecter</button><span class="acct-sync">Progression enregistrée sur ton compte</span></div><div class="sem"></div><label for="mnavsel" class="eyebrow" style="display:block;margin-bottom:6px">Aller à</label><select id="mnavsel"></select></div><div class="view"></div></main>
 </div>
 <script>
 window.ECO = (function(){
@@ -7308,6 +7295,6 @@ window.__appStart=function(){NOTES.reload();if(!window.__appStarted){window.__ap
 <script src="ink.js?v=6"></script>
 <script src="qcm-draft.js?v=2"></script>
 <script src="firebase-config.js"></script>
-<script type="module" src="auth.js"></script>
+<script type="module" src="auth.js?v=2"></script>
 <script type="module" src="sam-ask.js?v=1"></script>
 </body></html>
