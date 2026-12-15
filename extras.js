@@ -35,7 +35,7 @@
   const fmtTs = t => t ? new Date(t).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + " à " + new Date(t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
   const txt = s => esc(s || "").replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\n/g, "<br>");
   const courseName = id => { const c = M.courses.find(x => x.id === id); return c ? c.short : ""; };
-  const isAdmin = () => !!(window.FB && FB.isAdmin);
+  const isAdmin = () => !!(window.FB && (FB.isAdmin || FB.isMod));   /* admin ou modérateur (rôle donné depuis le panel admin) */
   const annSorted = () => D.ann.slice().sort((a, b) => (!!b.pinned - !!a.pinned) || (b.ts || 0) - (a.ts || 0));
   const byTime = (a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || ""));
   const pubSorted = () => D.ev.slice().sort(byTime);
@@ -540,7 +540,7 @@
     sub("ann", fs.collection(db, "announcements"));
     sub("ev", fs.collection(db, "events"));
     agendaStart();
-    sub("tk", FB.isAdmin ? fs.collection(db, "tickets") : fs.query(fs.collection(db, "tickets"), fs.where("uid", "==", uid)));
+    sub("tk", isAdmin() ? fs.collection(db, "tickets") : fs.query(fs.collection(db, "tickets"), fs.where("uid", "==", uid)));
     if (FB.isAdmin) document.querySelectorAll(".acct-name").forEach(el => { if (!el.nextElementSibling || !el.nextElementSibling.classList.contains("adm-badge")) el.insertAdjacentHTML("afterend", '<span class="adm-badge" title="Compte administrateur">Admin</span>'); });
   };
 })();

@@ -8,7 +8,7 @@ import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWith
 import { getFirestore, doc, getDoc, setDoc, deleteField, serverTimestamp,
   collection, addDoc, updateDoc, deleteDoc, onSnapshot, query, where }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { createGate, isStudentEmail, SAM_ACCOUNT } from "./connexion.js?v=1";
+import { createGate, isStudentEmail, SAM_ACCOUNT, syncProfile, getProfile } from "./connexion.js?v=2";
 
 const DOMAIN = "fiches-ieseg.example.com";      // adresse fictive : aucun e-mail n'est jamais envoyé
 const ADMIN = "mat";                              // compte administrateur (doit correspondre aux règles Firestore)
@@ -72,7 +72,11 @@ if (!cfg || !cfg.apiKey || String(cfg.apiKey).startsWith("COLLE")) {
       document.documentElement.classList.remove("locked");
       gateUI.show("off");
       /* Accès aux données partagées (annonces, calendrier, tickets) pour extras.js */
-      window.FB = { db, uid: user.uid, name, isAdmin: name === ADMIN,
+      /* Profil commun : créé s'il manque ; rôle « moderateur » donné depuis le panel admin du site SAM */
+      await syncProfile(user);
+      const prof = await Promise.race([getProfile(user), new Promise(r => setTimeout(() => r(null), 2500))]);
+      const roles = (prof && Array.isArray(prof.roles)) ? prof.roles : [];
+      window.FB = { db, uid: user.uid, name, isAdmin: name === ADMIN, isMod: name === ADMIN || roles.includes("moderateur"),
         fs: { collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where } };
       window.__extrasStart && window.__extrasStart();
       window.__appStart && window.__appStart();
