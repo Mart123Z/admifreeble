@@ -70,13 +70,15 @@
 
   /* ---------- Navigation ---------- */
   const NAV = [["annonces", "Annonces"], ["calendrier", "Calendrier"], ["rappels", "Rappels"], ["tickets", "Tickets"]];
+  const ULTRA_NAV = { calendrier: "Agenda Outlook et dates perso avec Ultra", rappels: "Réservé à l’abonnement Ultra" };
+  const pill = k => ULTRA_NAV[k] ? '<span class="xultra" title="' + ULTRA_NAV[k] + '">Ultra</span>' : "";
   function badge(key) {
     const n = key === "annonces" ? unseen() : key === "admin" ? openTk() : 0;
     return '<span class="xbadge" data-badge="' + key + '"' + (n ? "" : " hidden") + ">" + n + "</span>";
   }
   function navLinks(cur) {
     const items = NAV.concat(isAdmin() ? [["admin", "Centre admin"]] : []);
-    return '<div class="xnav">' + items.map(([k, l]) => '<a class="homelink xlink' + (k === "admin" ? " xadmin" : "") + '" href="#' + k + '"' + (cur === k ? ' aria-current="page"' : "") + ">" + '<span class="xi">' + ICON[k] + "</span>" + l + badge(k) + "</a>").join("") + "</div>";
+    return '<div class="xnav">' + items.map(([k, l]) => '<a class="homelink xlink' + (k === "admin" ? " xadmin" : "") + '" href="#' + k + '"' + (cur === k ? ' aria-current="page"' : "") + ">" + '<span class="xi">' + ICON[k] + "</span>" + l + pill(k) + badge(k) + "</a>").join("") + "</div>";
   }
   function updateNav() {
     document.querySelectorAll("[data-badge]").forEach(b => {
@@ -158,7 +160,8 @@
         const evs = evOn(calSel);
         side = '<div class="cal-day"><h3>' + fmtDay(calSel).replace(/^./, c => c.toUpperCase()) + '</h3>' + (evs.length ? '<ul class="evl">' + evs.map(e => evItem(e, false, true)).join("") + "</ul>" : '<p class="x-empty">Rien de prévu ce jour-là.</p>') + "</div>";
       }
-      return '<div class="cal-nav"><button type="button" class="btn" data-cal="-1" aria-label="Mois précédent">←</button><h2>' + MOIS[m] + " " + y + '</h2><button type="button" class="btn" data-cal="1" aria-label="Mois suivant">→</button><button type="button" class="btn" data-cal="0">Aujourd’hui</button></div>' +
+      return '<div class="cal-nav"><button type="button" class="btn" data-cal="-1" aria-label="Mois précédent">←</button><h2>' + MOIS[m] + " " + y + '</h2><button type="button" class="btn" data-cal="1" aria-label="Mois suivant">→</button><button type="button" class="btn" data-cal="0">Aujourd’hui</button>' +
+        '<button type="button" class="btn pri cal-add" data-ag="add" aria-label="Ajouter une date" title="Ajouter une date"><span aria-hidden="true">+</span> Ajouter</button></div>' +
         grid(y, m, false) + legend() + side +
         '<h3 class="xh3">Ce mois-ci</h3>' + (D.st.ev === "ok" ? (month.length ? '<ul class="evl">' + month.map(e => evItem(e, true, true)).join("") + "</ul>" : '<p class="x-empty">Aucune date ce mois-ci.</p>') : stateBox("ev", ""));
     });
@@ -187,16 +190,45 @@
     return '<section class="xcard ag-card"><h2>Mon agenda <span class="tag ultra">Ultra</span></h2>' +
       '<p class="ag-lede">Tes cours Outlook ne sont jamais copiés sur ton compte : ils sont relus à chaque ouverture. SAM voit ton agenda et peut y ajouter tes révisions <i class="ag-swatch s-sam"></i>.</p>' +
       '<h3 class="xh3">Emploi du temps Outlook</h3>' + out +
-      '<h3 class="xh3">Ajouter une date</h3>' +
-      '<form class="xform" id="mine-form"><div class="row"><label>Date<input type="date" name="date" required></label><label><span>Début <small>(facultatif)</small></span><input type="time" name="time"></label><label><span>Fin <small>(facultatif)</small></span><input type="time" name="end"></label></div>' +
-      '<label>Titre<input name="title" maxlength="140" required placeholder="Ex. Partiel de droit, salle A101"></label>' +
-      '<div class="row"><label>Type<select name="type">' + Object.entries(MTYPES).map(([k, l]) => '<option value="' + k + '"' + (k === "exam" ? " selected" : "") + ">" + l + "</option>").join("") + '</select></label>' +
-      '<label>Matière<select name="course"><option value="">—</option>' + M.courses.map(c => '<option value="' + c.id + '">' + esc(c.short) + "</option>").join("") + "</select></label></div>" +
-      '<label><span>Détail <small>(facultatif)</small></span><textarea name="note" rows="2" maxlength="1000" placeholder="Chapitres, salle, consignes…"></textarea></label>' +
-      '<div class="fbar"><button class="btn pri" type="submit">Ajouter à mon agenda</button><span class="fmsg" role="status"></span></div></form>' +
-      '<h3 class="xh3">Mes dates à venir</h3>' + (mine.length ? '<ul class="evl">' + mine.map(e => evItem(e, true, true)).join("") + "</ul>" : '<p class="x-empty">Aucune date perso pour l’instant. Demande à SAM un planning de révision : il peut les ajouter ici.</p>') +
+      '<h3 class="xh3">Mes dates à venir</h3>' + (mine.length ? '<ul class="evl">' + mine.map(e => evItem(e, true, true)).join("") + "</ul>" : '<p class="x-empty">Aucune date perso pour l’instant : utilise le bouton « + Ajouter » en haut du calendrier, ou demande à SAM un planning de révision.</p>') +
       "</section>";
   }
+  /* Encadré « Ajouter une date » (bouton + du calendrier) */
+  function addDialog(date) {
+    let dlg = document.getElementById("ag-dlg");
+    if (!dlg) { dlg = document.createElement("dialog"); dlg.id = "ag-dlg"; dlg.className = "ag-dlg"; document.body.append(dlg); }
+    const A = D.ag, adm = isAdmin();
+    if (!A.ok && !adm) {
+      dlg.innerHTML = '<div class="ag-dlg-h"><h2>Ajouter une date <span class="tag ultra">Ultra</span></h2><button type="button" class="btn ghost" data-ag="close" aria-label="Fermer">✕</button></div>' +
+        '<p>Avec <b>Ultra</b>, ajoute tes propres dates (examens, rendus, révisions), relie ton emploi du temps Outlook, et laisse SAM y placer ton planning de révision.</p>' +
+        '<div class="fbar"><a class="btn pri" href="' + ABOS + '" target="_blank" rel="noopener">Voir l’abonnement Ultra</a><button type="button" class="btn" data-ag="close">Fermer</button></div>';
+    } else {
+      dlg.innerHTML = '<form class="xform" id="mine-form" method="dialog"><div class="ag-dlg-h"><h2>Ajouter une date</h2><button type="button" class="btn ghost" data-ag="close" aria-label="Fermer">✕</button></div>' +
+        (adm ? '<div class="seg ag-who" role="group" aria-label="Pour qui">' + (A.ok ? '<button type="button" data-who="me" aria-pressed="true">Mon agenda</button>' : "") + '<button type="button" data-who="all" aria-pressed="' + !A.ok + '">Tout le monde</button></div>' : "") +
+        '<input type="hidden" name="who" value="' + (A.ok ? "me" : "all") + '">' +
+        '<div class="row"><label>Date<input type="date" name="date" required value="' + esc(date || "") + '"></label><label><span>Début <small>(facultatif)</small></span><input type="time" name="time"></label><label class="ag-mine-only"><span>Fin <small>(facultatif)</small></span><input type="time" name="end"></label></div>' +
+        '<label>Titre<input name="title" maxlength="140" required placeholder="Ex. Partiel de droit, salle A101"></label>' +
+        '<div class="row"><label>Type<select name="type">' + Object.entries(MTYPES).map(([k, l]) => '<option value="' + k + '"' + (k === "exam" ? " selected" : "") + ">" + l + "</option>").join("") + '</select></label>' +
+        '<label>Matière<select name="course"><option value="">—</option>' + M.courses.map(c => '<option value="' + c.id + '">' + esc(c.short) + "</option>").join("") + "</select></label></div>" +
+        '<label><span>Détail <small>(facultatif)</small></span><textarea name="note" rows="2" maxlength="1000" placeholder="Chapitres, salle, consignes…"></textarea></label>' +
+        '<p class="ag-hint">' + (adm ? "« Tout le monde » publie la date dans le calendrier de base, visible par tous." : "Visible seulement par toi. SAM la voit aussi.") + "</p>" +
+        '<div class="fbar"><button class="btn pri" type="submit">Ajouter</button><button type="button" class="btn" data-ag="close">Annuler</button><span class="fmsg" role="status"></span></div></form>';
+      if (adm) setWho(dlg, A.ok ? "me" : "all");
+    }
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    const first = dlg.querySelector('[name="title"]'); if (first && date) first.focus();
+  }
+  function setWho(dlg, who) {
+    const f = dlg.querySelector("#mine-form"); if (!f) return;
+    f.who.value = who;
+    dlg.querySelectorAll("[data-who]").forEach(b => b.setAttribute("aria-pressed", b.dataset.who === who));
+    const t = f.type; if (who === "all" && t.value === "revision") t.value = "info";
+    [...t.options].forEach(o => { if (o.value === "revision") o.hidden = who === "all"; });
+    dlg.querySelectorAll(".ag-mine-only").forEach(x => x.hidden = who === "all");
+    const h = dlg.querySelector(".ag-hint"); if (h) h.textContent = who === "all" ? "Publiée dans le calendrier de base : visible par tous les utilisateurs." : "Visible seulement par toi. SAM la voit aussi.";
+  }
+  const closeDlg = () => { const d = document.getElementById("ag-dlg"); if (d) { if (d.close) d.close(); else d.removeAttribute("open"); } };
+
   async function loadIcs(force) {
     if (!AG || !D.ag.url) return;
     D.ag.icsSt = "loading"; refresh("ag");
@@ -224,7 +256,8 @@
     setInterval(() => { if (document.visibilityState === "visible" && D.ag.url && Date.now() - D.ag.icsAt > 10 * 60e3) loadIcs(); }, 60e3);
   }
   document.addEventListener("submit", async e => {
-    const f = e.target; if (!AG || (f.id !== "ics-form" && f.id !== "mine-form")) return;
+    const f = e.target; if (f.id !== "ics-form" && f.id !== "mine-form") return;
+    if (!AG && !(f.id === "mine-form" && isAdmin())) return;
     e.preventDefault();
     const msg = f.querySelector(".fmsg"), b = f.querySelector('button[type="submit"]'); b.disabled = true; msg.textContent = "Enregistrement…";
     try {
@@ -235,8 +268,12 @@
         await AG.setIcs(url);
       } else {
         const fd = new FormData(f), data = Object.fromEntries(fd.entries());
-        await AG.addEvent(data, "perso");
-        setTimeout(() => { const g = document.getElementById("mine-form") || f; g.reset(); const m2 = g.querySelector(".fmsg"); if (m2) m2.textContent = "Ajouté."; }, 50);
+        if (data.who === "all" && isAdmin()) {
+          if (!data.title.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(data.date)) throw new Error("La date et le titre sont obligatoires.");
+          await FB.fs.addDoc(FB.fs.collection(FB.db, "events"), { date: data.date, time: data.time || "", title: data.title.trim(), type: TYPES[data.type] ? data.type : "info", course: data.course || "", note: (data.note || "").trim(), ts: Date.now() });
+        } else await AG.addEvent(data, "perso");
+        calSel = data.date; const d = parse(data.date); calMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+        closeDlg(); refresh("ev"); return;
       }
     } catch (err) { msg.textContent = err && err.code ? errMsg(err) : (err && err.message) || "Erreur."; } finally { b.disabled = false; }
   });
@@ -355,6 +392,13 @@
       if (!k) calSel = today();
       refresh("ev"); return;
     }
+    const ad = e.target.closest('[data-ag="add"]');
+    if (ad) { addDialog(calSel && calSel >= today() ? calSel : today()); return; }
+    if (e.target.closest('[data-ag="close"]')) { closeDlg(); return; }
+    const wh = e.target.closest("[data-who]");
+    if (wh) { setWho(document.getElementById("ag-dlg"), wh.dataset.who); return; }
+    const dl = e.target.closest("dialog.ag-dlg");
+    if (dl && e.target === dl) { closeDlg(); return; }        /* clic sur le fond */
     const md = e.target.closest("[data-mine-del]");
     if (md && AG) {
       if (!md.dataset.sure) { md.dataset.sure = 1; md.textContent = "Confirmer ?"; setTimeout(() => { if (md.isConnected) { delete md.dataset.sure; md.textContent = "Supprimer"; } }, 3000); return; }
