@@ -18,6 +18,7 @@
   const ICON = {
     annonces: '<svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
     calendrier: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    rappels: '<svg viewBox="0 0 24 24"><circle cx="5.5" cy="7" r="1.6"/><circle cx="5.5" cy="12" r="1.6"/><circle cx="5.5" cy="17" r="1.6"/><path d="M10 7h10M10 12h10M10 17h7"/></svg>',
     tickets: '<svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2.5 2.5 0 0 0 0-5z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>',
     admin: '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>'
   };
@@ -68,7 +69,7 @@
   }
 
   /* ---------- Navigation ---------- */
-  const NAV = [["annonces", "Annonces"], ["calendrier", "Calendrier"], ["tickets", "Tickets"]];
+  const NAV = [["annonces", "Annonces"], ["calendrier", "Calendrier"], ["rappels", "Rappels"], ["tickets", "Tickets"]];
   function badge(key) {
     const n = key === "annonces" ? unseen() : key === "admin" ? openTk() : 0;
     return '<span class="xbadge" data-badge="' + key + '"' + (n ? "" : " hidden") + ">" + n + "</span>";
@@ -205,9 +206,10 @@
   }
   async function agendaStart() {
     D.ag.st = "loading";
-    try { AG = await import(SAIM + "js/agenda.js?v=1"); } catch (e) { D.ag.st = "error"; refresh("ag"); return; }
+    try { AG = await import(SAIM + "js/agenda.js?v=2"); } catch (e) { D.ag.st = "error"; refresh("ag"); return; }
     const a = await AG.access().catch(() => ({ ok: false }));
     D.ag.ok = !!a.ok; D.ag.st = "ok";
+    if (window.__agReadyRappels) window.__agReadyRappels();
     if (!a.ok) { refresh("ag"); return; }
     const { db, fs, uid } = FB;
     fs.onSnapshot(fs.collection(db, "users", uid, "agenda"), snap => {
@@ -408,7 +410,8 @@
     routes: { annonces: pAnnonces, calendrier: pCalendrier, tickets: pTickets, admin: pAdmin },
     reset(h) { view = h && h !== "accueil" ? h : "home"; LIVE = []; },
     nav: navLinks, opts, home,
-    agendaOn: () => D.ag.ok
+    agendaOn: () => D.ag.ok,
+    agState: () => ({ st: D.ag.st, ok: D.ag.ok, AG })
   };
   window.__extrasStart = function () {
     const { db, fs, uid } = FB;

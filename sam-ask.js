@@ -215,7 +215,7 @@ async function ask() {
   const see = m.prov.canSee(p, k.model, (k.models || []).find(x => x.id === k.model));
   /* Agenda (Ultra) : cours Outlook, dates du calendrier et dates perso ; SAM peut proposer d'en ajouter */
   let agenda = null;
-  try { const A = await Promise.race([import(SAIM + "js/agenda.js?v=1"), new Promise((_, no) => setTimeout(no, 5000))]); const v = await Promise.race([A.loadAll(), new Promise((_, no) => setTimeout(no, 5000))]); agenda = { ok: !!v.ok, text: A.promptText(v), rule: A.AGENDA_RULE }; } catch (e) {}
+  try { const A = await Promise.race([import(SAIM + "js/agenda.js?v=2"), new Promise((_, no) => setTimeout(no, 5000))]); const v = await Promise.race([A.loadAll(), new Promise((_, no) => setTimeout(no, 5000))]); agenda = { ok: !!v.ok, text: A.promptText(v), rule: A.AGENDA_RULE }; } catch (e) {}
   const req = m.prompt.buildRequest(conv, { eco: prefs.eco, name: user.name, perso: null, agenda, native: m.prov.nativePdf(p), vision: see !== false });
   const system = req.system + "\n\n" + POSTIT_RULE + (info.id ? "\nChapitre ouvert par l’élève : " + info.id + "." : "");
 
