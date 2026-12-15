@@ -110,7 +110,7 @@
     const meta = [e.src === "ics" ? "" : MTYPES[e.type] || "Info", courseName(e.course), time, e.loc, SRC[e.src]].filter(Boolean).join(" · ");
     const range = e.endDate && e.endDate > e.date ? " → " + fmtDay(e.endDate, { day: "numeric", month: "short" }) : "";
     return '<li class="evi ' + cls(e) + '">' + (withDay ? '<span class="evd">' + fmtDay(e.date, { weekday: "short", day: "numeric", month: "short" }) + "</span>" : "") +
-      '<div><b>' + esc(e.title) + '</b><span class="evm">' + esc(meta + range) + "</span>" + (e.note ? '<p>' + txt(e.note) + "</p>" : "") + "</div>" +
+      '<div><b>' + esc(e.title) + '</b><span class="evm">' + esc(meta + range) + "</span>" + (e.note ? '<p>' + txt(e.note) + "</p>" : "") + chLinks(e) + "</div>" +
       (del && e.id && (e.src === "perso" || e.src === "sam") ? '<button type="button" class="btn ghost ev-x" data-mine-del="' + esc(e.id) + '" aria-label="Supprimer « ' + esc(e.title) + ' »">Supprimer</button>' : "") + "</li>";
   }
   function grid(y, m, compact) {
@@ -150,24 +150,82 @@
     page("annonces", "Annonces", '<div class="eyebrow">Révisions</div><h1>Annonces</h1><p class="lede">Les infos importantes de la promo, mises à jour en direct.</p>' + live("xp-ann", ["ann"], f));
     setTimeout(() => S.set("hub-ann-seen", Date.now()), 0);
   }
+  /* ---------- Calendrier : vue Mois (grille), Semaine ou Jour (blocs heure par heure, comme le calendrier d'Apple) ---------- */
+  const MODES = [["mois", "Mois"], ["semaine", "Semaine"], ["jour", "Jour"]];
+  let calMode = (() => { try { const m = S.get("hub-cal-mode", "mois"); return MODES.some(x => x[0] === m) ? m : "mois"; } catch (e) { return "mois"; } })();
+  let calAnchor = null;                                     /* jour de référence des vues Semaine et Jour */
+  const addD = (s, k) => { const d = parse(s); d.setDate(d.getDate() + k); return ymd(d); };
+  const monday = s => { const d = parse(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(d); };
+  const mins = t => { const m = /^(\d{2}):(\d{2})$/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; };
+  function chLinks(e) {
+    const list = (e.chs || []).map(id => (typeof ALL !== "undefined" ? ALL : []).find(x => x.ch.id === id)).filter(Boolean);
+    if (!list.length) return "";
+    return '<span class="ev-chs">' + list.map(x => '<a href="#' + x.ch.id + '" style="--cc:var(--c-' + x.c.accent + ')"><b>' + esc(x.c.short) + "</b> " + esc(x.ch.label) + " · " + esc(x.ch.title) + "</a>").join("") + "</span>";
+  }
+  function dayPanel() {
+    if (!calSel) return "";
+    const evs = evOn(calSel);
+    return '<div class="cal-day"><h3>' + fmtDay(calSel).replace(/^./, c => c.toUpperCase()) + '</h3>' + (evs.length ? '<ul class="evl">' + evs.map(e => evItem(e, false, true)).join("") + "</ul>" : '<p class="x-empty">Rien de prévu ce jour-là.</p>') + "</div>";
+  }
+  /* Blocs horaires : une colonne par jour, les événements qui se chevauchent se partagent la largeur */
+  function timeGrid(days) {
+    const PX = 0.8, t = today();
+    const per = days.map(d => evOn(d));
+    const timed = per.map(l => l.filter(e => mins(e.time) != null && !(e.endDate && e.endDate > e.date)));
+    const allDay = per.map(l => l.filter(e => mins(e.time) == null || (e.endDate && e.endDate > e.date)));
+    let h0 = 7, h1 = 21;
+    timed.flat().forEach(e => { const a = mins(e.time), b = mins(e.end) || a + 60; h0 = Math.min(h0, Math.floor(a / 60)); h1 = Math.max(h1, Math.ceil(Math.min(b, 1440) / 60)); });
+    const H = (h1 - h0) * 60 * PX;
+    const cols = timed.map((l, i) => {
+      const ev = l.map(e => { const a = mins(e.time), b = Math.max(mins(e.end) || a + 60, a + 15); return { e, a, b }; }).sort((x, y) => x.a - y.a || y.b - x.b);
+      let group = [], end = -1; const out = [];
+      const flush = () => { const lanes = []; group.forEach(g => { let k = lanes.findIndex(z => z <= g.a); if (k < 0) { k = lanes.length; lanes.push(0); } lanes[k] = g.b; g.k = k; }); group.forEach(g => { g.n = lanes.length; out.push(g); }); group = []; };
+      ev.forEach(g => { if (g.a >= end && group.length) flush(); group.push(g); end = Math.max(end, g.b); });
+      if (group.length) flush();
+      const now = days[i] === t ? (() => { const d = new Date(), m = d.getHours() * 60 + d.getMinutes(); return m >= h0 * 60 && m <= h1 * 60 ? '<i class="tg-now" style="top:' + ((m - h0 * 60) * PX) + 'px"></i>' : ""; })() : "";
+      return '<div class="tg-col' + (days[i] === t ? " today" : "") + (days[i] === calSel ? " sel" : "") + '" data-d="' + days[i] + '">' + now + out.map(g => {
+        const e = g.e, top = (g.a - h0 * 60) * PX, hh = Math.max((g.b - g.a) * PX, 18);
+        return '<button type="button" class="tg-ev ' + cls(e) + (hh < 34 ? " short" : "") + '" data-d="' + days[i] + '" style="top:' + top + "px;height:" + hh + "px;left:calc(" + (g.k * 100 / g.n) + "% + 2px);width:calc(" + (100 / g.n) + '% - 4px)" title="' + esc(e.time + (e.end ? "–" + e.end : "") + " " + e.title + (e.loc ? " · " + e.loc : "")) + '">' +
+          '<small>' + e.time + (e.end ? "–" + e.end : "") + "</small><b>" + esc(e.title) + "</b>" + (e.loc && hh >= 50 ? "<span>" + esc(e.loc) + "</span>" : "") + "</button>";
+      }).join("") + "</div>";
+    }).join("");
+    const hours = []; for (let h = h0; h < h1; h++) hours.push('<span style="top:' + ((h - h0) * 60 * PX) + 'px">' + pad(h) + ":00</span>");
+    const head = days.map(d => '<button type="button" class="tg-dh' + (d === t ? " today" : "") + '" data-day="' + d + '"><small>' + fmtDay(d, { weekday: "short" }) + "</small><b>" + parse(d).getDate() + "</b></button>").join("");
+    const hasAll = allDay.some(l => l.length);
+    const all = hasAll ? '<div class="tg-all"><span class="tg-al">Journée</span>' + allDay.map((l, i) => '<div>' + l.map(e => '<button type="button" class="chip ' + cls(e) + '" data-d="' + days[i] + '">' + esc(e.title) + "</button>").join("") + "</div>").join("") + "</div>" : "";
+    return '<div class="tg' + (days.length === 1 ? " one" : "") + '" style="--n:' + days.length + '"><div class="tg-head"><span></span>' + head + "</div>" + all +
+      '<div class="tg-body" style="height:' + H + 'px"><div class="tg-hours">' + hours.join("") + '</div><div class="tg-cols" style="background-size:100% ' + (60 * PX) + 'px">' + cols + "</div></div></div>";
+  }
   function pCalendrier() {
     if (!calMonth) { const n = new Date(); calMonth = new Date(n.getFullYear(), n.getMonth(), 1); }
+    if (!calAnchor) calAnchor = calSel || today();
     const f = part(() => {
       const y = calMonth.getFullYear(), m = calMonth.getMonth(), pre = y + "-" + pad(m + 1) + "-";
-      const month = evSorted().filter(e => e.date.startsWith(pre) && e.src !== "ics");   /* les cours Outlook restent dans la grille */
-      let side = "";
-      if (calSel) {
-        const evs = evOn(calSel);
-        side = '<div class="cal-day"><h3>' + fmtDay(calSel).replace(/^./, c => c.toUpperCase()) + '</h3>' + (evs.length ? '<ul class="evl">' + evs.map(e => evItem(e, false, true)).join("") + "</ul>" : '<p class="x-empty">Rien de prévu ce jour-là.</p>') + "</div>";
+      const seg = '<div class="seg cal-modes" role="group" aria-label="Vue du calendrier">' + MODES.map(([k, l]) => '<button type="button" data-calmode="' + k + '" aria-pressed="' + (calMode === k) + '">' + l + "</button>").join("") + "</div>";
+      const add = '<button type="button" class="btn pri cal-add" data-ag="add" aria-label="Ajouter une date" title="Ajouter une date"><span aria-hidden="true">+</span> Ajouter</button>';
+      let title, body, lab = calMode === "mois" ? "Mois" : calMode === "semaine" ? "Semaine" : "Jour";
+      if (calMode === "mois") {
+        title = MOIS[m] + " " + y;
+        const month = evSorted().filter(e => e.date.startsWith(pre) && e.src !== "ics");   /* les cours Outlook restent dans la grille */
+        body = grid(y, m, false) + legend() + dayPanel() +
+          '<h3 class="xh3">Ce mois-ci</h3>' + (D.st.ev === "ok" ? (month.length ? '<ul class="evl">' + month.map(e => evItem(e, true, true)).join("") + "</ul>" : '<p class="x-empty">Aucune date ce mois-ci.</p>') : stateBox("ev", ""));
+      } else {
+        const days = calMode === "semaine" ? Array.from({ length: 7 }, (_, k) => addD(monday(calAnchor), k)) : [calAnchor];
+        const a = parse(days[0]), b = parse(days[days.length - 1]);
+        title = calMode === "jour" ? fmtDay(days[0], { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+          : a.getMonth() === b.getMonth() ? a.getDate() + " – " + b.getDate() + " " + MOIS[b.getMonth()] + " " + b.getFullYear() : a.getDate() + " " + MOIS[a.getMonth()].slice(0, 4) + ". – " + b.getDate() + " " + MOIS[b.getMonth()].slice(0, 4) + ". " + b.getFullYear();
+        body = '<div class="tg-wrap">' + timeGrid(days) + "</div>" + legend() + dayPanel();
       }
-      return '<div class="cal-nav"><button type="button" class="btn" data-cal="-1" aria-label="Mois précédent">←</button><h2>' + MOIS[m] + " " + y + '</h2><button type="button" class="btn" data-cal="1" aria-label="Mois suivant">→</button><button type="button" class="btn" data-cal="0">Aujourd’hui</button>' +
-        '<button type="button" class="btn pri cal-add" data-ag="add" aria-label="Ajouter une date" title="Ajouter une date"><span aria-hidden="true">+</span> Ajouter</button></div>' +
-        grid(y, m, false) + legend() + side +
-        '<h3 class="xh3">Ce mois-ci</h3>' + (D.st.ev === "ok" ? (month.length ? '<ul class="evl">' + month.map(e => evItem(e, true, true)).join("") + "</ul>" : '<p class="x-empty">Aucune date ce mois-ci.</p>') : stateBox("ev", ""));
+      return '<div class="cal-nav"><button type="button" class="btn" data-cal="-1" aria-label="' + lab + ' précédent">←</button><h2>' + title + '</h2><button type="button" class="btn" data-cal="1" aria-label="' + lab + ' suivant">→</button><button type="button" class="btn" data-cal="0">Aujourd’hui</button>' + add + "</div>" + seg + body;
     });
     page("calendrier", "Calendrier", '<div class="eyebrow">Révisions</div><h1>Calendrier</h1><p class="lede">Examens, rendus et dates clés. Clique sur un jour pour voir le détail.</p>' + live("xp-cal", ["ev", "ag"], f) +
       live("xp-ag", ["ag"], part(agendaCard, keepIcs)));
     if (D.ag.ok && D.ag.url && Date.now() - D.ag.icsAt > 2 * 60e3) loadIcs();
+    if (calMode !== "mois") setTimeout(scrollToMorning, 0);
+  }
+  function scrollToMorning() {
+    const b = document.querySelector(".tg-wrap"); if (!b) return;
+    const first = b.querySelector(".tg-ev"); if (first && b.scrollHeight > b.clientHeight) b.scrollTop = Math.max(0, first.offsetTop - 40);
   }
 
   /* ---------- Mon agenda (Ultra et admin) ---------- */
@@ -392,10 +450,23 @@
     const nav = e.target.closest("[data-cal]");
     if (nav) {
       const k = +nav.dataset.cal, n = new Date();
-      calMonth = k ? new Date(calMonth.getFullYear(), calMonth.getMonth() + k, 1) : new Date(n.getFullYear(), n.getMonth(), 1);
+      if (calMode === "mois") calMonth = k ? new Date(calMonth.getFullYear(), calMonth.getMonth() + k, 1) : new Date(n.getFullYear(), n.getMonth(), 1);
+      else { calAnchor = k ? addD(calAnchor || today(), k * (calMode === "semaine" ? 7 : 1)) : today(); const d = parse(calAnchor); calMonth = new Date(d.getFullYear(), d.getMonth(), 1); if (calMode === "jour") calSel = calAnchor; }
       if (!k) calSel = today();
-      refresh("ev"); return;
+      refresh("ev"); if (calMode !== "mois") setTimeout(scrollToMorning, 0); return;
     }
+    const cm = e.target.closest("[data-calmode]");
+    if (cm) {
+      calMode = cm.dataset.calmode; try { S.set("hub-cal-mode", calMode); } catch (x) {}
+      const td = today();
+      calAnchor = calSel || (calMonth && calMonth.getMonth() === new Date().getMonth() && calMonth.getFullYear() === new Date().getFullYear() ? td : ymd(calMonth || new Date()));
+      if (calMode === "jour") calSel = calAnchor;
+      refresh("ev"); if (calMode !== "mois") setTimeout(scrollToMorning, 0); return;
+    }
+    const dh = e.target.closest("[data-day]");
+    if (dh) { calMode = "jour"; try { S.set("hub-cal-mode", calMode); } catch (x) {} calAnchor = calSel = dh.dataset.day; refresh("ev"); setTimeout(scrollToMorning, 0); return; }
+    const te = e.target.closest(".tg-ev,.tg-all .chip,.tg-col");
+    if (te && te.dataset.d) { calSel = te.dataset.d; refresh("ev"); const p = document.querySelector(".cal-day"); if (p) p.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
     const ad = e.target.closest('[data-ag="add"]');
     if (ad) { addDialog(calSel && calSel >= today() ? calSel : today()); return; }
     if (e.target.closest('[data-ag="close"]')) { closeDlg(); return; }

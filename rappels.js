@@ -47,6 +47,10 @@
     if (t.src === "sam") bits.push('<span class="rp-sam">SAM</span>');
     return bits.join("");
   }
+  function chLinks(t) {
+    const list = (t.chs || []).map(id => (typeof ALL !== "undefined" ? ALL : []).find(x => x.ch.id === id)).filter(Boolean);
+    return list.length ? '<span class="ev-chs">' + list.map(x => '<a href="#' + x.ch.id + '" style="--cc:var(--c-' + x.c.accent + ')"><b>' + esc(x.c.short) + "</b> " + esc(x.ch.label) + "</a>").join("") + "</span>" : "";
+  }
   const check = t => '<button type="button" class="rp-ck" data-rp="done" aria-pressed="' + !!t.done + '" aria-label="' + (t.done ? "Marquer comme à faire" : "Marquer comme fait") + '"></button>';
   const title = t => '<span class="rp-t">' + (t.prio ? '<b class="rp-p">' + PRIO[t.prio] + "</b> " : "") + esc(t.title) + "</span>";
   function editor(t) {
@@ -58,7 +62,7 @@
   }
   function row(t) {
     return '<li class="rp-row' + (t.done ? " done" : "") + '" data-id="' + t.id + '" style="--rc:' + color(t.course) + '">' + check(t) +
-      '<div class="rp-main">' + title(t) + '<span class="rp-m">' + meta(t) + "</span>" + (t.note ? '<p class="rp-n">' + esc(t.note) + "</p>" : "") + "</div>" +
+      '<div class="rp-main">' + title(t) + '<span class="rp-m">' + meta(t) + "</span>" + (t.note ? '<p class="rp-n">' + esc(t.note) + "</p>" : "") + chLinks(t) + "</div>" +
       '<button type="button" class="rp-more" data-rp="edit" aria-label="Modifier « ' + esc(t.title) + ' »">Modifier</button>' +
       (editing === t.id ? editor(t) : "") + "</li>";
   }
@@ -89,7 +93,7 @@
     return '<p class="rp-tip">Glisse une carte d’une colonne à l’autre pour changer sa matière.</p><div class="rp-cols">' + keys.map(k => {
       const c = course(k), items = list.filter(t => (course(t.course) ? t.course : "") === k);
       return '<section class="rp-col" data-col="' + k + '" style="--rc:' + color(k) + ";--rs:" + soft(k) + '"><h3><i></i>' + esc(c ? c.short : "Sans matière") + (c ? "<small>S" + semOf(c) + "</small>" : "") + '<span class="rp-cnt">' + items.filter(t => !t.done).length + "</span></h3>" +
-        items.map(t => '<article class="rp-card' + (t.done ? " done" : "") + '" draggable="true" data-id="' + t.id + '">' + check(t) + '<div class="rp-main">' + title(t) + '<span class="rp-m">' + meta(t) + "</span>" + (t.note ? '<p class="rp-n">' + esc(t.note) + "</p>" : "") + '</div><button type="button" class="rp-more" data-rp="edit" aria-label="Modifier « ' + esc(t.title) + ' »">⋯</button>' + (editing === t.id ? editor(t) : "") + "</article>").join("") + "</section>";
+        items.map(t => '<article class="rp-card' + (t.done ? " done" : "") + '" draggable="true" data-id="' + t.id + '">' + check(t) + '<div class="rp-main">' + title(t) + '<span class="rp-m">' + meta(t) + "</span>" + (t.note ? '<p class="rp-n">' + esc(t.note) + "</p>" : "") + chLinks(t) + '</div><button type="button" class="rp-more" data-rp="edit" aria-label="Modifier « ' + esc(t.title) + ' »">⋯</button>' + (editing === t.id ? editor(t) : "") + "</article>").join("") + "</section>";
     }).join("") + "</div>";
   }
   function vPostit() {
@@ -101,7 +105,7 @@
       if (auto) k++;
       return '<article class="rp-pi' + (t.done ? " done" : "") + '" data-id="' + t.id + '" style="--rc:' + color(t.course) + ";--rs:" + soft(t.course) + ";left:" + (x * 100).toFixed(2) + "%;top:" + Math.round(y) + 'px">' +
         '<header>' + check(t) + "<span>" + esc((course(t.course) || {}).short || "") + '</span><button type="button" class="rp-more" data-rp="edit" aria-label="Modifier">⋯</button></header>' +
-        title(t) + '<span class="rp-m">' + meta(t) + "</span>" + (t.note ? '<p class="rp-n">' + esc(t.note) + "</p>" : "") + "</article>";
+        title(t) + '<span class="rp-m">' + meta(t) + "</span>" + (t.note ? '<p class="rp-n">' + esc(t.note) + "</p>" : "") + chLinks(t) + "</article>";
     }).join("");
     const h = Math.max(520, ...list.map(t => (typeof t.y === "number" ? t.y : 0) + 230), Math.ceil(k / 4) * 190 + 40);
     return '<p class="rp-tip">Attrape un post-it pour le déplacer : sa place est gardée sur ton compte.</p><div class="rp-board" style="height:' + h + 'px">' + notes + "</div>" +

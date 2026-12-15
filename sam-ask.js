@@ -102,7 +102,7 @@ function load() {
     import(SAIM + "js/cloud.js"),
     import(FB + "firebase-app.js"), import(FB + "firebase-auth.js"), import(FB + "firebase-firestore.js"),
     loadScript(SAIM + "vendor/marked.min.js", () => window.marked), loadScript(SAIM + "vendor/purify.min.js", () => window.DOMPurify),
-    loadCSS("sam-md.css?v=2")
+    loadCSS("sam-md.css?v=3")
   ]).then(([store, prov, kb, prompt, render, cloud, fapp, fauth, fs]) => ({ store, prov, kb, prompt, render, cloud, fapp, fauth, fs }))
     .catch(e => { mods = null; throw e; });
   return mods;
@@ -271,7 +271,7 @@ async function open(ctx, rect) {
   sprite(); ensureWin();
   ctx.info = chapterInfo();
   if (!ctx.tabLabel) ctx.tabLabel = tabLabel();
-  await loadCSS("sam-md.css?v=2");
+  await loadCSS("sam-md.css?v=3");
   start(ctx);
   win.hidden = false; place(rect);
   focusInput();
