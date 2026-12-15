@@ -242,6 +242,10 @@
     const a = await AG.access().catch(() => ({ ok: false }));
     D.ag.ok = !!a.ok; D.ag.st = "ok";
     if (window.__agReadyRappels) window.__agReadyRappels();
+    if (a.ok) document.querySelectorAll(".acct-name").forEach(el => {           /* pastille Ultra sur le compte (Ultra et admin) */
+      const host = el.parentNode; if (host.querySelector(".acct-ultra")) return;
+      host.insertAdjacentHTML("beforeend", '<span class="acct-ultra" title="' + (a.admin ? "Compte administrateur : Ultra inclus" : "Abonnement Ultra actif") + '">Ultra</span>');
+    });
     if (!a.ok) { refresh("ag"); return; }
     const { db, fs, uid } = FB;
     fs.onSnapshot(fs.collection(db, "users", uid, "agenda"), snap => {
