@@ -102,7 +102,7 @@ function load() {
     import(SAIM + "js/cloud.js"),
     import(FB + "firebase-app.js"), import(FB + "firebase-auth.js"), import(FB + "firebase-firestore.js"),
     loadScript(SAIM + "vendor/marked.min.js", () => window.marked), loadScript(SAIM + "vendor/purify.min.js", () => window.DOMPurify),
-    loadCSS("sam-md.css?v=1")
+    loadCSS("sam-md.css?v=2")
   ]).then(([store, prov, kb, prompt, render, cloud, fapp, fauth, fs]) => ({ store, prov, kb, prompt, render, cloud, fapp, fauth, fs }))
     .catch(e => { mods = null; throw e; });
   return mods;
@@ -213,7 +213,10 @@ async function ask() {
   const here = info.id && m.kb.KB.chapter(info.id);
   m.kb.KB.setSems(prefs.sems.concat(here ? [here.c.sem || 1] : []));
   const see = m.prov.canSee(p, k.model, (k.models || []).find(x => x.id === k.model));
-  const req = m.prompt.buildRequest(conv, { eco: prefs.eco, name: user.name, perso: null, native: m.prov.nativePdf(p), vision: see !== false });
+  /* Agenda (Ultra) : cours Outlook, dates du calendrier et dates perso ; SAM peut proposer d'en ajouter */
+  let agenda = null;
+  try { const A = await Promise.race([import(SAIM + "js/agenda.js?v=1"), new Promise((_, no) => setTimeout(no, 5000))]); const v = await Promise.race([A.loadAll(), new Promise((_, no) => setTimeout(no, 5000))]); agenda = { ok: !!v.ok, text: A.promptText(v), rule: A.AGENDA_RULE }; } catch (e) {}
+  const req = m.prompt.buildRequest(conv, { eco: prefs.eco, name: user.name, perso: null, agenda, native: m.prov.nativePdf(p), vision: see !== false });
   const system = req.system + "\n\n" + POSTIT_RULE + (info.id ? "\nChapitre ouvert par l’élève : " + info.id + "." : "");
 
   const body = samBubble(); scroll();
@@ -268,7 +271,7 @@ async function open(ctx, rect) {
   sprite(); ensureWin();
   ctx.info = chapterInfo();
   if (!ctx.tabLabel) ctx.tabLabel = tabLabel();
-  await loadCSS("sam-md.css?v=1");
+  await loadCSS("sam-md.css?v=2");
   start(ctx);
   win.hidden = false; place(rect);
   focusInput();

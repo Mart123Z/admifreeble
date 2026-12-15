@@ -1,0 +1,20 @@
+RELAIS DU CALENDRIER OUTLOOK (Cloudflare, gratuit, sans carte bancaire) — 5 minutes
+=====================================================================================
+
+À quoi ça sert
+  Un site ne peut pas lire directement un lien iCal d'Outlook (Microsoft le bloque).
+  Ce petit relais le lit et le renvoie au site. Il n'enregistre rien.
+  Offre gratuite : 100 000 lectures par jour, bien plus que nécessaire.
+
+1. Va sur https://dash.cloudflare.com et crée un compte (gratuit).
+2. Menu « Workers & Pages » > « Create » > « Create Worker » (ou « Hello World »).
+   Nom : admifreeble-calendrier > « Deploy ».
+3. « Edit code » : efface tout, colle le contenu de worker.js (ce dossier) > « Deploy ».
+4. Copie l'adresse du worker, du type :
+     https://admifreeble-calendrier.TON-NOM.workers.dev
+5. Colle-la dans SAiM/js/agenda.js, à la ligne :
+     export const RELAIS = "";
+   (un seul endroit : Admifreeble utilise le même fichier). Publie SAiM.
+
+Test : ouvre l'adresse du worker suivie de ?url=TON_LIEN_ICS dans le navigateur :
+tu dois voir un texte qui commence par BEGIN:VCALENDAR.

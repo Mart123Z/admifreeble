@@ -3,8 +3,15 @@
    et arrivent en temps réel : l'admin publie, tout le monde voit sans republier le site.
    Utilise les globales du script principal : main, S, esc, M, buildSide. */
 (function () {
-  const D = { ann: [], ev: [], tk: [], st: { ann: "loading", ev: "loading", tk: "loading" } };
+  const D = { ann: [], ev: [], tk: [], mine: [], ics: [], st: { ann: "loading", ev: "loading", tk: "loading" },
+    ag: { st: "off", ok: false, url: "", icsSt: "", icsAt: 0, icsErr: "" } };   /* agenda perso : Ultra et admin */
   const TYPES = { exam: "Examen", rendu: "Rendu / devoir", cours: "Cours / TD", info: "Info" };
+  const MTYPES = { revision: "Révision", exam: "Examen", rendu: "Rendu / devoir", cours: "Cours / TD", info: "Info" };
+  const SRC = { ics: "Outlook", perso: "Perso", sam: "Ajouté par SAM" };
+  /* Module agenda : vit dans SAiM (même origine), partagé avec SAM */
+  const SAIM = /(^|\.)github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? new URL("../SAiM/", location.href).href : "https://mart123z.github.io/SAiM/";
+  const ABOS = "https://mart123z.github.io/SAM/abonnements.html";
+  let AG = null;
   const CATS = ["Problème technique", "Erreur dans une fiche", "Suggestion", "Autre"];
   const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
   const JOURS = ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"];
@@ -29,8 +36,11 @@
   const courseName = id => { const c = M.courses.find(x => x.id === id); return c ? c.short : ""; };
   const isAdmin = () => !!(window.FB && FB.isAdmin);
   const annSorted = () => D.ann.slice().sort((a, b) => (!!b.pinned - !!a.pinned) || (b.ts || 0) - (a.ts || 0));
-  const evSorted = () => D.ev.slice().sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
-  const evOn = d => evSorted().filter(e => e.date === d);
+  const byTime = (a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || ""));
+  const pubSorted = () => D.ev.slice().sort(byTime);
+  /* Calendrier affiché : dates de l'admin + (Ultra) cours Outlook, dates perso et dates ajoutées par SAM */
+  const evSorted = () => (D.ag.ok ? D.ev.concat(D.ics, D.mine) : D.ev).slice().sort(byTime);
+  const evOn = d => evSorted().filter(e => e.date === d || (e.endDate && e.date < d && d <= e.endDate));
   const upcoming = n => evSorted().filter(e => e.date >= today()).slice(0, n);
   const unseen = () => { const s = S.get("hub-ann-seen", 0) || 0; return D.ann.filter(a => (a.ts || 0) > s).length; };
   const openTk = () => D.tk.filter(t => t.status !== "traite").length;
@@ -91,10 +101,14 @@
       "<h3>" + esc(a.title) + '</h3><time>' + fmtTs(a.ts) + "</time></header>" +
       (a.body ? '<div class="ann-b' + (full ? "" : " clamp") + '">' + txt(a.body) + "</div>" : "") + "</article>";
   }
-  function evItem(e, withDay) {
-    const meta = [TYPES[e.type] || "Info", courseName(e.course), e.time].filter(Boolean).join(" · ");
-    return '<li class="evi t-' + (e.type || "info") + '">' + (withDay ? '<span class="evd">' + fmtDay(e.date, { weekday: "short", day: "numeric", month: "short" }) + "</span>" : "") +
-      '<div><b>' + esc(e.title) + '</b><span class="evm">' + esc(meta) + "</span>" + (e.note ? '<p>' + txt(e.note) + "</p>" : "") + "</div></li>";
+  const cls = e => "t-" + (e.type || "info") + (e.src && SRC[e.src] ? " s-" + e.src : "");
+  function evItem(e, withDay, del) {
+    const time = e.time ? e.time + (e.end ? "–" + e.end : "") : "";
+    const meta = [e.src === "ics" ? "" : MTYPES[e.type] || "Info", courseName(e.course), time, e.loc, SRC[e.src]].filter(Boolean).join(" · ");
+    const range = e.endDate && e.endDate > e.date ? " → " + fmtDay(e.endDate, { day: "numeric", month: "short" }) : "";
+    return '<li class="evi ' + cls(e) + '">' + (withDay ? '<span class="evd">' + fmtDay(e.date, { weekday: "short", day: "numeric", month: "short" }) + "</span>" : "") +
+      '<div><b>' + esc(e.title) + '</b><span class="evm">' + esc(meta + range) + "</span>" + (e.note ? '<p>' + txt(e.note) + "</p>" : "") + "</div>" +
+      (del && e.id && (e.src === "perso" || e.src === "sam") ? '<button type="button" class="btn ghost ev-x" data-mine-del="' + esc(e.id) + '" aria-label="Supprimer « ' + esc(e.title) + ' »">Supprimer</button>' : "") + "</li>";
   }
   function grid(y, m, compact) {
     const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), off = (first.getDay() + 6) % 7, t = today();
@@ -103,13 +117,14 @@
     for (let d = 1; d <= days; d++) {
       const ds = y + "-" + pad(m + 1) + "-" + pad(d), evs = evOn(ds);
       h += '<button type="button" class="cal-d' + (ds === t ? " today" : "") + (ds === calSel && !compact ? " sel" : "") + (evs.length ? " has" : "") + (ds < t ? " past" : "") + '" data-d="' + ds + '" aria-label="' + fmtDay(ds) + (evs.length ? ", " + evs.length + " évènement" + (evs.length > 1 ? "s" : "") : "") + '"><span class="n">' + d + "</span>" +
-        (compact ? '<span class="dots">' + evs.slice(0, 3).map(e => '<i class="t-' + (e.type || "info") + '"></i>').join("") + "</span>"
-                 : evs.slice(0, 3).map(e => '<span class="chip t-' + (e.type || "info") + '">' + esc(e.title) + "</span>").join("") + (evs.length > 3 ? '<span class="more">+' + (evs.length - 3) + "</span>" : "")) +
+        (compact ? '<span class="dots">' + evs.slice(0, 3).map(e => '<i class="' + cls(e) + '"></i>').join("") + "</span>"
+                 : evs.slice(0, 3).map(e => '<span class="chip ' + cls(e) + '">' + (e.time && e.src === "ics" ? '<small>' + e.time + "</small> " : "") + esc(e.title) + "</span>").join("") + (evs.length > 3 ? '<span class="more">+' + (evs.length - 3) + "</span>" : "")) +
         "</button>";
     }
     return h + "</div></div>";
   }
-  const legend = () => '<p class="cal-leg">' + Object.entries(TYPES).map(([k, l]) => '<span><i class="t-' + k + '"></i>' + l + "</span>").join("") + "</p>";
+  const legend = () => '<p class="cal-leg">' + Object.entries(TYPES).map(([k, l]) => '<span><i class="t-' + k + '"></i>' + l + "</span>").join("") +
+    (D.ag.ok ? [["ics", "Mes cours Outlook"], ["perso", "Mes dates"], ["sam", "Ajouté par SAM"]].map(([k, l]) => '<span><i class="s-' + k + '"></i>' + l + "</span>").join("") : "") + "</p>";
 
   /* ---------- Accueil : annonces récentes + mois en cours ---------- */
   function home() {
@@ -122,7 +137,7 @@
       (D.st.ev === "ok" ? (upcoming(3).length ? '<ul class="evl">' + upcoming(3).map(e => evItem(e, true)).join("") + "</ul>" : '<p class="x-empty">Aucune date à venir.</p>') : stateBox("ev", "")) +
       '<a class="xmore" href="#calendrier">Voir le calendrier →</a>');
     return '<section class="xhome"><div class="xcard"><h2>Annonces' + badge("annonces") + "</h2>" + live("xh-ann", ["ann"], annF) + "</div>" +
-      '<div class="xcard"><h2>' + MOIS[now.getMonth()].replace(/^./, c => c.toUpperCase()) + " " + now.getFullYear() + "</h2>" + live("xh-cal", ["ev"], calF) + "</div></section>";
+      '<div class="xcard"><h2>' + MOIS[now.getMonth()].replace(/^./, c => c.toUpperCase()) + " " + now.getFullYear() + "</h2>" + live("xh-cal", ["ev", "ag"], calF) + "</div></section>";
   }
 
   /* ---------- Pages ---------- */
@@ -136,18 +151,93 @@
     if (!calMonth) { const n = new Date(); calMonth = new Date(n.getFullYear(), n.getMonth(), 1); }
     const f = part(() => {
       const y = calMonth.getFullYear(), m = calMonth.getMonth(), pre = y + "-" + pad(m + 1) + "-";
-      const month = evSorted().filter(e => e.date.startsWith(pre));
+      const month = evSorted().filter(e => e.date.startsWith(pre) && e.src !== "ics");   /* les cours Outlook restent dans la grille */
       let side = "";
       if (calSel) {
         const evs = evOn(calSel);
-        side = '<div class="cal-day"><h3>' + fmtDay(calSel).replace(/^./, c => c.toUpperCase()) + '</h3>' + (evs.length ? '<ul class="evl">' + evs.map(e => evItem(e, false)).join("") + "</ul>" : '<p class="x-empty">Rien de prévu ce jour-là.</p>') + "</div>";
+        side = '<div class="cal-day"><h3>' + fmtDay(calSel).replace(/^./, c => c.toUpperCase()) + '</h3>' + (evs.length ? '<ul class="evl">' + evs.map(e => evItem(e, false, true)).join("") + "</ul>" : '<p class="x-empty">Rien de prévu ce jour-là.</p>') + "</div>";
       }
       return '<div class="cal-nav"><button type="button" class="btn" data-cal="-1" aria-label="Mois précédent">←</button><h2>' + MOIS[m] + " " + y + '</h2><button type="button" class="btn" data-cal="1" aria-label="Mois suivant">→</button><button type="button" class="btn" data-cal="0">Aujourd’hui</button></div>' +
         grid(y, m, false) + legend() + side +
-        '<h3 class="xh3">Ce mois-ci</h3>' + (D.st.ev === "ok" ? (month.length ? '<ul class="evl">' + month.map(e => evItem(e, true)).join("") + "</ul>" : '<p class="x-empty">Aucune date ce mois-ci.</p>') : stateBox("ev", ""));
+        '<h3 class="xh3">Ce mois-ci</h3>' + (D.st.ev === "ok" ? (month.length ? '<ul class="evl">' + month.map(e => evItem(e, true, true)).join("") + "</ul>" : '<p class="x-empty">Aucune date ce mois-ci.</p>') : stateBox("ev", ""));
     });
-    page("calendrier", "Calendrier", '<div class="eyebrow">Révisions</div><h1>Calendrier</h1><p class="lede">Examens, rendus et dates clés. Clique sur un jour pour voir le détail.</p>' + live("xp-cal", ["ev"], f));
+    page("calendrier", "Calendrier", '<div class="eyebrow">Révisions</div><h1>Calendrier</h1><p class="lede">Examens, rendus et dates clés. Clique sur un jour pour voir le détail.</p>' + live("xp-cal", ["ev", "ag"], f) +
+      live("xp-ag", ["ag"], part(agendaCard, keepIcs)));
+    if (D.ag.ok && D.ag.url && Date.now() - D.ag.icsAt > 2 * 60e3) loadIcs();
   }
+
+  /* ---------- Mon agenda (Ultra et admin) ---------- */
+  const keepIcs = el => { const i = el.querySelector("#ics-url"), f = el.querySelector("#mine-form"); const v = i ? i.value : "", fv = f ? new FormData(f) : null;
+    return el2 => { const j = el2.querySelector("#ics-url"); if (j && v) j.value = v; const g = el2.querySelector("#mine-form"); if (g && fv) for (const [k, x] of fv) if (g[k] && x) g[k].value = x; }; };
+  function agendaCard() {
+    const A = D.ag;
+    if (A.st === "off" || A.st === "loading") return '<section class="xcard ag-card"><h2>Mon agenda</h2><p class="x-empty">Chargement…</p></section>';
+    if (!A.ok) return '<section class="xcard ag-card ag-up"><h2>Mon agenda <span class="tag ultra">Ultra</span></h2>' +
+      '<p>Avec <b>Ultra</b>, ton emploi du temps Outlook s’affiche ici et se met à jour tout seul (changement de salle compris), tu ajoutes tes propres dates, et SAM s’en sert pour te préparer à tes partiels : il peut même placer ton planning de révision dans ce calendrier.</p>' +
+      '<a class="btn pri" href="' + ABOS + '" target="_blank" rel="noopener">Voir l’abonnement Ultra</a></section>';
+    const t = today(), mine = D.mine.filter(e => (e.endDate || e.date) >= t).sort(byTime);
+    const out = A.url
+      ? '<div class="ag-st"><span class="ag-dot ' + (A.icsSt === "ok" ? "ok" : A.icsSt === "error" ? "bad" : "") + '"></span><div><b>Outlook relié</b><small>' +
+        (A.icsSt === "loading" ? "Mise à jour…" : A.icsSt === "error" ? esc(A.icsErr) : D.ics.length + " événements chargés · mis à jour à " + new Date(A.icsAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })) +
+        '</small></div><div class="aact"><button type="button" class="btn" data-ag="ics-reload">Actualiser</button><button type="button" class="btn ghost" data-ag="ics-del">Retirer le lien</button></div></div>'
+      : '<form class="xform" id="ics-form"><label>Lien iCal de ton calendrier Outlook<input id="ics-url" name="url" inputmode="url" autocomplete="off" required placeholder="https://outlook.office365.com/owa/calendar/…/calendar.ics"></label>' +
+        '<details class="ag-help"><summary>Où trouver ce lien ?</summary><p>Dans Outlook (sur le web) : roue dentée ⚙ en haut à droite › <b>Calendrier</b> › <b>Calendriers partagés</b> › <b>Publier un calendrier</b>. Choisis ton calendrier, « Peut afficher tous les détails », <b>Publier</b>, puis copie le lien <b>ICS</b>. Garde-le pour toi : il donne accès à ton agenda.</p></details>' +
+        '<div class="fbar"><button class="btn pri" type="submit">Relier Outlook</button><span class="fmsg" role="status"></span></div></form>';
+    return '<section class="xcard ag-card"><h2>Mon agenda <span class="tag ultra">Ultra</span></h2>' +
+      '<p class="ag-lede">Tes cours Outlook ne sont jamais copiés sur ton compte : ils sont relus à chaque ouverture. SAM voit ton agenda et peut y ajouter tes révisions <i class="ag-swatch s-sam"></i>.</p>' +
+      '<h3 class="xh3">Emploi du temps Outlook</h3>' + out +
+      '<h3 class="xh3">Ajouter une date</h3>' +
+      '<form class="xform" id="mine-form"><div class="row"><label>Date<input type="date" name="date" required></label><label><span>Début <small>(facultatif)</small></span><input type="time" name="time"></label><label><span>Fin <small>(facultatif)</small></span><input type="time" name="end"></label></div>' +
+      '<label>Titre<input name="title" maxlength="140" required placeholder="Ex. Partiel de droit, salle A101"></label>' +
+      '<div class="row"><label>Type<select name="type">' + Object.entries(MTYPES).map(([k, l]) => '<option value="' + k + '"' + (k === "exam" ? " selected" : "") + ">" + l + "</option>").join("") + '</select></label>' +
+      '<label>Matière<select name="course"><option value="">—</option>' + M.courses.map(c => '<option value="' + c.id + '">' + esc(c.short) + "</option>").join("") + "</select></label></div>" +
+      '<label><span>Détail <small>(facultatif)</small></span><textarea name="note" rows="2" maxlength="1000" placeholder="Chapitres, salle, consignes…"></textarea></label>' +
+      '<div class="fbar"><button class="btn pri" type="submit">Ajouter à mon agenda</button><span class="fmsg" role="status"></span></div></form>' +
+      '<h3 class="xh3">Mes dates à venir</h3>' + (mine.length ? '<ul class="evl">' + mine.map(e => evItem(e, true, true)).join("") + "</ul>" : '<p class="x-empty">Aucune date perso pour l’instant. Demande à SAM un planning de révision : il peut les ajouter ici.</p>') +
+      "</section>";
+  }
+  async function loadIcs(force) {
+    if (!AG || !D.ag.url) return;
+    D.ag.icsSt = "loading"; refresh("ag");
+    try { const r = await AG.fetchIcs(D.ag.url, force ? 0 : 60e3); D.ics = r.events; D.ag.icsAt = r.at; D.ag.icsSt = "ok"; D.ag.icsErr = ""; }
+    catch (e) { D.ag.icsSt = "error"; D.ag.icsErr = e.message || "Calendrier illisible."; }
+    refresh("ag");
+  }
+  async function agendaStart() {
+    D.ag.st = "loading";
+    try { AG = await import(SAIM + "js/agenda.js?v=1"); } catch (e) { D.ag.st = "error"; refresh("ag"); return; }
+    const a = await AG.access().catch(() => ({ ok: false }));
+    D.ag.ok = !!a.ok; D.ag.st = "ok";
+    if (!a.ok) { refresh("ag"); return; }
+    const { db, fs, uid } = FB;
+    fs.onSnapshot(fs.collection(db, "users", uid, "agenda"), snap => {
+      let url = "";
+      D.mine = [];
+      snap.docs.forEach(d => { if (d.id === "_ics") url = String(d.data().url || ""); else { const x = d.data(); if (/^\d{4}-\d{2}-\d{2}$/.test(x.date || "")) D.mine.push(Object.assign({ id: d.id }, x, { src: x.src === "sam" ? "sam" : "perso" })); } });
+      const changed = url !== D.ag.url; D.ag.url = url;
+      if (!url) { D.ics = []; D.ag.icsSt = ""; }
+      refresh("ag");
+      if (changed && url) loadIcs(true);
+    }, err => { D.ag.ok = false; D.ag.st = "ok"; D.ag.denied = err && err.code === "permission-denied"; refresh("ag"); });
+    setInterval(() => { if (document.visibilityState === "visible" && D.ag.url && Date.now() - D.ag.icsAt > 10 * 60e3) loadIcs(); }, 60e3);
+  }
+  document.addEventListener("submit", async e => {
+    const f = e.target; if (!AG || (f.id !== "ics-form" && f.id !== "mine-form")) return;
+    e.preventDefault();
+    const msg = f.querySelector(".fmsg"), b = f.querySelector('button[type="submit"]'); b.disabled = true; msg.textContent = "Enregistrement…";
+    try {
+      if (f.id === "ics-form") {
+        const url = AG.normalizeUrl(f.url.value);
+        if (!url) throw new Error("Colle le lien ICS copié depuis Outlook (il commence par https:// ou webcal://).");
+        await AG.fetchIcs(url, 0);                   /* on vérifie qu'il se lit avant de l'enregistrer */
+        await AG.setIcs(url);
+      } else {
+        const fd = new FormData(f), data = Object.fromEntries(fd.entries());
+        await AG.addEvent(data, "perso");
+        setTimeout(() => { const g = document.getElementById("mine-form") || f; g.reset(); const m2 = g.querySelector(".fmsg"); if (m2) m2.textContent = "Ajouté."; }, 50);
+      }
+    } catch (err) { msg.textContent = err && err.code ? errMsg(err) : (err && err.message) || "Erreur."; } finally { b.disabled = false; }
+  });
   function pTickets() {
     const f = part(() => {
       if (D.st.tk !== "ok" || !D.tk.length) return stateBox("tk", "Tu n’as encore envoyé aucun ticket.");
@@ -191,7 +281,7 @@
       '<div class="aact"><button type="button" class="btn" data-act="ann-edit">Modifier</button><button type="button" class="btn" data-act="ann-pin">' + (a.pinned ? "Désépingler" : "Épingler") + '</button><button type="button" class="btn ghost" data-act="ann-del">Supprimer</button></div></div>').join("") : stateBox("ann", "Aucune annonce publiée."));
     const evList = part(() => {
       if (D.st.ev !== "ok" || !D.ev.length) return stateBox("ev", "Aucune date dans le calendrier.");
-      const t = today(), fut = evSorted().filter(e => e.date >= t), past = evSorted().filter(e => e.date < t).reverse();
+      const t = today(), fut = pubSorted().filter(e => e.date >= t), past = pubSorted().filter(e => e.date < t).reverse();
       const row = e => '<div class="arow" data-ev="' + e.id + '"><div><b>' + esc(e.title) + "</b><small>" + fmtDay(e.date, { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + (e.time ? " · " + e.time : "") + " · " + (TYPES[e.type] || "Info") + (e.course ? " · " + courseName(e.course) : "") + '</small></div><div class="aact"><button type="button" class="btn" data-act="ev-edit">Modifier</button><button type="button" class="btn ghost" data-act="ev-del">Supprimer</button></div></div>';
       return (fut.length ? fut.map(row).join("") : '<p class="x-empty">Aucune date à venir.</p>') + (past.length ? '<details class="apast"><summary>Dates passées (' + past.length + ")</summary>" + past.map(row).join("") + "</details>" : "");
     });
@@ -263,6 +353,20 @@
       if (!k) calSel = today();
       refresh("ev"); return;
     }
+    const md = e.target.closest("[data-mine-del]");
+    if (md && AG) {
+      if (!md.dataset.sure) { md.dataset.sure = 1; md.textContent = "Confirmer ?"; setTimeout(() => { if (md.isConnected) { delete md.dataset.sure; md.textContent = "Supprimer"; } }, 3000); return; }
+      md.disabled = true; try { await AG.removeEvent(md.dataset.mineDel); } catch (err) { md.disabled = false; md.textContent = "Erreur"; } return;
+    }
+    const ag = e.target.closest("[data-ag]");
+    if (ag && AG) {
+      if (ag.dataset.ag === "ics-reload") loadIcs(true);
+      else if (ag.dataset.ag === "ics-del") {
+        if (!ag.dataset.sure) { ag.dataset.sure = 1; ag.textContent = "Confirmer ?"; setTimeout(() => { if (ag.isConnected) { delete ag.dataset.sure; ag.textContent = "Retirer le lien"; } }, 3000); return; }
+        try { await AG.clearIcs(); } catch (err) { ag.textContent = "Erreur"; }
+      }
+      return;
+    }
     const tf = e.target.closest("[data-tkf]");
     if (tf) { tkFilter = tf.dataset.tkf; refresh("tk"); return; }
     const b = e.target.closest("[data-act]"); if (!b || !isAdmin()) return;
@@ -303,7 +407,8 @@
   window.EXTRA = {
     routes: { annonces: pAnnonces, calendrier: pCalendrier, tickets: pTickets, admin: pAdmin },
     reset(h) { view = h && h !== "accueil" ? h : "home"; LIVE = []; },
-    nav: navLinks, opts, home
+    nav: navLinks, opts, home,
+    agendaOn: () => D.ag.ok
   };
   window.__extrasStart = function () {
     const { db, fs, uid } = FB;
@@ -312,6 +417,7 @@
       err => { D.st[k] = err && err.code === "permission-denied" ? "denied" : "error"; refresh(k); });
     sub("ann", fs.collection(db, "announcements"));
     sub("ev", fs.collection(db, "events"));
+    agendaStart();
     sub("tk", FB.isAdmin ? fs.collection(db, "tickets") : fs.query(fs.collection(db, "tickets"), fs.where("uid", "==", uid)));
     if (FB.isAdmin) document.querySelectorAll(".acct-name").forEach(el => { if (!el.nextElementSibling || !el.nextElementSibling.classList.contains("adm-badge")) el.insertAdjacentHTML("afterend", '<span class="adm-badge" title="Compte administrateur">Admin</span>'); });
   };

@@ -18,6 +18,10 @@ Contenu du dossier
                         QCM, flashcards et Grand Test ; poser une question à SAM sans quitter le cours.
                         Utilise les clés d'API de SAiM sur l'appareil ; la conversation est rangée dans
                         l'historique de SAiM (étiquette « Admifreeble »).
+  relais-calendrier/    petit relais Cloudflare (gratuit) pour lire le calendrier Outlook des abonnés Ultra :
+                        voir relais-calendrier/LISEZ-MOI.txt. Calendrier : les dates de l'admin pour tous ;
+                        avec Ultra, en plus, les cours Outlook (relus à chaque ouverture, jamais enregistrés),
+                        les dates perso et celles ajoutées par SAM (users/{uid}/agenda, couleur violette).
   sam-md.css            affichage des réponses de SAM, généré depuis SAiM/app.css (ne pas modifier à la main)
 
 Deux services gratuits, sans carte bancaire :
