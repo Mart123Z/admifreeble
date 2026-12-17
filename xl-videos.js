@@ -14,11 +14,14 @@
     Insert: ["PivotTable", "Recommended PivotTables", "Table", "|", "Pictures", "|", "Recommended Charts", "Charts", "|", "Sparklines"],
     Formulas: ["Insert Function", "AutoSum", "|", "Logical", "Text", "Date & Time", "Lookup & Reference", "Math & Trig", "|", "Name Manager"],
     Data: ["Get Data", "From Text/CSV", "|", "Refresh All", "|", "Sort", "Filter", "|", "What-If Analysis", "Forecast Sheet", "|", "Solver"],
-    View: ["Normal", "Page Break Preview", "|", "Freeze Panes", "Split", "|", "Zoom"]
+    View: ["Normal", "Page Break Preview", "|", "Freeze Panes", "Split", "|", "Zoom"],
+    "Page Layout": ["Margins", "Orientation", "Size", "Print Area", "Breaks", "Print Titles", "|", "Width", "Height", "Scale"],
+    "Table Design": ["Table Name", "|", "Header Row", "Total Row", "Banded Rows", "Filter Button", "|", "Table Styles"]
   };
   const ICON = { "Paste": "▤", "AutoSum": "Σ", "Sort & Filter": "⇅", "Find & Select": "⌕", "PivotTable": "▦", "Recommended PivotTables": "▦", "Table": "▥", "Recommended Charts": "▮", "Charts": "◔",
     "Insert Function": "fx", "Logical": "?", "Lookup & Reference": "⌕", "Math & Trig": "θ", "Get Data": "⇩", "From Text/CSV": "≡", "Refresh All": "↻", "Sort": "⇅", "Filter": "▽",
-    "What-If Analysis": "?", "Forecast Sheet": "↗", "Solver": "?", "Freeze Panes": "❄", "Text to Columns": "⫴", "Font": "A", "Alignment": "≡", "Number": "%", "Conditional Formatting": "▤", "Format as Table": "▥", "Pictures": "▣", "Sparklines": "∿", "Text": "T", "Date & Time": "◷", "Name Manager": "⌗", "Normal": "▭", "Page Break Preview": "▭", "Split": "⊞", "Zoom": "⌕" };
+    "What-If Analysis": "?", "Forecast Sheet": "↗", "Solver": "?", "Freeze Panes": "❄", "Text to Columns": "⫴", "Font": "A", "Alignment": "≡", "Number": "%", "Conditional Formatting": "▤", "Format as Table": "▥", "Pictures": "▣", "Sparklines": "∿", "Text": "T", "Date & Time": "◷", "Name Manager": "⌗", "Normal": "▭", "Page Break Preview": "▭", "Split": "⊞", "Zoom": "⌕", "Margins": "▭", "Orientation": "⇆", "Size": "▯", "Print Area": "▦", "Breaks": "⋯", "Print Titles": "▤", "Width": "↔", "Height": "↕", "Scale": "%",
+    "Table Name": "▥", "Header Row": "▔", "Total Row": "Σ", "Banded Rows": "≡", "Filter Button": "▽", "Table Styles": "▦" };
 
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const colN = c => c.split("").reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
@@ -57,7 +60,15 @@
     [/Get Data/g, "Guète Data"], [/File Origin/g, "Faïle Origine"], [/Delimiter/g, "Délimiteur"], [/Transform Data/g, "Transforme Data"], [/Power Query/g, "Paoueur Kouéri"],
     [/Save As/g, "Sève Az"], [/Excel Workbook/g, "Excel Work-bouk"], [/Change Chart Type/g, "Tchéinnje Tcharte Taïpe"], [/Format Axis/g, "Format Axis"], [/Bin width/g, "Bine ouidth"],
     [/Trendline/g, "Trènnde-laïne"], [/\bPie\b/g, "Païe"], [/\bLine\b/g, "Laïne"], [/Histogram/g, "Histogramme"], [/\bColumn\b/g, "Collomne"], [/\bLoad\b/g, "Lôde"], [/\bFile\b/g, "Faïle"],
-    [/R²/g, "R deux"],
+    [/R²/g, "R deux"], [/COUNTA\b/g, "caonnte-A"], [/\bCOUNT\b/g, "caonnte"], [/SUBTOTAL/g, "seub-total"], [/MAXIFS/g, "max-ifs"], [/MINIFS/g, "mine-ifs"],
+    [/MODE\.SNGL/g, "mode point single"], [/VAR\.S\b/g, "var point S"], [/VAR\.P\b/g, "var point P"], [/STDEV\.S\b/g, "standard déviation point S"], [/STDEV\.P\b/g, "standard déviation point P"],
+    [/CORREL/g, "corrèle"], [/MEDIAN/g, "médianne"], [/AVERAGE\b/g, "avèreuge"], [/\bLARGE\b/g, "lardje"], [/\bSMALL\b/g, "smol"], [/\bSUM\b/g, "seume"], [/AutoSum/g, "Auto-seume"],
+    [/TODAY/g, "toudé"], [/\bNOW\b/g, "nao"], [/Freeze Panes/g, "Frize Péïnes"], [/Freeze Top Row/g, "Frize Tope Rô"], [/\bSplit\b/g, "Split"], [/Format as Table/g, "Format az Tébeul"],
+    [/Total Row/g, "Totale Rô"], [/Table Design/g, "Tébeul Dizaïne"], [/Paste Special/g, "Péïste Spéchal"], [/Transpose/g, "Transpôze"], [/\bValues\b/g, "Valiouze"], [/Multiply/g, "Multiplaï"],
+    [/Print Area/g, "Prinnte Èria"], [/Print Titles/g, "Prinnte Taïteulz"], [/Page Layout/g, "Péïdje Léïaoute"], [/Page Break Preview/g, "Péïdje Bréïk Priviou"], [/Landscape/g, "Lannde-skéïpe"],
+    [/Number Filters/g, "Nommbeur Filteurz"], [/Top 10/g, "Tope dix"], [/Add Level/g, "Adde Lèvel"], [/Move or Copy/g, "Mouve or Copi"], [/Create a copy/g, "Criéïte a copi"],
+    [/Sort/g, "Sorte"], [/Filter/g, "Filteur"], [/@/g, " arobase "], [/(\w)!(\$?[A-Z]+\$?\d)/g, "$1 point d'exclamation $2"],
+    [/Ctrl\+;/g, "Contrôle point-virgule"], [/Alt\+=/g, "Alte égal"],
     [/XLOOKUP/g, "ix-loukeup"], [/SUMIFS/g, "seume-ifs"], [/COUNTIFS/g, "caonnte-ifs"], [/AVERAGEIFS/g, "avèreuge-ifs"], [/SUMIF\b/g, "seume-if"],
     [/SUMPRODUCT/g, "seume-prodeukt"], [/FREQUENCY/g, "frikouènnsi"], [/\bIFS\b/g, "ifse"], [/\bIF\b/g, "ife"], [/\bAND\b/g, "ènde"], [/\bOR\b/g, "or"],
     [/#N\/A/g, "dièse N A"], [/#VALUE!/g, "dièse valiou"], [/#NUM!/g, "dièse num"], [/\bTRUE\b/g, "trou"], [/\bFALSE\b/g, "folse"],
@@ -137,6 +148,22 @@
 .xv-c.no{color:#B9B9B9}
 .xv-c.hit{background:#FFF2B3;font-weight:600}
 .xv-c.fl{animation:xvfl .9s}
+.xv-c.th{background:#4472C4;color:#fff;font-weight:600}
+.xv-c.tb{background:#D9E1F2}
+.xv-c.tt{border-top:2px solid #4472C4;font-weight:600;background:#fff}
+.xv-c .fb{margin-left:auto;flex:none;width:14px;height:14px;border:1px solid #AAA;border-radius:2px;font-size:9px;line-height:12px;text-align:center;color:#444;background:#fff;font-weight:400}
+.xv-c.num .fb{margin-left:6px}
+.xv-rh.flt{color:#1F5FBF;font-weight:600}
+.xv-fz{position:absolute;background:#9E9E9E;z-index:4}
+.xv-box.copy{border-style:dashed;background:transparent!important;animation:xvants .6s linear infinite}
+@keyframes xvants{50%{border-color:#7FB894}}
+.xv-sh{position:absolute;left:0;bottom:0;width:100%;height:22px;background:#F3F3F3;border-top:1px solid #D4D4D4;z-index:9;display:flex;align-items:stretch;font-size:11px}
+.xv-sh span{padding:3px 12px;border-right:1px solid #DDD;color:#333}
+.xv-sh .nav{color:#999;padding:3px 8px}
+.xv-sh .t.on{background:#fff;color:#107C41;font-weight:600;border-bottom:2px solid #107C41}
+.xv-sh .t.grp{background:#fff}
+.xv-sh .t.ed{background:#fff;outline:1px solid #107C41;min-width:40px}
+.xv-sh .plus{border:none;color:#666}
 @keyframes xvfl{0%{background:#BFE5CC}100%{background:transparent}}
 .xv-c i.g{font-style:normal;color:#7A7A7A}
 .xv-sel{position:absolute;border:2px solid #107C41;z-index:7;pointer-events:none;transition:all .32s ease}
@@ -216,7 +243,7 @@
 
     /* géométrie */
     function colX(c) { let x = RW; for (let i = 1; i < c; i++) x += S.cols[colL(i)] || 72; return x; }
-    function cellRect(ref) { const p = parse(ref); return { x: colX(p.c), y: TOP + HDR + (p.r - 1) * RH, w: S.cols[colL(p.c)] || 72, h: RH }; }
+    function cellRect(ref) { const p = parse(ref), i = S.rows.indexOf(p.r); return { x: colX(p.c), y: i < 0 ? (p.r < S.rows[0] ? TOP : SH + 40) : TOP + HDR + i * RH, w: S.cols[colL(p.c)] || 72, h: i < 0 ? 0 : RH }; }
     function rangeRect(rg) {
       const [a, b] = rg.replace(/\$/g, "").split(":"); const A = cellRect(a), B = cellRect(b || a);
       const x = Math.min(A.x, B.x), y = Math.min(A.y, B.y); return { x, y, w: Math.max(A.x + A.w, B.x + B.w) - x, h: Math.max(A.y + A.h, B.y + B.h) - y };
@@ -236,15 +263,21 @@
       S.cols = Object.assign({}, cfg.cols || {});
       let h = `<div class="xv-ch" style="left:0;top:0;width:${RW}px;height:${HDR}px"></div>`;
       let x = RW, c = 1;
-      while (x < SW) { const w = S.cols[colL(c)] || 72; h += `<div class="xv-ch" style="left:${x}px;top:0;width:${w}px;height:${HDR}px">${colL(c)}</div>`; x += w; c++; }
+      while (x < SW) { const w = S.cols[colL(c)] || 72; h += `<div class="xv-ch" data-c="${colL(c)}" style="left:${x}px;top:0;width:${w}px;height:${HDR}px">${colL(c)}</div>`; x += w; c++; }
       S.ncol = c - 1;
-      for (let r = 1; r <= NROWS; r++) {
-        h += `<div class="xv-rh" style="left:0;top:${HDR + (r - 1) * RH}px;width:${RW}px;height:${RH}px">${r}</div>`;
+      S.rows.forEach((r, i) => {
+        h += `<div class="xv-rh${S.filt && r > 1 ? " flt" : ""}" style="left:0;top:${HDR + i * RH}px;width:${RW}px;height:${RH}px">${r}</div>`;
         for (let k = 1; k <= S.ncol; k++) { const ref = colL(k) + r, R = cellRect(ref); h += `<div class="xv-c" data-r="${ref}" style="left:${R.x}px;top:${R.y - TOP}px;width:${R.w}px;height:${RH}px"></div>`; }
-      }
+      });
+      if (S.freeze) { const y = HDR + RH * (S.rows.indexOf(1) + 1), x = colX(2); h += `<div class="xv-fz" style="left:0;top:${y - 1}px;width:${SW}px;height:2px"></div><div class="xv-fz" style="left:${x - 1}px;top:0;width:2px;height:${SH}px"></div>`; }
       grid.innerHTML = h + `<div class="xv-sel"></div>`;
     }
     const cellEl = ref => grid.querySelector(`[data-r="${ref.replace(/\$/g, "")}"]`);
+    function relayout() {
+      buildGrid({ cols: S.cols }); Object.entries(S.cells).forEach(([k, v]) => setCell(k, v));
+      Object.entries(S.mk).forEach(([k, set]) => { const e = cellEl(k); if (e) set.forEach(c => e.classList.add(c)); });
+      placeSel(S.selr || "A1");
+    }
     function setCell(ref, v) {
       ref = ref.replace(/\$/g, ""); S.cells[ref] = v; const el = cellEl(ref); if (!el) return;
       el.innerHTML = v == null ? "" : v; el.classList.toggle("num", v != null && numLike(v));
@@ -252,13 +285,13 @@
     function place(el, R) { el.style.left = R.x + "px"; el.style.top = R.y + "px"; el.style.width = R.w + "px"; el.style.height = R.h + "px"; }
     function placeSel(rg) {
       const R = rangeRect(rg), el = grid.querySelector(".xv-sel");
-      place(el, { x: R.x - 1, y: R.y - TOP - 1, w: R.w + 1, h: R.h + 1 }); nb.textContent = rg.split(":")[0].replace(/\$/g, "");
+      S.selr = rg; place(el, { x: R.x - 1, y: R.y - TOP - 1, w: R.w + 1, h: R.h + 1 }); nb.textContent = rg.split(":")[0].replace(/\$/g, "");
     }
     function showFormula(ref) { ref = ref.replace(/\$/g, "").split(":")[0]; ft.textContent = S.f[ref] != null ? S.f[ref] : String(S.cells[ref] == null ? "" : S.cells[ref]).replace(/<[^>]+>/g, ""); }
 
     function setTab(name) {
       S.tab = name;
-      $(".xv-tabs").innerHTML = TABS.map(t => `<span data-t="${t}" class="${t === name ? "on" : ""}">${t}</span>`).join("");
+      $(".xv-tabs").innerHTML = (TABS.includes(name) ? TABS : TABS.concat(name)).map(t => `<span data-t="${t}" class="${t === name ? "on" : ""}">${t}</span>`).join("");
       const items = RIB[name] || RIB.Home;
       $(".xv-rib").innerHTML = items.map(b => b === "|" ? `<div class="xv-sep"></div>` : `<div class="xv-b" data-b="${esc(b)}"><i>${ICON[b] || "▪"}</i>${esc(b)}</div>`).join("");
     }
@@ -281,8 +314,9 @@
     function clearBoxes() { grid.querySelectorAll(".xv-box").forEach(b => b.remove()); }
 
     function reset(v) {
-      S.cells = {}; S.f = {}; S.ed = null; S.buf = ""; S.toks = []; root.classList.add("fast");
-      ov.innerHTML = ""; root.querySelectorAll(".xv-dlg,.xv-menu,.xv-pp,.xv-chip,.xv-note,.xv-key,.xv-arw").forEach(e => e.remove());
+      S.cells = {}; S.f = {}; S.ed = null; S.buf = ""; S.toks = []; S.mk = {}; S.freeze = false; S.filt = false; root.classList.add("fast");
+      const sh0 = v.sheet || {}; S.rows = sh0.view || Array.from({ length: NROWS }, (_, i) => i + 1);
+      ov.innerHTML = ""; root.querySelectorAll(".xv-dlg,.xv-menu,.xv-pp,.xv-chip,.xv-note,.xv-key,.xv-arw,.xv-chart,.xv-sh").forEach(e => e.remove());
       root.querySelector(".xv-title").textContent = (v.file || "Classeur1") + " - Excel";
       buildGrid(v.sheet || {}); setTab(v.tab || "Home");
       const sh = v.sheet || {};
@@ -337,8 +371,21 @@
       },
       box: async (rg, c, cls) => { addBox(rg, c || 0, cls); await W(220); },
       clr: () => { clearBoxes(); },
-      mark: async (refs, cls) => { refs.forEach(r => { const e = cellEl(r); if (e) e.classList.add(cls); }); await W(250); },
-      unmark: () => { grid.querySelectorAll(".xv-c.ok,.xv-c.no,.xv-c.hit").forEach(e => e.classList.remove("ok", "no", "hit")); },
+      mark: async (refs, cls) => { refs.forEach(r => { r = r.replace(/\$/g, ""); (S.mk[r] = S.mk[r] || new Set()).add(cls); const e = cellEl(r); if (e) e.classList.add(cls); }); await W(250); },
+      unmark: (cls) => { const L = cls ? [cls] : ["ok", "no", "hit"]; Object.values(S.mk).forEach(set => L.forEach(c => set.delete(c))); grid.querySelectorAll(".xv-c").forEach(e => L.forEach(c => e.classList.remove(c))); },
+      rows: async (list, filt) => { S.rows = list; S.filt = !!filt; relayout(); await W(350); },
+      freeze: async on => { S.freeze = on; relayout(); await W(300); },
+      /* onglets des feuilles, en bas */
+      sheets: async (list, act, group) => {
+        root.querySelectorAll(".xv-sh").forEach(e => e.remove()); if (!list) return;
+        const b = document.createElement("div"); b.className = "xv-sh";
+        b.innerHTML = `<span class="nav">◀ ▶</span>` + list.map((n, i) => `<span class="t${i === act ? " on" : ""}${group && group.includes(i) ? " grp" : ""}" data-sh="${i}">${esc(n)}</span>`).join("") + `<span class="plus">⊕</span>`;
+        root.appendChild(b); await W(200);
+      },
+      shren: async (i, name) => {
+        const t = root.querySelector(`.xv-sh [data-sh="${i}"]`); await A.cur(t); await A.click(); await A.click();
+        t.classList.add("ed"); t.textContent = ""; for (const ch of name) { t.textContent += ch; await W(70); } t.classList.remove("ed"); await W(200);
+      },
       note: async (text, target, side) => {
         ov.querySelectorAll(".xv-note").forEach(n => n.remove()); if (!text) return;
         const n = document.createElement("div"); n.className = "xv-note"; n.innerHTML = text; ov.appendChild(n);
@@ -368,7 +415,7 @@
         root.querySelectorAll(".xv-menu").forEach(m => m.remove()); if (!anchor) return;
         const R = rect(anchor), m = document.createElement("div"); m.className = "xv-menu";
         m.innerHTML = items.map(t => `<div data-m="${esc(t)}">${esc(t)}</div>`).join(""); root.appendChild(m);
-        m.style.left = Math.min(SW - m.offsetWidth - 4, R.x) + "px"; m.style.top = (R.y + R.h + 1) + "px"; await W(300);
+        m.style.left = Math.min(SW - m.offsetWidth - 4, R.x) + "px"; m.style.top = (R.y + R.h + m.offsetHeight + 4 > SH ? R.y - m.offsetHeight - 1 : R.y + R.h + 1) + "px"; await W(300);
       },
       pick: async item => { const s = `.xv-menu [data-m="${item}"]`; await A.cur(s, -10); await A.hot(s); await A.click(); await A.menu(null); },
       dlg: async spec => {
@@ -454,8 +501,20 @@
   /* ---------- Graphiques (dessin SVG simple, couleurs d'Excel) ---------- */
   const XC = ["#4472C4", "#ED7D31", "#A5A5A5", "#FFC000", "#5B9BD5", "#70AD47"];
   function chartSVG(c, W0, H0) {
-    const L = c.labels, V = c.values, n = V.length, t = `<text x="${W0 / 2}" y="20" text-anchor="middle" font-size="13" fill="#404040">${esc(c.title || "")}</text>`;
+    const L = c.labels || [], V = c.values || [], n = V.length, t = `<text x="${W0 / 2}" y="20" text-anchor="middle" font-size="13" fill="#404040">${esc(c.title || "")}</text>`;
     const nf = v => String(Math.round(v * 100) / 100).replace(".", ",");
+    if (c.type === "scatter") {
+      const pl = 40, pt = 34, pb = 34, cw = W0 - pl - 16, ch = H0 - pt - pb, [x0, x1, y0, y1] = c.ax; let out = t;
+      const X = x => pl + (x - x0) / (x1 - x0) * cw, Y = y => pt + ch - (y - y0) / (y1 - y0) * ch;
+      for (let g = y0; g <= y1; g += c.ys) out += `<line x1="${pl}" x2="${pl + cw}" y1="${Y(g)}" y2="${Y(g)}" stroke="#E4E4E4"/><text x="${pl - 6}" y="${Y(g) + 4}" text-anchor="end" font-size="10" fill="#595959">${g}</text>`;
+      for (let g = x0; g <= x1; g += c.xs) out += `<text x="${X(g)}" y="${pt + ch + 15}" text-anchor="middle" font-size="10" fill="#595959">${g}</text>`;
+      out += `<text x="${pl + cw / 2}" y="${H0 - 4}" text-anchor="middle" font-size="10.5" fill="#595959">${esc(c.xl || "")}</text>`;
+      c.pts.forEach((p, i) => { out += `<circle class="sl" style="animation-delay:${i * .06}s" cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="${XC[0]}"/>`; });
+      if (c.trend) { const n = c.pts.length, mx = c.pts.reduce((a, p) => a + p[0], 0) / n, my = c.pts.reduce((a, p) => a + p[1], 0) / n;
+        const b = c.pts.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0) / c.pts.reduce((a, p) => a + (p[0] - mx) ** 2, 0), a = my - b * mx;
+        out += `<line class="sl" style="animation-delay:.6s" x1="${X(x0 + .5)}" y1="${Y(a + b * (x0 + .5))}" x2="${X(x1 - .5)}" y2="${Y(a + b * (x1 - .5))}" stroke="#404040" stroke-width="1.5" stroke-dasharray="5 4"/>`; }
+      return `<svg viewBox="0 0 ${W0} ${H0}">${out}<line x1="${pl}" x2="${pl + cw}" y1="${pt + ch}" y2="${pt + ch}" stroke="#BFBFBF"/></svg>`;
+    }
     if (c.type === "pie") {
       const tot = V.reduce((a, b) => a + b, 0), cx = W0 / 2 - 50, cy = H0 / 2 + 12, r = Math.min(W0, H0) / 2 - 38; let a0 = -Math.PI / 2, out = t;
       V.forEach((v, i) => { const a1 = a0 + v / tot * 2 * Math.PI, big = a1 - a0 > Math.PI ? 1 : 0, am = (a0 + a1) / 2;
@@ -841,6 +900,235 @@
       { s: `Dernière étape : File, Save As, et on choisit ${B("Excel Workbook, .xlsx")}. En restant en .csv, on perd les formules, la mise en forme et les autres feuilles.`, a: [["dlg", { t: "Save As", w: 380, x: 300, y: 150, b: ["Save", "Cancel"], f: [{ l: "File name:", v: "ventes", lw: 92 }, { l: "Save as type:", v: "CSV UTF-8 (Comma delimited) (*.csv)", lw: 92 }] }], ["wait", 500], ["fill", 1, "Excel Workbook (*.xlsx)"], ["btn", "Save"], ["dlg", null], ["file", "ventes.xlsx"]] }
     ] });
 
-  const BY_FICHE = { xl1: ["xlookup"], xl2: ["if", "pivot"], xl3: ["dollar", "countif", "sumifs", "sumproduct", "ifand", "nested"], xl4: ["frequency", "quartile", "chart"], xl5: ["goalseek", "solver", "csv"] };
+  /* ===================== Troisième lot ===================== */
+  const FB = t => `<b>${t}</b><span class="fb">▾</span>`;
+  const LONG = Array.from({ length: 30 }, (_, i) => ["E" + (i + 1), i % 2 ? "B" : "A", String([8, 12, 15, 9, 14, 12, 17, 6, 11, 13, 10, 16, 7, 12, 14, 9, 18, 11, 13, 15, 8, 12, 10, 14, 16, 9, 11, 13, 12, 15][i])]);
+
+  /* ---- Block 1 : formules de base, priorité, SUM, AutoSum ---- */
+  add({ id: "basics", t: "Formules de base et SUM", sub: "Le signe =, les références, la priorité des calculs, AutoSum", d: "Appuie sur Lecture : écrire une formule, la recopier, puis additionner une colonne.",
+    sheet: { cols: { A: 80, B: 56, C: 50, D: 62, E: 20, F: 90 }, hdr: 1, rows: [["Produit", "Prix", "Qté", "Total"], ["Stylo", "2", "10"], ["Cahier", "5", "4"], ["Classeur", "3", "6"], ["<b>Total</b>"]] },
+    steps: [
+      { s: `Une formule commence toujours par le signe ${B("égal")}. On utilise des ${B("références de cellules")} plutôt que les nombres : =B2*C2.`, a: [["sel", "D2"], ["type", "D2", "=B2*C2", [["B2", "B2", 0], ["C2", "C2", 1]]], ["enter", "20"]] },
+      { s: "L’avantage : si le prix change, le total se recalcule tout seul. 3 fois 10, 30.", a: [["sel", "B2"], ["set", "B2", "3", 1], ["wait", 400], ["set", "D2", "30", 1]] },
+      { s: "On recopie la formule vers le bas avec la poignée de recopie. Un double-clic sur la poignée recopie jusqu’en bas du tableau.", a: [["sel", "D2"], ["filldown", "D2", "D4", { D3: "20", D4: "18" }, { D3: "=B3*C3", D4: "=B4*C4" }]] },
+      { s: `Priorité des calculs : d’abord les ${B("parenthèses")}, puis la puissance, puis multiplication et division, enfin addition et soustraction. =2+3*4 donne 14…`, a: [["type", "F2", "=2+3*4"], ["enter", "14"]] },
+      { s: "…mais =(2+3)*4 donne 20.", a: [["type", "F3", "=(2+3)*4"], ["enter", "20"], ["note", "( ) → ^ → * / → + −", "F3", "b"]] },
+      { s: `Pour additionner une colonne : ${B("SUM")}, avec une plage. D2 deux-points D4 veut dire de D2 à D4.`, a: [["note", null], ["type", "D5", "=SUM(D2:D4)", [["D2:D4", "D2:D4", 0]]], ["enter", "68"]] },
+      { s: `Plus rapide : ${B("AutoSum")}, le bouton Σ de l’onglet Home, ou Alt+=. Excel propose la plage tout seul : on vérifie, puis Entrée.`, a: [["set", "D5", ""], ["sel", "D5"], ["press", ".xv-b[data-b=\"AutoSum\"]"], ["key", "Alt", "="], ["setbuf", "D5", "=SUM(D2:D4)", [["D2:D4", "D2:D4", 0]]], ["wait", 900], ["enter", "68"], ["hide"]] }
+    ] });
+
+  /* ---- Block 1 : AVERAGE ---- */
+  add({ id: "average", t: "AVERAGE : vide ou zéro ?", sub: "Une cellule vide est ignorée, un 0 compte", d: "Appuie sur Lecture : la moyenne, et le piège des cellules vides.",
+    sheet: { cols: { A: 92, B: 64 }, hdr: 1, rows: [["Étudiant", "Note"], ["Ana", "12"], ["Ben", "14"], ["Cléo", ""], ["Dan", "10"], ["Eva", "16"], ["", ""], ["<b>Moyenne</b>"]] },
+    steps: [
+      { s: `${B("AVERAGE")} calcule la moyenne : la somme des nombres, divisée par le ${B("nombre de cellules qui contiennent un nombre")}.`, a: [["sel", "B2:B6"], ["wait", 500]] },
+      { s: "En B8 : =AVERAGE(B2:B6). Résultat : 13.", a: [["type", "B8", "=AVERAGE(B2:B6)", [["B2:B6", "B2:B6", 0]]], ["enter", "13"]] },
+      { s: "Cléo n’a pas de note : sa cellule est vide, elle est ignorée. 52 divisé par 4, soit 13.", a: [["mark", ["B4"], "hit"], ["note", "(12 + 14 + 10 + 16) ÷ <b>4</b> = 13", "B8", "r"]] },
+      { s: "Si on tape 0 pour Cléo, la cellule compte : 52 divisé par 5, soit 10,4. La moyenne baisse.", a: [["sel", "B4"], ["set", "B4", "0", 1], ["wait", 400], ["set", "B8", "10,4", 1], ["note", "(12 + 14 + 0 + 10 + 16) ÷ <b>5</b> = 10,4", "B8", "r"]] },
+      { s: `À retenir : un ${B("zéro")} n’est pas la même chose qu’une ${B("cellule vide")}.`, a: [["unmark"], ["sel", "B8"]] }
+    ] });
+
+  /* ---- Block 1 : TODAY et NOW ---- */
+  add({ id: "today", t: "TODAY et NOW", sub: "La date du jour, l’heure, et une date figée", d: "Appuie sur Lecture : dates qui se mettent à jour, dates figées, calcul de jours.",
+    sheet: { cols: { A: 140, B: 130 }, rows: [["Aujourd’hui"], ["Maintenant"], ["Date figée"], ["Date de commande", "01/12/2026"], ["Jours écoulés"]] },
+    steps: [
+      { s: `=TODAY() renvoie la ${B("date du jour")}. Pas d’argument, mais les parenthèses sont obligatoires.`, a: [["type", "B1", "=TODAY()"], ["enter", "17/12/2026"]] },
+      { s: `=NOW() renvoie la date ${B("et l’heure")}.`, a: [["type", "B2", "=NOW()"], ["enter", "17/12/2026 12:45"]] },
+      { s: "Ces deux fonctions se mettent à jour à chaque recalcul : demain, la cellule affichera le 18.", a: [["note", "Recalcul → la date change", "B1", "r"]] },
+      { s: `Pour une date ${B("figée")}, qui ne bouge plus : Ctrl+; . Et Ctrl+Shift+; pour l’heure figée.`, a: [["note", null], ["sel", "B3"], ["key", "Ctrl", ";"], ["set", "B3", "17/12/2026", 1]] },
+      { s: "Une date est un nombre de jours. =TODAY()-B4 donne le nombre de jours depuis le 1er décembre : 16.", a: [["type", "B5", "=TODAY()-B4", [["B4", "B4", 0]]], ["enter", "16"]] }
+    ] });
+
+  /* ---- Block 1 : raccourcis et colonnes ---- */
+  add({ id: "shortcuts", t: "Raccourcis utiles", sub: "F2, Ctrl+Z, Ctrl+H, F12, largeur de colonne", d: "Appuie sur Lecture : les raccourcis à connaître pour aller vite.",
+    sheet: { cols: { A: 74, B: 86, C: 74 }, hdr: 1, rows: [["Région", "Produit", "Montant"]].concat(DATA3) },
+    steps: [
+      { s: `${B("F2")} : modifier la cellule active sans tout retaper. Le curseur se place à la fin du contenu.`, a: [["sel", "C2"], ["key", "F2"], ["setbuf", "C2", "120"], ["type", "C2", "0"], ["enter", "1 200"]] },
+      { s: `${B("Ctrl+Z")} annule la dernière action, ${B("Ctrl+Y")} la rétablit.`, a: [["key", "Ctrl", "Z"], ["set", "C2", "120", 1]] },
+      { s: `${B("Ctrl+H")} : rechercher et remplacer. Find what : Nord. Replace with : North. Puis Replace All.`, a: [["key", "Ctrl", "H"], ["dlg", { t: "Find and Replace", w: 330, x: 330, y: 150, b: ["Replace All", "Replace", "Close"], f: [{ l: "Find what:", lw: 90 }, { l: "Replace with:", lw: 90 }] }], ["fill", 0, "Nord"], ["fill", 1, "North"], ["btn", "Replace All"], ["dlg", null], ["cells", { A2: "North", A4: "North", A7: "North" }, 150]] },
+      { s: `${B("Ctrl+S")} enregistre. ${B("F12")} ouvre Save As, pour choisir le nom et le format : toujours Excel Workbook, .xlsx.`, a: [["key", "F12"], ["dlg", { t: "Save As", w: 360, x: 320, y: 160, b: ["Save", "Cancel"], f: [{ l: "File name:", v: "ventes", lw: 92 }, { l: "Save as type:", v: "Excel Workbook (*.xlsx)", lw: 92 }] }], ["wait", 700], ["btn", "Cancel"], ["dlg", null]] },
+      { s: `Clic droit sur l’en-tête d’une colonne : Insert, Delete, Hide, Unhide, et ${B("Column Width")} pour une largeur exacte.`, a: [["cur", ".xv-ch[data-c=\"B\"]"], ["click"], ["sel", "B1:B11"], ["menu", ".xv-ch[data-c=\"B\"]", ["Cut", "Copy", "Paste", "Insert", "Delete", "Column Width…", "Hide", "Unhide"]], ["pick", "Column Width…"],
+        ["dlg", { t: "Column Width", w: 220, x: 300, y: 170, f: [{ l: "Column width:", lw: 96 }] }], ["fill", 0, "15"], ["btn", "OK"], ["dlg", null], ["hide"]] }
+    ] });
+
+  /* ---- Block 1 : mise en page et impression ---- */
+  const PAGE = `<div style="display:flex;gap:14px;align-items:center"><div style="width:150px;height:104px;border:1px solid #999;background:#fff;padding:8px;box-shadow:0 2px 6px rgba(0,0,0,.15)">${'<div style="height:5px;margin:3px 0;background:#4472C4;opacity:.75"></div>' + '<div style="height:4px;margin:4px 0;background:#BBB"></div>'.repeat(9)}</div><div>Landscape<br>Fit Sheet on One Page<br>Page 1 sur 1</div></div>`;
+  add({ id: "print", t: "Mise en page et impression", sub: "Print Area, Print Titles, orientation, tenir sur une page", d: "Appuie sur Lecture : préparer une feuille avant de l’imprimer.",
+    sheet: { cols: { A: 80, B: 64, C: 56 }, hdr: 1, rows: [["Étudiant", "Groupe", "Note"]].concat(LONG.slice(0, 10)) },
+    steps: [
+      { s: `Avant d’imprimer, tout se règle dans l’onglet ${B("Page Layout")}.`, a: [["cur", ".xv-tabs [data-t=\"Page Layout\"]"], ["click"], ["tab", "Page Layout"]] },
+      { s: `${B("Print Area")} : on sélectionne la zone à imprimer, puis Print Area, Set Print Area.`, a: [["sel", "A1:C11"], ["press", ".xv-b[data-b=\"Print Area\"]"], ["menu", ".xv-b[data-b=\"Print Area\"]", ["Set Print Area", "Clear Print Area"]], ["pick", "Set Print Area"], ["box", "A1:C11", 5, "spill"]] },
+      { s: `${B("Print Titles")} : dans Rows to repeat at top, on met $1:$1. La ligne des titres se répète en haut de chaque page.`, a: [["press", ".xv-b[data-b=\"Print Titles\"]"], ["dlg", { t: "Page Setup", w: 320, x: 330, y: 150, f: [{ l: "Print area:", v: "$A$1:$C$31", lw: 130 }, { l: "Rows to repeat at top:", lw: 130 }, { l: "Columns to repeat at left:", lw: 130 }] }], ["fill", 1, "$1:$1"], ["box", "A1:C1", 0], ["btn", "OK"], ["dlg", null]] },
+      { s: `${B("Orientation")} : Landscape, à l’italienne, pour un tableau plus large que haut.`, a: [["clr"], ["box", "A1:C11", 5, "spill"], ["press", ".xv-b[data-b=\"Orientation\"]"], ["menu", ".xv-b[data-b=\"Orientation\"]", ["Portrait", "Landscape"]], ["pick", "Landscape"]] },
+      { s: `Pour tout faire tenir sur ${B("une page")} : Width et Height sur 1 page. Dans l’aperçu, c’est Fit Sheet on One Page.`, a: [["press", ".xv-b[data-b=\"Width\"]"], ["menu", ".xv-b[data-b=\"Width\"]", ["Automatic", "1 page", "2 pages"]], ["pick", "1 page"], ["press", ".xv-b[data-b=\"Height\"]"], ["menu", ".xv-b[data-b=\"Height\"]", ["Automatic", "1 page", "2 pages"]], ["pick", "1 page"]] },
+      { s: `${B("Ctrl+P")} ouvre l’aperçu avant impression. Page Break Preview, dans l’onglet View, montre où les pages se coupent.`, a: [["key", "Ctrl", "P"], ["dlg", { t: "Print", w: 330, x: 330, y: 140, b: ["Print", "Cancel"], f: [{ t: "msg", l: PAGE }] }], ["hide"]] }
+    ] });
+
+  /* ---- Block 2 : opérateurs de comparaison ---- */
+  add({ id: "compare", t: "Opérateurs de comparaison", sub: "=, <>, >, <, >=, <= : le résultat est TRUE ou FALSE", d: "Appuie sur Lecture : ce que renvoie une comparaison.",
+    sheet: { cols: { A: 84, B: 60, C: 84, D: 20, E: 150 }, hdr: 1, rows: [["Étudiant", "Note", "Admis ?"], ["Léa", "17"], ["Hugo", "13"], ["Inès", "9"], ["Tom", "10"]] },
+    steps: [
+      { s: `Une ${B("comparaison")} renvoie TRUE si elle est vraie, FALSE sinon. En C2 : =B2>=10, la note est-elle d’au moins 10 ?`, a: [["type", "C2", "=B2>=10", [["B2", "B2", 0]]], ["enter", "TRUE"]] },
+      { s: "On recopie : Inès a 9, FALSE. Tom a 10 : supérieur ou égal inclut 10, donc TRUE.", a: [["filldown", "C2", "C5", { C3: "TRUE", C4: "FALSE", C5: "TRUE" }, { C3: "=B3>=10", C4: "=B4>=10", C5: "=B5>=10" }], ["mark", ["B5", "C5"], "hit"]] },
+      { s: `Les six opérateurs : égal, ${B("différent")} qui s’écrit inférieur puis supérieur, supérieur, inférieur, supérieur ou égal, inférieur ou égal.`, a: [["unmark"], ["cells", { E1: "<b>Opérateur</b>", E2: "=   égal", E3: "&lt;&gt;   différent", E4: "&gt;   supérieur", E5: "&lt;   inférieur", E6: "&gt;=   supérieur ou égal", E7: "&lt;=   inférieur ou égal" }, 160]] },
+      { s: "Pour comparer avec un texte, on le met entre guillemets : =A2<>\"Léa\" renvoie FALSE en ligne 2.", a: [["type", "C7", "=A2<>\"Léa\"", [["A2", "A2", 0]]], ["enter", "FALSE"]] },
+      { s: "Ces tests servent surtout de premier argument à IF, et de critères dans COUNTIF ou SUMIFS.", a: [["note", "IF(<b>B2&gt;=10</b>, \"Admis\", \"Refusé\")", "B9", "r"]] }
+    ] });
+
+  /* ---- Block 2 : tri et filtres ---- */
+  const SORTED = [["Est", "Cahiers", "260"], ["Est", "Stylos", "90"], ["Nord", "Classeurs", "410"], ["Nord", "Cahiers", "200"], ["Nord", "Stylos", "120"], ["Sud", "Cahiers", "340"], ["Sud", "Classeurs", "180"], ["Sud", "Stylos", "150"]];
+  const putRows = rows => { const o = {}; rows.forEach((r, i) => r.forEach((v, j) => { o["ABC"[j] + (i + 2)] = v; })); return o; };
+  const ALL11 = Array.from({ length: 11 }, (_, i) => i + 1);
+  add({ id: "sort", t: "Trier et filtrer", sub: "Sort avec plusieurs niveaux, filtres, Top 10", d: "Appuie sur Lecture : trier sur deux colonnes, puis filtrer.",
+    sheet: { cols: { A: 84, B: 96, C: 84 }, hdr: 1, rows: [["Région", "Produit", "Montant"]].concat(DATA3) },
+    steps: [
+      { s: `Pour trier : on clique dans le tableau, puis ${B("Data, Sort")}. Sort by : Région, de A à Z.`, a: [["sel", "A2"], ["cur", ".xv-tabs [data-t=\"Data\"]"], ["click"], ["tab", "Data"], ["press", ".xv-b[data-b=\"Sort\"]"],
+        ["dlg", { t: "Sort", w: 380, x: 320, y: 140, f: [{ l: "Sort by", lw: 62 }, { l: "Order", lw: 62 }, { t: "list", l: "Levels", h: 40 }] }], ["fill", 0, "Région"], ["fill", 1, "A to Z"], ["additem", 2, "Sort by  Région      A to Z"]] },
+      { s: `${B("Add Level")} ajoute un deuxième critère : Then by Montant, du plus grand au plus petit. Le deuxième sert seulement en cas d’égalité sur le premier.`, a: [["additem", 2, "Then by  Montant     Largest to Smallest"], ["wait", 600], ["btn", "OK"], ["dlg", null], ["cells", putRows(SORTED), 40]] },
+      { s: `${B("Ctrl+Shift+L")} ajoute les flèches de filtre sur les titres.`, a: [["key", "Ctrl", "Shift", "L"], ["cells", { A1: FB("Région"), B1: FB("Produit"), C1: FB("Montant") }, 120]] },
+      { s: "On clique la flèche de Région et on ne garde que Nord : les autres lignes sont masquées, pas supprimées. Les numéros de lignes passent en bleu.", a: [["cur", "A1", 30], ["click"], ["menu", "A1", ["Sort A to Z", "Sort Z to A", "Text Filters ▸", "☑ (Select All)", "☑ Est", "☑ Nord", "☑ Sud"]], ["wait", 500],
+        ["menu", "A1", ["Sort A to Z", "Sort Z to A", "Text Filters ▸", "☐ (Select All)", "☐ Est", "☑ Nord", "☐ Sud"]], ["wait", 700], ["menu", null], ["rows", [1, 4, 5, 6, 10, 11, 12, 13, 14, 15, 16], 1], ["hide"]] },
+      { s: `Sur une colonne de nombres : ${B("Number Filters, Top 10")}. On peut choisir les 3 plus grandes valeurs.`, a: [["rows", ALL11], ["cur", "C1", 30], ["click"], ["menu", "C1", ["Sort Smallest to Largest", "Sort Largest to Smallest", "Number Filters ▸"]], ["pick", "Number Filters ▸"],
+        ["dlg", { t: "Top 10 AutoFilter", w: 290, x: 330, y: 170, f: [{ l: "Show", lw: 44, v: "Top   10   Items" }] }], ["fill", 0, "Top   3   Items"], ["btn", "OK"], ["dlg", null], ["rows", [1, 2, 4, 7, 10, 11, 12, 13, 14, 15, 16], 1], ["hide"]] },
+      { s: "Pour tout réafficher : Clear Filter, ou de nouveau Ctrl+Shift+L pour enlever les filtres.", a: [["key", "Ctrl", "Shift", "L"], ["rows", ALL11], ["cells", { A1: "<b>Région</b>", B1: "<b>Produit</b>", C1: "<b>Montant</b>" }, 60]] }
+    ] });
+
+  /* ---- Block 2 : SUBTOTAL ---- */
+  add({ id: "subtotal", t: "SUBTOTAL", sub: "Calculer seulement sur les lignes visibles après un filtre", d: "Appuie sur Lecture : la différence entre SUM et SUBTOTAL quand on filtre.",
+    sheet: { cols: { A: 92, B: 96, C: 84 }, hdr: 1, rows: [["Région", "Produit", "Montant"]].concat(DATA3).concat([["<b>SUM</b>"], ["<b>SUBTOTAL</b>"]]) },
+    steps: [
+      { s: `${B("SUBTOTAL")} fait une somme, une moyenne ou un comptage, mais seulement sur les lignes ${B("visibles")}. Comparons avec SUM.`, a: [["type", "C10", "=SUM(C2:C9)", [["C2:C9", "C2:C9", 0]]], ["enter", "1 750"]] },
+      { s: "Premier argument : le numéro du calcul. 9 pour une somme, 1 pour une moyenne, 2 pour compter. Puis la plage.", a: [["type", "C11", "=SUBTOTAL(9, C2:C9)", [["9", null, 1], ["C2:C9", "C2:C9", 0]]], ["enter", "1 750"]] },
+      { s: "Sans filtre, les deux donnent 1 750. Maintenant, on filtre la région sur Nord.", a: [["cells", { A1: FB("Région"), B1: FB("Produit"), C1: FB("Montant") }, 60], ["rows", [1, 2, 4, 7, 10, 11, 12, 13, 14, 15, 16], 1]] },
+      { s: "SUM additionne toujours toutes les lignes, même cachées : 1 750. SUBTOTAL ne compte que les lignes visibles : 730.", a: [["set", "C11", "730", 1], ["mark", ["C10"], "no"], ["mark", ["C11"], "ok"]] },
+      { s: "Avec 109 au lieu de 9, les lignes masquées à la main, avec Hide, sont aussi ignorées. C’est la formule qu’utilise la ligne Total d’un tableau.", a: [["note", "9 / 109 = somme · 1 / 101 = moyenne · 2 / 102 = nombre", "C11", "r"]] }
+    ] });
+
+  /* ---- Block 2 : Freeze Panes ---- */
+  const LROWS = LONG.map(r => r);
+  add({ id: "freeze", t: "Freeze Panes", sub: "Garder les titres visibles dans une longue liste", d: "Appuie sur Lecture : figer la ligne de titres et la première colonne.",
+    sheet: { cols: { A: 80, B: 70, C: 60 }, hdr: 1, rows: [["Étudiant", "Groupe", "Note"]].concat(LROWS) },
+    steps: [
+      { s: "Dans une longue liste, quand on descend, la ligne des titres disparaît : on ne sait plus ce que contient chaque colonne.", a: [["wait", 500], ["rows", [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]]] },
+      { s: `On remonte, on clique en ${B("B2")}, puis onglet View, ${B("Freeze Panes")}.`, a: [["rows", ALL11], ["sel", "B2"], ["cur", ".xv-tabs [data-t=\"View\"]"], ["click"], ["tab", "View"], ["press", ".xv-b[data-b=\"Freeze Panes\"]"], ["menu", ".xv-b[data-b=\"Freeze Panes\"]", ["Freeze Panes", "Freeze Top Row", "Freeze First Column"]], ["pick", "Freeze Panes"], ["freeze", true], ["hide"]] },
+      { s: `Excel fige tout ce qui est ${B("au-dessus")} et ${B("à gauche")} de la cellule active : ici, la ligne 1 et la colonne A.`, a: [["note", "Cellule active B2 → ligne 1 + colonne A figées", "B2", "r"]] },
+      { s: "Quand on descend, les titres restent en place.", a: [["note", null], ["rows", [1, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]], ["wait", 600], ["rows", [1, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]]] },
+      { s: `${B("Freeze Top Row")} fige seulement la ligne 1. ${B("Split")}, juste à côté, coupe la fenêtre en volets qui défilent séparément.`, a: [["note", "Freeze Top Row · Freeze First Column · Split", "C6", "r"]] }
+    ] });
+
+  /* ---- Block 2 : feuilles ---- */
+  const NORTH = { A1: "<b>Mois</b>", B1: "<b>Ventes</b>", A2: "Jan", B2: "300", A3: "Fév", B3: "400", A4: "Mar", B4: "500", A5: "<b>Total</b>", B5: "<b>1 200</b>" };
+  add({ id: "sheets", t: "Travailler avec plusieurs feuilles", sub: "Renommer, copier, grouper, =North!B5", d: "Appuie sur Lecture : les onglets des feuilles et les références entre feuilles.",
+    sheet: { cols: { A: 90, B: 80 }, cells: NORTH },
+    steps: [
+      { s: "Un classeur contient plusieurs feuilles, avec leurs onglets en bas. Double-clic sur un onglet pour le renommer.", a: [["sheets", ["Sheet1", "Sheet2", "Sheet3"], 0], ["shren", 0, "North"]] },
+      { s: "Même chose pour la deuxième : South.", a: [["shren", 1, "South"], ["hide"]] },
+      { s: `Pour dupliquer une feuille : clic droit sur l’onglet, ${B("Move or Copy")}, et on coche ${B("Create a copy")}.`, a: [["cur", ".xv-sh [data-sh=\"0\"]"], ["click"], ["menu", ".xv-sh [data-sh=\"0\"]", ["Insert…", "Delete", "Rename", "Move or Copy…", "Hide"]], ["pick", "Move or Copy…"],
+        ["dlg", { t: "Move or Copy", w: 260, x: 300, y: 120, f: [{ t: "list", l: "Before sheet:", v: ["North", "South", "Sheet3", "(move to end)"], h: 70 }, { t: "chk", l: "Create a copy", on: false }] }], ["listsel", 0, 3], ["chk", 1, true], ["btn", "OK"], ["dlg", null], ["sheets", ["North", "South", "Sheet3", "North (2)"], 3]] },
+      { s: `Ctrl+clic sur plusieurs onglets les ${B("groupe")} : ce que l’on tape s’écrit alors dans toutes ces feuilles en même temps. Il faut penser à dégrouper ensuite.`, a: [["sheets", ["North", "South", "Sheet3", "North (2)"], 0, [0, 1]], ["file", "Classeur1 [Group]"], ["key", "Ctrl", "clic"], ["wait", 800]] },
+      { s: "Pour utiliser une valeur d’une autre feuille : le nom de la feuille, un point d’exclamation, puis la cellule. Ici =North!B5.", a: [["file", "Classeur1"], ["sheets", ["North", "South", "Sheet3", "North (2)"], 2], ["clear"], ["set", "A1", "<b>Total Nord</b>"], ["type", "B1", "=North!B5"], ["enter", "1 200"], ["hide"]] }
+    ] });
+
+  /* ---- Block 2 : Format as Table ---- */
+  const TROWS = [["Stylo", "2", "10"], ["Cahier", "5", "4"], ["Classeur", "3", "6"], ["Gomme", "1", "8"], ["Règle", "2", "5"]];
+  const band = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i).filter(r => r % 2 === 1);
+  add({ id: "table", t: "Format as Table", sub: "Un vrai tableau : extension automatique, [@Colonne], Total Row", d: "Appuie sur Lecture : transformer une plage en tableau Excel.",
+    sheet: { cols: { A: 92, B: 64, C: 60, D: 70 }, hdr: 1, rows: [["Produit", "Prix", "Qté"]].concat(TROWS) },
+    steps: [
+      { s: `${B("Format as Table")}, ou ${B("Ctrl+T")}, transforme une plage en vrai tableau. Excel propose la plage, avec la case My table has headers.`, a: [["sel", "A1:C6"], ["key", "Ctrl", "T"], ["dlg", { t: "Create Table", w: 260, x: 330, y: 150, f: [{ l: "Where is the data for your table?", col: 1, v: "=$A$1:$C$6" }, { t: "chk", l: "My table has headers", on: true }] }], ["wait", 800], ["btn", "OK"], ["dlg", null],
+        ["mark", ["A1", "B1", "C1"], "th"], ["mark", ["A3", "B3", "C3", "A5", "B5", "C5"], "tb"], ["cells", { A1: FB("Produit"), B1: FB("Prix"), C1: FB("Qté") }, 40], ["tab", "Table Design"]] },
+      { s: "Le tableau s’agrandit tout seul : une ligne tapée juste en dessous en fait partie, avec la même mise en forme.", a: [["type", "A7", "Sac"], ["enter", "Sac"], ["cells", { B7: "15", C7: "2" }, 200], ["mark", ["A7", "B7", "C7"], "tb"]] },
+      { s: `Les formules utilisent les ${B("noms des colonnes")} : =[@Prix]*[@Qté]. Le @ veut dire « sur cette ligne ».`, a: [["set", "D1", FB("Total")], ["mark", ["D1"], "th"], ["mark", ["D3", "D5", "D7"], "tb"], ["type", "D2", "=[@Prix]*[@Qté]", [["[@Prix]", "B2", 0], ["[@Qté]", "C2", 1]]], ["enter", "20"]] },
+      { s: "Pas besoin de recopier : la formule se remplit seule dans toute la colonne.", a: [["cells", { D3: "20", D4: "18", D5: "8", D6: "10", D7: "30" }, 110]] },
+      { s: `Dans l’onglet Table Design, ${B("Total Row")} ajoute une ligne Total. Elle utilise SUBTOTAL, donc elle tient compte des filtres.`, a: [["press", ".xv-b[data-b=\"Total Row\"]"], ["set", "A8", "<b>Total</b>"], ["set", "D8", "<b>106</b>", 1], ["mark", ["A8", "B8", "C8", "D8"], "tt"], ["sel", "D8"], ["setf", "D8", "=SUBTOTAL(109,[Total])"], ["sel", "D8"], ["hide"]] }
+    ] });
+
+  /* ---- Block 3 : COUNT et COUNTA ---- */
+  add({ id: "count", t: "COUNT et COUNTA", sub: "Compter les nombres, ou toutes les cellules non vides", d: "Appuie sur Lecture : ce que comptent COUNT et COUNTA.",
+    sheet: { cols: { A: 74, B: 86, C: 74, D: 20, E: 132, F: 60 }, hdr: 1, rows: [["Région", "Produit", "Montant"]].concat(DATA3), cells: { E2: "<b>COUNT montants</b>", E3: "<b>COUNT régions</b>", E4: "<b>COUNTA régions</b>" } },
+    steps: [
+      { s: `${B("COUNT")} compte les cellules qui contiennent un ${B("nombre")}. Sur les montants : 8.`, a: [["type", "F2", "=COUNT(C2:C9)", [["C2:C9", "C2:C9", 0]]], ["enter", "8"]] },
+      { s: "Sur les régions, COUNT donne 0 : ce sont des textes, ils ne comptent pas.", a: [["type", "F3", "=COUNT(A2:A9)", [["A2:A9", "A2:A9", 1]]], ["enter", "0"]] },
+      { s: `${B("COUNTA")} compte toutes les cellules ${B("non vides")} : nombres, textes, erreurs. Sur les régions : 8.`, a: [["type", "F4", "=COUNTA(A2:A9)", [["A2:A9", "A2:A9", 1]]], ["enter", "8"]] },
+      { s: "Si un montant est remplacé par un texte, comme n.c., COUNT passe à 7.", a: [["sel", "C5"], ["set", "C5", "n.c.", 1], ["mark", ["C5"], "hit"], ["wait", 300], ["set", "F2", "7", 1]] },
+      { s: "Les dates comptent dans COUNT : pour Excel, ce sont des nombres. Les cellules vides ne comptent ni dans COUNT ni dans COUNTA.", a: [["note", "COUNT : nombres et dates<br>COUNTA : tout sauf le vide", "F3", "r"]] }
+    ] });
+
+  /* ---- Block 3 : collage spécial ---- */
+  add({ id: "paste", t: "Collage spécial", sub: "Ctrl+Alt+V : coller les valeurs, transposer", d: "Appuie sur Lecture : les options du collage spécial.",
+    sheet: { cols: { A: 76, B: 66, C: 70, D: 18, E: 74, F: 18, G: 64, H: 52, I: 56, J: 64 }, hdr: 1, rows: [["Produit", "Prix HT", "Prix TTC", "", "TTC figé"], ["Stylo", "10", "12"], ["Cahier", "25", "30"], ["Classeur", "40", "48"]], f: { C2: "=B2*1.2", C3: "=B3*1.2", C4: "=B4*1.2" } },
+    steps: [
+      { s: "Les prix TTC sont des formules. On les copie avec Ctrl+C…", a: [["sel", "C2"], ["wait", 300], ["sel", "C2:C4"], ["key", "Ctrl", "C"], ["box", "C2:C4", 2, "copy"]] },
+      { s: `…puis, à l’endroit voulu, ${B("Ctrl+Alt+V")} ouvre le collage spécial.`, a: [["sel", "E2"], ["key", "Ctrl", "Alt", "V"], ["dlg", { t: "Paste Special", w: 250, x: 440, y: 120, f: [{ t: "list", l: "Paste", v: ["All", "Formulas", "Values", "Formats", "Column widths"], h: 88 }, { t: "chk", l: "Skip blanks" }, { t: "chk", l: "Transpose" }] }]] },
+      { s: `${B("Values")} colle seulement les résultats, sans les formules : les nombres sont figés.`, a: [["listsel", 0, 2], ["btn", "OK"], ["dlg", null], ["clr"], ["cells", { E2: "12", E3: "30", E4: "48" }, 100], ["sel", "E2"], ["note", "Plus de formule : juste 12", "E2", "b"]] },
+      { s: `${B("Transpose")} fait passer les lignes en colonnes. On copie les produits, puis on colle avec la case Transpose cochée.`, a: [["note", null], ["sel", "A1:A4"], ["key", "Ctrl", "C"], ["box", "A1:A4", 0, "copy"], ["sel", "G1"], ["key", "Ctrl", "Alt", "V"],
+        ["dlg", { t: "Paste Special", w: 250, x: 440, y: 120, f: [{ t: "list", l: "Paste", v: ["All", "Formulas", "Values", "Formats", "Column widths"], h: 88 }, { t: "chk", l: "Skip blanks" }, { t: "chk", l: "Transpose" }] }], ["listsel", 0, 0], ["chk", 2, true], ["btn", "OK"], ["dlg", null], ["clr"], ["cells", { G1: "<b>Produit</b>", H1: "Stylo", I1: "Cahier", J1: "Classeur" }, 120], ["sel", "G1:J1"], ["hide"]] },
+      { s: "Autres options : Formats, Column widths, Paste Link pour garder un lien, et Operation : par exemple Multiply, pour multiplier toute une plage par la valeur copiée.", a: [["note", "Formats · Column widths · Paste Link · Multiply · Skip blanks", "G1", "b"]] }
+    ] });
+
+  /* ---- Block 4 : MIN, MAX, LARGE, SMALL ---- */
+  const NOTES4 = { cols: { A: 70, B: 58, C: 52, D: 18, E: 118, F: 60 }, hdr: 1, rows: [["Étudiant", "Groupe", "Note"]].concat(N.map((v, i) => ["E" + (i + 1), G[i], v])) };
+  add({ id: "minmax", t: "MIN, MAX, LARGE, SMALL", sub: "La plus petite, la plus grande, la k-ième valeur", d: "Appuie sur Lecture : extrêmes et rangs dans une liste de notes.",
+    sheet: Object.assign({}, NOTES4, { cells: { E2: "<b>MIN</b>", E3: "<b>MAX</b>", E4: "<b>LARGE (k = 2)</b>", E5: "<b>SMALL (k = 2)</b>" } }),
+    steps: [
+      { s: `${B("MIN")} renvoie la plus petite valeur d’une plage : 6.`, a: [["type", "F2", "=MIN(C2:C11)", [["C2:C11", "C2:C11", 0]]], ["enter", "6"], ["mark", ["C9"], "hit"]] },
+      { s: `${B("MAX")}, la plus grande : 17.`, a: [["unmark"], ["type", "F3", "=MAX(C2:C11)", [["C2:C11", "C2:C11", 0]]], ["enter", "17"], ["mark", ["C8"], "hit"]] },
+      { s: `${B("LARGE")} renvoie la k-ième plus grande valeur. Avec k = 2, la deuxième meilleure note : 15. LARGE avec k = 1, c’est MAX.`, a: [["unmark"], ["type", "F4", "=LARGE(C2:C11, 2)", [["C2:C11", "C2:C11", 0], ["2", null, 1]]], ["enter", "15"], ["mark", ["C8"], "no"], ["mark", ["C4"], "hit"]] },
+      { s: `${B("SMALL")} fait l’inverse : la k-ième plus petite. Avec 2 : 8, la deuxième note la plus faible.`, a: [["unmark"], ["unmark", "no"], ["type", "F5", "=SMALL(C2:C11, 2)", [["C2:C11", "C2:C11", 0], ["2", null, 1]]], ["enter", "8"], ["mark", ["C9"], "no"], ["mark", ["C2"], "hit"]] },
+      { s: "Pour un classement des trois meilleurs : LARGE avec k = 1, 2 et 3.", a: [["unmark"], ["unmark", "no"], ["note", "Top 3 : LARGE(…,1) · LARGE(…,2) · LARGE(…,3) = 17 · 15 · 14", "F5", "b"]] }
+    ] });
+
+  /* ---- Block 4 : MAXIFS et MINIFS ---- */
+  add({ id: "maxifs", t: "MAXIFS et MINIFS", sub: "Le maximum ou le minimum avec des conditions", d: "Appuie sur Lecture : meilleure note d’un groupe, plus faible d’un autre.",
+    sheet: Object.assign({}, NOTES4, { cells: { E2: "<b>Max groupe A</b>", E3: "<b>Min groupe B</b>", E4: "<b>Max groupe C</b>" } }),
+    steps: [
+      { s: `${B("MAXIFS")} renvoie le maximum des lignes qui remplissent des conditions. Comme SUMIFS, la plage des nombres vient ${B("en premier")}.`, a: [["type", "F2", "=MAXIFS(C2:C11", [["C2:C11", "C2:C11", 0]]]] },
+      { s: "Puis les critères par paires : la plage des groupes, B2 à B11, et le critère \"A\".", a: [["type", "F2", ", B2:B11, \"A\")", [["B2:B11", "B2:B11", 1], ["\"A\"", null, 2]]], ["mark", ["B2", "B4", "B6", "B8", "B10"], "ok"]] },
+      { s: "Meilleure note du groupe A : 17.", a: [["enter", "17"], ["mark", ["C8"], "hit"]] },
+      { s: `${B("MINIFS")} marche pareil : plus faible note du groupe B, 6.`, a: [["unmark"], ["type", "F3", "=MINIFS(C2:C11, B2:B11, \"B\")", [["C2:C11", "C2:C11", 0], ["B2:B11", "B2:B11", 1], ["\"B\"", null, 2]]], ["mark", ["B3", "B5", "B7", "B9", "B11"], "ok"], ["enter", "6"], ["mark", ["C9"], "hit"]] },
+      { s: `Piège : si aucune ligne ne remplit les critères, MAXIFS et MINIFS renvoient ${B("0")}, pas une erreur. Il n’y a pas de groupe C, et pourtant le résultat est 0.`, a: [["unmark"], ["type", "F4", "=MAXIFS(C2:C11, B2:B11, \"C\")", [["C2:C11", "C2:C11", 0], ["B2:B11", "B2:B11", 1]]], ["enter", "0"], ["mark", ["F4"], "hit"]] }
+    ] });
+
+  /* ---- Block 4 : MEDIAN et MODE.SNGL ---- */
+  add({ id: "median", t: "MEDIAN et MODE.SNGL", sub: "La valeur du milieu, la valeur la plus fréquente", d: "Appuie sur Lecture : médiane, mode, et ce qui les distingue de la moyenne.",
+    sheet: Object.assign({}, NOTES4, { cells: { E2: "<b>AVERAGE</b>", E3: "<b>MEDIAN</b>", E4: "<b>MODE.SNGL</b>" } }),
+    steps: [
+      { s: "La moyenne des notes : 11,7.", a: [["type", "F2", "=AVERAGE(C2:C11)", [["C2:C11", "C2:C11", 0]]], ["enter", "11,7"]] },
+      { s: `${B("MEDIAN")} prend la valeur du ${B("milieu")} des notes triées. Avec dix notes, c’est la moyenne des deux du milieu : 12 et 12, donc 12.`, a: [["type", "F3", "=MEDIAN(C2:C11)", [["C2:C11", "C2:C11", 0]]], ["enter", "12"], ["note", "6 · 8 · 9 · 11 · <b>12 · 12</b> · 13 · 14 · 15 · 17", "F3", "b"]] },
+      { s: `${B("MODE.SNGL")} renvoie la valeur la ${B("plus fréquente")} : 12, qui apparaît deux fois.`, a: [["note", null], ["type", "F4", "=MODE.SNGL(C2:C11)", [["C2:C11", "C2:C11", 0]]], ["enter", "12"], ["mark", ["C3", "C7"], "hit"]] },
+      { s: "Si la note 17 devient 97, par erreur de saisie, la moyenne saute à 19,7. La médiane reste 12 : elle est peu sensible aux valeurs extrêmes.", a: [["unmark"], ["sel", "C8"], ["set", "C8", "97", 1], ["mark", ["C8"], "hit"], ["wait", 300], ["set", "F2", "19,7", 1], ["mark", ["F2"], "no"], ["mark", ["F3"], "ok"]] }
+    ] });
+
+  /* ---- Block 4 : variance et écart type ---- */
+  add({ id: "variance", t: "VAR et STDEV", sub: "Variance et écart type : échantillon (.S) ou population (.P)", d: "Appuie sur Lecture : mesurer la dispersion des notes.",
+    sheet: Object.assign({}, NOTES4, { cells: { E2: "<b>VAR.S</b>", E3: "<b>VAR.P</b>", E4: "<b>STDEV.S</b>", E5: "<b>STDEV.P</b>" } }),
+    steps: [
+      { s: `La ${B("variance")} et l’${B("écart type")} mesurent si les notes sont serrées autour de la moyenne, ou dispersées.`, a: [["sel", "C2:C11"], ["note", "Moyenne 11,7 · notes de 6 à 17", "C2", "r"]] },
+      { s: `${B("VAR.S")}, pour un ${B("échantillon")} : on divise par n − 1. Résultat 11,12.`, a: [["note", null], ["type", "F2", "=VAR.S(C2:C11)", [["C2:C11", "C2:C11", 0]]], ["enter", "11,12"]] },
+      { s: `${B("VAR.P")}, pour la ${B("population entière")} : on divise par n. Résultat 10,01.`, a: [["type", "F3", "=VAR.P(C2:C11)", [["C2:C11", "C2:C11", 0]]], ["enter", "10,01"]] },
+      { s: "L’écart type est la racine carrée de la variance. Il s’exprime dans l’unité des données : environ 3,33 points avec STDEV.S…", a: [["type", "F4", "=STDEV.S(C2:C11)", [["C2:C11", "C2:C11", 0]]], ["enter", "3,33"]] },
+      { s: "…et 3,16 avec STDEV.P.", a: [["type", "F5", "=STDEV.P(C2:C11)", [["C2:C11", "C2:C11", 0]]], ["enter", "3,16"]] },
+      { s: "Comment choisir : si les données sont un échantillon d’un groupe plus grand, .S. Si on a toute la population, .P.", a: [["note", ".S = échantillon (n − 1)<br>.P = population entière (n)", "F4", "r"]] }
+    ] });
+
+  /* ---- Block 4 : CORREL ---- */
+  const HRS = ["3", "5", "7", "4", "6", "4", "8", "2", "5", "6"];
+  add({ id: "correl", t: "CORREL", sub: "Deux séries évoluent-elles ensemble ?", d: "Appuie sur Lecture : le coefficient de corrélation entre heures de révision et notes.",
+    sheet: { cols: { A: 66, B: 60, C: 52, D: 18, E: 74, F: 56 }, hdr: 1, rows: [["Étudiant", "Heures", "Note"]].concat(N.map((v, i) => ["E" + (i + 1), HRS[i], v])), cells: { E2: "<b>CORREL</b>" } },
+    steps: [
+      { s: `${B("CORREL")} mesure si deux séries évoluent ensemble. Ici : les heures de révision et les notes.`, a: [["sel", "B2:C11"], ["wait", 500]] },
+      { s: "On donne les deux plages, de même taille : les heures, puis les notes. Résultat : 0,97.", a: [["type", "F2", "=CORREL(B2:B11, C2:C11)", [["B2:B11", "B2:B11", 0], ["C2:C11", "C2:C11", 1]]], ["enter", "0,97"]] },
+      { s: `Le résultat est toujours entre −1 et +1. Proche de ${B("+1")} : les deux montent ensemble. Les points suivent presque une droite qui monte.`, a: [["chart", { type: "scatter", title: "Note selon les heures", x: 384, w: 330, h: 255, ax: [0, 9, 0, 20], xs: 1, ys: 5, xl: "Heures de révision", pts: N.map((v, i) => [+HRS[i], +v]), trend: 1 }]] },
+      { s: `Proche de ${B("−1")} : quand l’une monte, l’autre baisse. Proche de ${B("0")} : pas de lien linéaire.`, a: [["note", "+1 : montent ensemble · 0 : pas de lien · −1 : sens opposés", "F2", "b"]] },
+      { s: `Attention : ${B("corrélation n’est pas causalité")}. Un lien entre deux séries ne prouve pas que l’une cause l’autre.`, a: [] }
+    ] });
+
+  const BY_FICHE = {
+    xl1: ["basics", "average", "xlookup", "today", "shortcuts", "print"],
+    xl2: ["compare", "if", "sheets", "freeze", "sort", "table", "subtotal", "pivot"],
+    xl3: ["dollar", "count", "countif", "sumifs", "sumproduct", "ifand", "nested", "paste"],
+    xl4: ["minmax", "maxifs", "frequency", "median", "quartile", "variance", "correl", "chart"],
+    xl5: ["goalseek", "solver", "csv"]
+  };
   window.XLV = { place, VIDEOS, BY_FICHE };
 })();
