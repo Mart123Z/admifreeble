@@ -23,6 +23,9 @@ Contenu du dossier
                         avec Ultra, en plus, les cours Outlook (relus à chaque ouverture, jamais enregistrés),
                         les dates perso et celles ajoutées par SAM (users/{uid}/agenda, couleur violette).
   sam-md.css            affichage des réponses de SAM, généré depuis SAiM/app.css (ne pas modifier à la main)
+  xl-videos.js          vidéos explicatives du cours Excel : menu dépliant « Vidéos explicatives » en haut de la
+                        Fiche et de la Synthèse de chaque Block. Animations d'un Excel simplifié + voix de synthèse
+                        de l'appareil (français) + sous-titres. Scénarios et liste par Block en bas du fichier.
 
 Deux services gratuits, sans carte bancaire :
   - Firebase (Google) : comptes + sauvegarde (offre « Spark » gratuite)

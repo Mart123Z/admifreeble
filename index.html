@@ -6862,6 +6862,7 @@ function init(id){
 /* ---------- Fiche de révision ---------- */
 function renderEss(p){
   p.innerHTML='<div class="ess"><div class="toolbar ess-bar"><span>L’essentiel du chapitre sur une fiche, à relire juste avant l’examen.</span><button class="btn dlb" type="button" data-dl="fiche">'+DL_ICON+'Télécharger la fiche (PDF)</button></div>'+essHTML(D.ess,D.essMeta)+'</div>';
+  if(window.XLV) XLV.place(D,p.querySelector('.ess'));
 }
 /* ---------- Synthèse ---------- */
 function renderSynth(p){
@@ -6871,6 +6872,7 @@ function renderSynth(p){
   <div class="toolbar"><label><input type="checkbox" id="hideKeys"> ${D.hideLabel||'Masquer les mots-clés'}</label><span>${D.hideHelp||'Mode mémoire active : clique sur un mot flouté pour le révéler. Pour flouter tes propres mots, sélectionne-les puis « Masquer » ; clique sur un mot révélé pour ne plus le masquer.'}</span><button class="btn dlb" type="button" data-dl="cours">${DL_ICON}${D.dlCours||'Télécharger le cours (PDF)'}</button>${D.dlNotes?`<button class="btn dlb" type="button" data-dl="notes">${DL_ICON}${D.dlNotes}</button>`:''}</div>${body}</div></div>`;
   const prose=$('#prose',p), cb=$('#hideKeys',p);
   if(window.SYF) SYF.place(D,prose);
+  if(window.XLV) XLV.place(D,prose);
   cb.checked=store.get('hideKeys',false); prose.classList.toggle('hide-keys',cb.checked);
   cb.onchange=()=>{prose.classList.toggle('hide-keys',cb.checked);prose.querySelectorAll('mark.k.shown').forEach(m=>m.classList.remove('shown'));store.set('hideKeys',cb.checked)};
   prose.addEventListener('click',e=>{const m=e.target.closest('mark.k');if(m&&prose.classList.contains('hide-keys'))m.classList.toggle('shown')});
@@ -7280,6 +7282,7 @@ window.__appStart=function(){NOTES.reload();if(!window.__appStarted){window.__ap
 <script src="notations.js"></script>
 <script src="i18n-biz.js?v=3"></script>
 <script src="synth-figs.js"></script>
+<script src="xl-videos.js?v=1"></script>
 <script src="wb.js?v=2"></script>
 <script src="eco-exams.js?v=2"></script>
 <script src="vendor/katex/katex.min.js"></script>
