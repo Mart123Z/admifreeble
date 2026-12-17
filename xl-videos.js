@@ -51,6 +51,13 @@
   const PH = [
     [/=(?=[A-Z])/g, "égal "], [/\$([A-Z]+)\$(\d+)/g, "dollar $1 dollar $2"], [/\b([A-Z]+)\$(\d+)/g, "$1 dollar $2"], [/\$([A-Z]+)(\d+)/g, "dollar $1 $2"],
     [/\b([A-Z]{1,2}\d+):([A-Z]{1,2}\d+)\b/g, "$1 à $2"],
+    [/QUARTILE\.INC/g, "quartile point inc"], [/QUARTILE\.EXC/g, "quartile point exe"], [/PERCENTILE\.INC/g, "peurcenntaïle point inc"], [/PERCENTILE\.EXC/g, "peurcenntaïle point exe"],
+    [/\.INC\b/g, " point inc"], [/\.EXC\b/g, " point exe"], [/COUNTIF\b/g, "caonnte-if"], [/AVERAGEIF\b/g, "avèreuge-if"], [/\bNOT\b/g, "notte"],
+    [/\.csv\b/g, " point C S V"], [/\.txt\b/g, " point T X T"], [/\.xlsx\b/g, " point X L S X"], [/UTF-8/g, "U T F 8"], [/From Text\/CSV/g, "Frome Texte C S V"],
+    [/Get Data/g, "Guète Data"], [/File Origin/g, "Faïle Origine"], [/Delimiter/g, "Délimiteur"], [/Transform Data/g, "Transforme Data"], [/Power Query/g, "Paoueur Kouéri"],
+    [/Save As/g, "Sève Az"], [/Excel Workbook/g, "Excel Work-bouk"], [/Change Chart Type/g, "Tchéinnje Tcharte Taïpe"], [/Format Axis/g, "Format Axis"], [/Bin width/g, "Bine ouidth"],
+    [/Trendline/g, "Trènnde-laïne"], [/\bPie\b/g, "Païe"], [/\bLine\b/g, "Laïne"], [/Histogram/g, "Histogramme"], [/\bColumn\b/g, "Collomne"], [/\bLoad\b/g, "Lôde"], [/\bFile\b/g, "Faïle"],
+    [/R²/g, "R deux"],
     [/XLOOKUP/g, "ix-loukeup"], [/SUMIFS/g, "seume-ifs"], [/COUNTIFS/g, "caonnte-ifs"], [/AVERAGEIFS/g, "avèreuge-ifs"], [/SUMIF\b/g, "seume-if"],
     [/SUMPRODUCT/g, "seume-prodeukt"], [/FREQUENCY/g, "frikouènnsi"], [/\bIFS\b/g, "ifse"], [/\bIF\b/g, "ife"], [/\bAND\b/g, "ènde"], [/\bOR\b/g, "or"],
     [/#N\/A/g, "dièse N A"], [/#VALUE!/g, "dièse valiou"], [/#NUM!/g, "dièse num"], [/\bTRUE\b/g, "trou"], [/\bFALSE\b/g, "folse"],
@@ -182,6 +189,12 @@
 .xv-pp .ar>em{position:absolute;left:4px;top:2px;font-style:normal;color:#555}
 .xv-chip{position:absolute;z-index:14;max-width:86px;overflow:hidden;text-overflow:ellipsis;background:#E9F3EC;border:1px solid #9CC8AC;border-radius:3px;padding:2px 6px;font-size:10.5px;white-space:nowrap;transition:left .6s cubic-bezier(.4,.1,.2,1),top .6s cubic-bezier(.4,.1,.2,1)}
 .xv-arw{position:absolute;inset:0;z-index:8;pointer-events:none}
+.xv-chart{position:absolute;z-index:11;background:#fff;border:1px solid #BFBFBF;box-shadow:0 2px 8px rgba(0,0,0,.12);animation:xvin .3s}
+.xv-chart svg{display:block;width:100%;height:100%}
+.xv-chart .bar{transform-box:fill-box;transform-origin:50% 100%;animation:xvgrow .7s ease-out both}
+.xv-chart .sl{animation:xvin .5s both}
+@keyframes xvgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.xv-mono{font-family:Consolas,"IBM Plex Mono",monospace;font-size:11px;line-height:1.45;background:#FAFAFA;border:1px solid #DDD;padding:5px 7px;white-space:pre}
 .xv-arw path{stroke-dasharray:400;stroke-dashoffset:400;animation:xvdraw .6s forwards}
 @keyframes xvdraw{to{stroke-dashoffset:0}}
 `;
@@ -362,7 +375,7 @@
         root.querySelectorAll(".xv-dlg").forEach(d => d.remove()); if (!spec) return;
         const d = document.createElement("div"); d.className = "xv-dlg";
         d.innerHTML = `<div class="h">${esc(spec.t)}</div><div class="bd">${(spec.f || []).map((f, i) => {
-          if (f.t === "msg") return `<div class="r msg">${f.l}</div>`;
+          if (f.t === "msg") return `<div class="r msg" data-f="${i}">${f.l}</div>`;
           if (f.t === "radio") return `<div class="r"><span class="l">${esc(f.l)}</span><span class="rad" data-f="${i}">${f.o.map((o, k) => `<span class="${k === f.s ? "on" : ""}">${esc(o)}</span>`).join("")}</span>${f.in ? `<span class="in" data-fi="${i}" style="flex:0 0 ${f.in}px"></span>` : ""}</div>`;
           if (f.t === "list") return `<div class="r col"><span class="l">${esc(f.l)}</span><div class="lst" data-f="${i}" style="height:${f.h || 50}px">${(f.v || []).map(x => `<div>${esc(x)}</div>`).join("")}</div></div>`;
           if (f.t === "chk") return `<div class="r"><span class="chk ${f.on ? "on" : ""}" data-f="${i}">${esc(f.l)}</span></div>`;
@@ -427,11 +440,56 @@
         cur.style.left = (T.x + 30) + "px"; cur.style.top = (T.y + 26 + n * 20) + "px"; await W(650);
         f.classList.add("on"); await W(150);
       },
+      dlgmsg: async (i, html) => { const el = root.querySelector(`.xv-dlg [data-f="${i}"]`); if (el) el.innerHTML = html; await W(250); },
+      chart: async spec => { root.querySelectorAll(".xv-chart").forEach(e => e.remove()); if (!spec) return; const d = document.createElement("div"); d.className = "xv-chart";
+        const x = spec.x || 330, y = spec.y || TOP + 22, w = spec.w || 360, h = spec.h || 250; d.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+        d.innerHTML = chartSVG(spec, w, h); root.appendChild(d); await W(800); },
       chip: async (area, label) => { const c = root.querySelector(`.xv-chip[data-chip="${area}"]`); if (c) c.textContent = label; await W(100); }
     };
     const fmtN = v => { const r = Math.round(v); return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); };
     S.A = A; S.reset = reset; S.fmtN = fmtN;
     return S;
+  }
+
+  /* ---------- Graphiques (dessin SVG simple, couleurs d'Excel) ---------- */
+  const XC = ["#4472C4", "#ED7D31", "#A5A5A5", "#FFC000", "#5B9BD5", "#70AD47"];
+  function chartSVG(c, W0, H0) {
+    const L = c.labels, V = c.values, n = V.length, t = `<text x="${W0 / 2}" y="20" text-anchor="middle" font-size="13" fill="#404040">${esc(c.title || "")}</text>`;
+    const nf = v => String(Math.round(v * 100) / 100).replace(".", ",");
+    if (c.type === "pie") {
+      const tot = V.reduce((a, b) => a + b, 0), cx = W0 / 2 - 50, cy = H0 / 2 + 12, r = Math.min(W0, H0) / 2 - 38; let a0 = -Math.PI / 2, out = t;
+      V.forEach((v, i) => { const a1 = a0 + v / tot * 2 * Math.PI, big = a1 - a0 > Math.PI ? 1 : 0, am = (a0 + a1) / 2;
+        out += `<path class="sl" style="animation-delay:${i * .15}s" d="M${cx} ${cy}L${cx + r * Math.cos(a0)} ${cy + r * Math.sin(a0)}A${r} ${r} 0 ${big} 1 ${cx + r * Math.cos(a1)} ${cy + r * Math.sin(a1)}Z" fill="${XC[i % 6]}" stroke="#fff" stroke-width="2"/>`;
+        out += `<text class="sl" style="animation-delay:${i * .15 + .3}s" x="${cx + r * .62 * Math.cos(am)}" y="${cy + r * .62 * Math.sin(am) + 4}" text-anchor="middle" font-size="12" fill="#fff" font-weight="600">${Math.round(v / tot * 100)} %</text>`;
+        out += `<rect x="${W0 - 92}" y="${cy - 30 + i * 20}" width="10" height="10" fill="${XC[i % 6]}"/><text x="${W0 - 77}" y="${cy - 21 + i * 20}" font-size="11" fill="#404040">${esc(L[i])}</text>`; a0 = a1; });
+      return `<svg viewBox="0 0 ${W0} ${H0}">${out}</svg>`;
+    }
+    const pl = 42, pr = c.cum ? 40 : 14, pt = 34, pb = 30, cw = W0 - pl - pr, ch = H0 - pt - pb;
+    const max = c.max || Math.ceil(Math.max(...V) * 1.15 / (c.step || 100)) * (c.step || 100), step = c.step || max / 4;
+    let out = t;
+    for (let g = 0; g <= max + 1e-9; g += step) { const yy = pt + ch - g / max * ch; out += `<line x1="${pl}" x2="${pl + cw}" y1="${yy}" y2="${yy}" stroke="#E4E4E4"/><text x="${pl - 6}" y="${yy + 4}" text-anchor="end" font-size="10" fill="#595959">${nf(g)}</text>`; }
+    const bw = cw / n, gap = c.type === "hist" ? 1 : bw * .35;
+    L.forEach((l, i) => { out += `<text x="${pl + bw * i + bw / 2}" y="${pt + ch + 16}" text-anchor="middle" font-size="10.5" fill="#595959">${esc(l)}</text>`; });
+    if (c.type === "line") {
+      const pts = V.map((v, i) => [pl + bw * i + bw / 2, pt + ch - v / max * ch]);
+      out += `<polyline class="sl" points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${XC[0]}" stroke-width="2.5"/>` + pts.map(p => `<circle class="sl" cx="${p[0]}" cy="${p[1]}" r="3" fill="${XC[0]}"/>`).join("");
+      if (c.trend) {
+        const xs = V.map((_, i) => i + 1), mx = (n + 1) / 2, my = V.reduce((a, b) => a + b, 0) / n;
+        const sxy = xs.reduce((a, x, i) => a + (x - mx) * (V[i] - my), 0), sxx = xs.reduce((a, x) => a + (x - mx) ** 2, 0), syy = V.reduce((a, v) => a + (v - my) ** 2, 0);
+        const b = sxy / sxx, a = my - b * mx, r2 = sxy * sxy / (sxx * syy), Y = x => pt + ch - (a + b * x) / max * ch;
+        out += `<line class="sl" style="animation-delay:.3s" x1="${pl + bw / 2}" y1="${Y(1)}" x2="${pl + bw * (n - .5)}" y2="${Y(n)}" stroke="#404040" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+        out += `<text class="sl" style="animation-delay:.5s" x="${pl + 10}" y="${pt + 14}" font-size="11.5" fill="#262626">y = ${nf(b)}x + ${nf(a)}   R² = ${String(Math.round(r2 * 10000) / 10000).replace(".", ",")}</text>`;
+      }
+    } else {
+      V.forEach((v, i) => { const hh = v / max * ch; out += `<rect class="bar" style="animation-delay:${i * .08}s" x="${pl + bw * i + gap / 2}" y="${pt + ch - hh}" width="${bw - gap}" height="${hh}" fill="${XC[0]}"/>`; });
+      if (c.cum) {
+        const tot = V.reduce((a, b) => a + b, 0); let acc = 0; const pts = V.map((v, i) => { acc += v; return [pl + bw * i + bw / 2, pt + ch - acc / tot * ch, acc / tot]; });
+        out += `<polyline class="sl" style="animation-delay:.5s" points="${pts.map(p => p[0] + "," + p[1]).join(" ")}" fill="none" stroke="${XC[1]}" stroke-width="2.5"/>`;
+        out += pts.map(p => `<circle class="sl" style="animation-delay:.5s" cx="${p[0]}" cy="${p[1]}" r="3" fill="${XC[1]}"/><text class="sl" style="animation-delay:.6s" x="${p[0]}" y="${p[1] - 7}" text-anchor="middle" font-size="10" fill="${XC[1]}">${Math.round(p[2] * 100)} %</text>`).join("");
+        [0, 25, 50, 75, 100].forEach(g => { out += `<text x="${pl + cw + 6}" y="${pt + ch - g / 100 * ch + 4}" font-size="10" fill="#595959">${g} %</text>`; });
+      }
+    }
+    return `<svg viewBox="0 0 ${W0} ${H0}">${out}<line x1="${pl}" x2="${pl + cw}" y1="${pt + ch}" y2="${pt + ch}" stroke="#BFBFBF"/></svg>`;
   }
 
   /* ---------- Lecteur ---------- */
@@ -714,6 +772,75 @@
       { s: `On clique ${B("Keep Solver Solution")} pour garder ces valeurs. Un Answer Report peut résumer le résultat.`, a: [["note", null], ["dlg", { t: "Solver Results", w: 290, x: 410, y: 150, f: [{ t: "msg", l: "Solver found a solution. All Constraints and optimality conditions are satisfied." }, { t: "radio", l: "", o: ["Keep Solver Solution", "Restore Original Values"], s: 0 }] }], ["radio", 1, 0], ["btn", "OK"], ["dlg", null], ["unmark"], ["sel", "D5"]] }
     ] });
 
-  const BY_FICHE = { xl1: ["xlookup"], xl2: ["if", "pivot"], xl3: ["dollar", "sumifs", "sumproduct", "nested"], xl4: ["frequency"], xl5: ["goalseek", "solver"] };
+  /* ---- Block 3 : COUNTIF, SUMIF, AVERAGEIF ---- */
+  add({ id: "countif", t: "COUNTIF, SUMIF, AVERAGEIF", sub: "Compter, additionner et faire la moyenne avec une condition", d: "Appuie sur Lecture : les trois fonctions à une seule condition.",
+    sheet: { cols: { A: 74, B: 86, C: 74, D: 22, E: 120, F: 76 }, hdr: 1, rows: [["Région", "Produit", "Montant"]].concat(DATA3), cells: { E2: "<b>Nombre Nord</b>", E3: "<b>Total Nord</b>", E4: "<b>Moyenne Nord</b>" } },
+    steps: [
+      { s: `${B("COUNTIF")}, ${B("SUMIF")} et ${B("AVERAGEIF")} comptent, additionnent ou font la moyenne, mais seulement pour les lignes qui remplissent ${B("une")} condition.`, a: [["sel", "A1:C9"], ["wait", 400], ["sel", "F2"]] },
+      { s: "COUNTIF : d’abord la plage où l’on teste, les régions de A2 à A9, puis le critère, \"Nord\" entre guillemets.", a: [["type", "F2", "=COUNTIF(A2:A9, \"Nord\")", [["A2:A9", "A2:A9", 0], ["\"Nord\"", null, 1]]], ["mark", ["A2", "A4", "A7"], "ok"]] },
+      { s: "Excel compte les cellules qui valent Nord : 3 ventes.", a: [["enter", "3"]] },
+      { s: `SUMIF : la plage du critère, le critère, puis la ${B("plage à additionner")}, les montants, en dernier.`, a: [["type", "F3", "=SUMIF(A2:A9, \"Nord\", C2:C9)", [["A2:A9", "A2:A9", 0], ["\"Nord\"", null, 1], ["C2:C9", "C2:C9", 2]]], ["mark", ["C2", "C4", "C7"], "hit"]] },
+      { s: "Il additionne les montants des lignes du Nord : 120 + 200 + 410, soit 730.", a: [["enter", "730"], ["note", "120 + 200 + 410 = <b>730</b>", "F3", "b"]] },
+      { s: "AVERAGEIF prend les arguments dans le même ordre, et fait la moyenne : 730 divisé par 3, environ 243,33.", a: [["note", null], ["type", "F4", "=AVERAGEIF(A2:A9, \"Nord\", C2:C9)", [["A2:A9", "A2:A9", 0], ["\"Nord\"", null, 1], ["C2:C9", "C2:C9", 2]]], ["enter", "243,33"]] },
+      { s: `Piège : dans SUMIF, la plage à additionner est ${B("à la fin")} ; dans SUMIFS, elle est ${B("au début")}. Et un critère de comparaison s’écrit entre guillemets, comme ">150".`, a: [["unmark"], ["note", "SUMIF(<b>range</b>, criteria, <b>sum_range</b>)<br>SUMIFS(<b>sum_range</b>, criteria_range1, criteria1, …)", "F4", "b"]] }
+    ] });
+
+  /* ---- Block 3 : IF avec AND, OR, NOT ---- */
+  add({ id: "ifand", t: "IF avec AND, OR, NOT", sub: "Tester plusieurs conditions dans un seul IF", d: "Appuie sur Lecture : AND, OR et NOT à l’intérieur de IF.",
+    sheet: { cols: { A: 74, B: 86, C: 74, D: 80 }, hdr: 1, rows: [["Région", "Produit", "Montant", "Prime"]].concat(DATA3) },
+    steps: [
+      { s: `${B("AND")}, ${B("OR")} et ${B("NOT")} renvoient TRUE ou FALSE. Placées dans le test de IF, elles permettent de tester plusieurs conditions à la fois.`, a: [["sel", "A1:D9"], ["wait", 400], ["sel", "D2"]] },
+      { s: "Exemple : une prime pour les ventes du Nord de plus de 200. On tape =IF, puis AND avec les deux conditions.", a: [["type", "D2", "=IF(AND(A2=\"Nord\", C2>200)", [["A2=\"Nord\"", "A2", 0], ["C2>200", "C2", 1]]]] },
+      { s: `AND est vraie seulement si ${B("toutes")} les conditions sont vraies.`, a: [["note", "AND(vrai, vrai) → <b>TRUE</b><br>AND(vrai, faux) → <b>FALSE</b>", "D2", "b"]] },
+      { s: "Si c’est vrai : \"Prime\". Sinon, deux guillemets collés : la cellule reste vide.", a: [["note", null], ["type", "D2", ", \"Prime\", \"\")", [["\"Prime\"", null, 2], ["\"\"", null, 3]]]] },
+      { s: "On recopie vers le bas : seule la ligne 7, Nord et 410, reçoit la prime. Attention, 200 n’est pas supérieur à 200.", a: [["enter", ""], ["filldown", "D2", "D9", { D7: "Prime" }, { D3: "=IF(AND(A3=\"Nord\", C3>200), \"Prime\", \"\")", D4: "=IF(AND(A4=\"Nord\", C4>200), \"Prime\", \"\")", D7: "=IF(AND(A7=\"Nord\", C7>200), \"Prime\", \"\")" }], ["mark", ["A7", "C7", "D7"], "ok"], ["mark", ["A4", "C4"], "hit"], ["note", "Nord, 200 : 200 > 200 → <b>FALSE</b>", "D4", "r"]] },
+      { s: `Avec ${B("OR")}, il suffit qu’${B("une")} condition soit vraie. Par exemple : la région est Nord, ou Est.`, a: [["note", null], ["unmark"], ["sel", "D2"], ["setbuf", "D2", "=IF(OR(A2=\"Nord\", A2=\"Est\"), \"Prime\", \"\")", [["A2=\"Nord\"", "A2", 0], ["A2=\"Est\"", null, 1], ["\"Prime\"", null, 2]]], ["wait", 900], ["enter", "Prime"],
+        ["cells", { D4: "Prime", D5: "Prime", D7: "Prime", D8: "Prime" }, 120], ["mark", ["A2", "A4", "A5", "A7", "A8"], "ok"]] },
+      { s: "NOT inverse un test : NOT(A2=\"Sud\") est vrai pour toutes les régions sauf le Sud. C’est comme A2<>\"Sud\", différent de Sud.", a: [["unmark"], ["note", "NOT(A2=\"Sud\")  ⇔  A2&lt;&gt;\"Sud\"", "D2", "r"]] }
+    ] });
+
+  /* ---- Block 4 : quartiles et percentiles ---- */
+  add({ id: "quartile", t: "QUARTILE et PERCENTILE", sub: "INC ou EXC : couper les notes en parts égales", d: "Appuie sur Lecture : quartiles, percentiles, et la différence entre INC et EXC.",
+    sheet: { cols: { A: 70, B: 58, C: 52, D: 18, E: 92, F: 70 }, hdr: 1, rows: [["Étudiant", "Groupe", "Note"]].concat(N.map((v, i) => ["E" + (i + 1), G[i], v])),
+      cells: { E2: "<b>Q1 (INC)</b>", E3: "<b>Q3 (INC)</b>", E4: "<b>Q1 (EXC)</b>", E5: "<b>P90 (INC)</b>", E6: "<b>P90 (EXC)</b>" } },
+    steps: [
+      { s: `Les ${B("quartiles")} coupent les données triées en quatre parts égales. Ici, les dix notes, que l’on imagine rangées dans l’ordre.`, a: [["sel", "C2:C11"], ["note", "Triées : 6 · 8 · 9 · 11 · 12 · 12 · 13 · 14 · 15 · 17", "C2", "r"]] },
+      { s: "QUARTILE.INC : la plage des notes, puis le numéro du quartile. 1 pour le premier quartile, la limite des 25 % les plus basses.", a: [["note", null], ["type", "F2", "=QUARTILE.INC(C2:C11, 1)", [["C2:C11", "C2:C11", 0], ["1", null, 1]]]] },
+      { s: "Résultat : 9,5. Un quart des notes est en dessous. Excel interpole entre 9 et 11.", a: [["enter", "9,5"], ["note", "6 · 8 · <b>9 | 11</b> · 12 · …  →  9,5", "F2", "b"]] },
+      { s: "Avec 3, le troisième quartile : 13,75. Le 2 donne la médiane, 0 le minimum et 4 le maximum.", a: [["note", null], ["type", "F3", "=QUARTILE.INC(C2:C11, 3)", [["C2:C11", "C2:C11", 0]]], ["enter", "13,75"], ["note", "0 = MIN · 1 = Q1 · 2 = médiane · 3 = Q3 · 4 = MAX", "F3", "b"]] },
+      { s: `QUARTILE.EXC est la variante ${B("exclusive")} : le premier quartile vaut 8,75. Elle n’accepte que 1, 2 ou 3 ; 0 ou 4 donnent #NUM!.`, a: [["note", null], ["type", "F4", "=QUARTILE.EXC(C2:C11, 1)", [["C2:C11", "C2:C11", 0]]], ["enter", "8,75"]] },
+      { s: "PERCENTILE.INC prend un pourcentage entre 0 et 1 : 0,9 pour le 90e percentile. Résultat 15,2 : 90 % des notes sont inférieures ou égales.", a: [["type", "F5", "=PERCENTILE.INC(C2:C11, 0.9)", [["C2:C11", "C2:C11", 0], ["0.9", null, 1]]], ["enter", "15,2"]] },
+      { s: "PERCENTILE.EXC donne 16,8 : 0 et 1 sont exclus, et une valeur de k trop proche des bords renvoie #NUM!.", a: [["type", "F6", "=PERCENTILE.EXC(C2:C11, 0.9)", [["C2:C11", "C2:C11", 0], ["0.9", null, 1]]], ["enter", "16,8"], ["mark", ["F2", "F4"], "hit"], ["note", "INC et EXC : même idée,<br>résultats un peu différents", "F4", "r"]] }
+    ] });
+
+  /* ---- Block 4 : graphiques ---- */
+  const REG = { labels: ["Nord", "Sud", "Est"], values: [730, 670, 350] };
+  add({ id: "chart", t: "Graphiques", sub: "Column, Pie, Line, Histogram, Pareto : lequel choisir", d: "Appuie sur Lecture : insérer un graphique et choisir le bon type.",
+    sheet: { cols: { A: 62, B: 58, C: 18, D: 50, E: 50 }, rows: [["<b>Région</b>", "<b>Ventes</b>", "", "<b>Mois</b>", "<b>CA</b>"], ["Nord", "730", "", "Jan", "100"], ["Sud", "670", "", "Fév", "120"], ["Est", "350", "", "Mar", "115"], ["", "", "", "Avr", "140"], ["", "", "", "Mai", "150"], ["", "", "", "Juin", "170"]] },
+    steps: [
+      { s: "Pour faire un graphique, on sélectionne les données, titres compris, puis onglet Insert, Charts.", a: [["sel", "A1:B4"], ["cur", ".xv-tabs [data-t=\"Insert\"]"], ["click"], ["tab", "Insert"], ["press", ".xv-b[data-b=\"Charts\"]"], ["menu", ".xv-b[data-b=\"Charts\"]", ["Column", "Bar", "Line", "Pie", "Histogram", "Pareto"]], ["pick", "Column"], ["hide"]] },
+      { s: `${B("Column")}, ou Bar à l’horizontale : pour ${B("comparer des catégories")}. Ici, les ventes par région.`, a: [["chart", Object.assign({ type: "col", title: "Ventes par région", step: 200, max: 800 }, REG)]] },
+      { s: `${B("Pie")}, le camembert : la ${B("part de chaque élément dans un total")}. Une seule série de données. On change avec Change Chart Type.`, a: [["chart", Object.assign({ type: "pie", title: "Part des ventes" }, REG)]] },
+      { s: `${B("Line")} : une ${B("évolution dans le temps")}, ici le chiffre d’affaires par mois.`, a: [["chart", null], ["sel", "D1:E7"], ["chart", { type: "line", title: "CA par mois", labels: ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin"], values: [100, 120, 115, 140, 150, 170], max: 200, step: 50 }]] },
+      { s: `On peut ajouter une ${B("Trendline")}, une courbe de tendance : Excel affiche son équation et le R², qui mesure si les points suivent bien la droite.`, a: [["chart", { type: "line", title: "CA par mois", labels: ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin"], values: [100, 120, 115, 140, 150, 170], max: 200, step: 50, trend: 1 }]] },
+      { s: `${B("Histogram")} : la ${B("distribution")} d’une liste, par exemple les notes. Dans Format Axis, Bin width règle la largeur des classes.`, a: [["chart", { type: "hist", title: "Notes (classes de 3 points)", labels: ["[6 ; 9]", "]9 ; 12]", "]12 ; 15]", "]15 ; 18]"], values: [3, 3, 3, 1], max: 4, step: 1 }], ["note", "Format Axis ▸ <b>Bin width</b> = 3", ".xv-chart", "l"]] },
+      { s: `${B("Pareto")} : des barres triées de la plus grande à la plus petite, avec une courbe du ${B("pourcentage cumulé")}.`, a: [["note", null], ["sel", "A1:B4"], ["chart", Object.assign({ type: "col", title: "Pareto des ventes", step: 200, max: 1750, cum: 1 }, REG)]] }
+    ] });
+
+  /* ---- Block 5 : import .csv ---- */
+  const CSVTXT = (acc) => `<div class="xv-mono">${acc ? "Région" : "RÃ©gion"}  Produit  Montant\nNord    Stylos   120\nSud     Cahiers  340\nNord    Cahiers  200\nEst     Stylos    90</div>`;
+  add({ id: "csv", t: "Importer un .csv", sub: "Data ▸ From Text/CSV, puis enregistrer en .xlsx", d: "Appuie sur Lecture : importer un fichier texte et le garder en classeur Excel.",
+    sheet: { cols: { A: 80, B: 90, C: 80 } },
+    steps: [
+      { s: "Un fichier .csv ou .txt contient des données en texte, séparées par des virgules, des points-virgules ou des tabulations.", a: [["dlg", { t: "ventes.csv - Bloc-notes", w: 300, x: 210, y: 140, b: [], f: [{ t: "msg", l: "<div class=\"xv-mono\">Région;Produit;Montant\nNord;Stylos;120\nSud;Cahiers;340\nNord;Cahiers;200\nEst;Stylos;90</div>" }] }]] },
+      { s: `Pour l’importer : onglet ${B("Data")}, From Text/CSV, puis on choisit le fichier.`, a: [["dlg", null], ["cur", ".xv-tabs [data-t=\"Data\"]"], ["click"], ["tab", "Data"], ["press", ".xv-b[data-b=\"From Text/CSV\"]"],
+        ["dlg", { t: "Import Data", w: 300, x: 210, y: 130, b: ["Import", "Cancel"], f: [{ t: "list", l: "Téléchargements", v: ["budget.xlsx", "ventes.csv", "notes.txt"], h: 64 }] }], ["listsel", 0, 1], ["btn", "Import"]] },
+      { s: `Excel montre un aperçu. ${B("File Origin")}, c’est l’encodage : si les accents s’affichent mal, on choisit 65001, Unicode UTF-8.`, a: [["dlg", { t: "ventes.csv", w: 420, x: 150, y: 124, b: ["Load", "Transform Data", "Cancel"], f: [{ l: "File Origin", v: "1252: Western European", lw: 128 }, { l: "Delimiter", v: "Semicolon", lw: 128 }, { l: "Data Type Detection", v: "Based on first 200 rows", lw: 128 }, { t: "msg", l: CSVTXT(0) }] }], ["wait", 900], ["fill", 0, "65001: Unicode (UTF-8)"], ["dlgmsg", 3, CSVTXT(1)]] },
+      { s: `${B("Delimiter")} : le séparateur des colonnes. Ici le point-virgule, Semicolon. Excel devine aussi le type de chaque colonne.`, a: [["fill", 1, "Semicolon"]] },
+      { s: `${B("Load")} place les données dans une feuille. ${B("Transform Data")} ouvre d’abord Power Query, pour les nettoyer.`, a: [["btn", "Load"], ["dlg", null], ["cells", { A1: "<b>Région</b>", B1: "<b>Produit</b>", C1: "<b>Montant</b>", A2: "Nord", B2: "Stylos", C2: "120", A3: "Sud", B3: "Cahiers", C3: "340", A4: "Nord", B4: "Cahiers", C4: "200", A5: "Est", B5: "Stylos", C5: "90" }, 45], ["sel", "A1:C5"]] },
+      { s: `Dernière étape : File, Save As, et on choisit ${B("Excel Workbook, .xlsx")}. En restant en .csv, on perd les formules, la mise en forme et les autres feuilles.`, a: [["dlg", { t: "Save As", w: 380, x: 300, y: 150, b: ["Save", "Cancel"], f: [{ l: "File name:", v: "ventes", lw: 92 }, { l: "Save as type:", v: "CSV UTF-8 (Comma delimited) (*.csv)", lw: 92 }] }], ["wait", 500], ["fill", 1, "Excel Workbook (*.xlsx)"], ["btn", "Save"], ["dlg", null], ["file", "ventes.xlsx"]] }
+    ] });
+
+  const BY_FICHE = { xl1: ["xlookup"], xl2: ["if", "pivot"], xl3: ["dollar", "countif", "sumifs", "sumproduct", "ifand", "nested"], xl4: ["frequency", "quartile", "chart"], xl5: ["goalseek", "solver", "csv"] };
   window.XLV = { place, VIDEOS, BY_FICHE };
 })();
