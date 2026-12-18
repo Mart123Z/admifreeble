@@ -3,7 +3,7 @@
      chapitres eux-mêmes, donc toujours à jour), complétées à 50.
    - Mock exams 2 et 3 : 50 questions écrites pour l'examen.
    Mode examen : 2 h, cases à cocher partout, rien n'indique combien de réponses sont justes,
-   correction seulement à la fin. Une question compte si TOUTES les bonnes réponses, et elles seules, sont cochées.
+   correction à la fin, ou après chaque question si l'élève active l'interrupteur (préférence « instant »). Une question compte si TOUTES les bonnes réponses, et elles seules, sont cochées.
    L'examen en cours est gardé (clé « run ») : on peut fermer la page et revenir, le chrono continue.
    Écrire une question : Q(chapitre, énoncé, scripts ou 0, [options, * devant les justes], explication). */
 (function () {
@@ -197,6 +197,12 @@
 .sx-o{list-style:none;margin:0;padding:0;display:grid;gap:5px}.sx-o li{border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:15px;display:flex;gap:10px;justify-content:space-between;align-items:baseline}
 .sx-o li.g{border-color:#3E9A6A;background:color-mix(in srgb,#3E9A6A 12%,transparent)}.sx-o li.w{border-color:#C9483F;background:color-mix(in srgb,#C9483F 11%,transparent)}.sx-o em{font-style:normal;font-size:12.5px;color:var(--muted);flex:none}
 .sx-r .ex{margin:9px 0 0;font-size:15px;color:var(--muted)}
+.sx-sw{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;background:none;border:0;padding:6px 0;margin:10px 0 0;color:var(--ink);font:inherit;font-size:15.5px;font-weight:500;text-align:left;cursor:pointer}
+.sx-sw i{flex:none;width:44px;height:26px;border-radius:99px;background:var(--muted);position:relative;transition:background .2s}.sx-sw i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sx-sw[aria-checked=true] i{background:var(--accent)}.sx-sw[aria-checked=true] i:after{transform:translateX(18px)}.sx-sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.sx .sx-top+.sx-sw{margin:-4px 0 12px;font-size:14px}
+.sx-grid .ok{background:color-mix(in srgb,#3E9A6A 18%,transparent);border-color:#3E9A6A;color:var(--ink)}.sx-grid .ko{background:color-mix(in srgb,#C9483F 16%,transparent);border-color:#C9483F;color:var(--ink)}
+.sx-fb{border-radius:10px;border:1px solid #C9483F;background:color-mix(in srgb,#C9483F 9%,transparent);padding:12px 14px;margin-top:14px;font-size:15.5px}.sx-fb.ok{border-color:#3E9A6A;background:color-mix(in srgb,#3E9A6A 10%,transparent)}.sx-fb p{margin:4px 0 0}
 @media(max-width:520px){.sx-ch div{grid-template-columns:minmax(0,130px) minmax(0,1fr) 40px;font-size:13.5px}.sx-nav .btn{flex:1 1 40%}.sx-nav .sp{display:none}}`;
 
   function render(p, { shuffle, store }) {
@@ -204,6 +210,11 @@
     p.innerHTML = '<div class="sx-zone"></div>';
     const Z = p.firstChild; let R = null, qs = null, tick = null;
     const save = () => store.set("run", R);
+    /* R.v = questions déjà corrigées (verrouillées) quand « Show the answer after each question » est activé */
+    const inst = () => store.get("instant", false) === true;
+    const sw = () => `<button type="button" class="sx-sw" role="switch" aria-checked="${inst()}"><i></i><span>Show the answer after each question</span></button>`;
+    const bindSw = fn => { Z.querySelector(".sx-sw").onclick = e => { store.set("instant", !inst()); e.currentTarget.setAttribute("aria-checked", inst()); fn && fn(); }; };
+    const opts = (q, s, ord) => `<ul class="sx-o">${ord.map(k => { const g = q.a.includes(k), m = s.includes(k); return `<li class="${g ? "g" : m ? "w" : ""}"><span>${q.o[k]}</span><em>${g ? (m ? "Correct, ticked" : "Correct, not ticked") : m ? "Wrong, ticked" : ""}</em></li>`; }).join("")}</ul>`;
     const left = () => Math.max(0, Math.round((R.end - Date.now()) / 1000));
     const clock = s => Math.floor(s / 3600) + ":" + String(Math.floor(s / 60) % 60).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
     const dur = s => s >= 3600 ? Math.floor(s / 3600) + " h " + String(Math.floor(s / 60) % 60).padStart(2, "0") + " min" : Math.max(1, Math.round(s / 60)) + " min";
@@ -213,8 +224,9 @@
     function home() {
       clearInterval(tick); R = store.get("run", null); if (R && (!EX[R.x] || EX[R.x].q().length !== R.o.length)) R = null;
       if (R && left() === 0) { qs = EX[R.x].q(); return finish(true); }
-      Z.innerHTML = `<ul class="sx-rules"><li><b>${NBQ} questions in 2 hours.</b> The clock keeps running if you close the page, and your answers are kept.</li><li>A question can have <b>one or several correct answers</b>. Nothing tells you which case it is.</li><li>You get the point only if you tick all the correct answers and no wrong one.</li><li>The answers are shown at the end.</li></ul>
+      Z.innerHTML = `<ul class="sx-rules"><li><b>${NBQ} questions in 2 hours.</b> The clock keeps running if you close the page, and your answers are kept.</li><li>A question can have <b>one or several correct answers</b>. Nothing tells you which case it is.</li><li>You get the point only if you tick all the correct answers and no wrong one.</li><li>The answers are shown at the end, or after each question if you turn this on:</li></ul>${sw()}
 <div class="sx-list">${EX.map((x, i) => { const b = store.get(x.key, null), on = R && R.x === i; return `<div class="sx-card"><b>${x.name}</b><p>${x.desc}</p><small>${on ? "In progress: " + R.s.filter(s => s.length).length + " / " + NBQ + " answered" : b === null ? "Not done yet" : "Best score: " + b + " / " + NBQ}</small><button type="button" class="btn${!R || on ? " pri" : ""}" data-x="${i}">${on ? "Continue" : "Start"}</button></div>`; }).join("")}</div><div class="sx-msg"></div>`;
+      bindSw();
       Z.querySelectorAll("[data-x]").forEach(b => b.onclick = () => {
         const x = +b.dataset.x; if (R && R.x === x) { qs = EX[x].q(); return run(); }
         if (R) return ask(Z.querySelector(".sx-msg"), `${EX[R.x].name} is in progress. Starting ${EX[x].name} erases its answers.`, "Start " + EX[x].name, () => begin(x));
@@ -224,7 +236,7 @@
     function ask(box, text, yes, fn) { box.innerHTML = `<div class="sx-ask" role="alert"><p>${text}</p><div class="sx-nav" style="margin:0"><button type="button" class="btn pri" data-y>${yes}</button><button type="button" class="btn" data-n>Cancel</button></div></div>`; box.querySelector("[data-y]").onclick = fn; box.querySelector("[data-n]").onclick = () => { box.innerHTML = ""; }; box.querySelector("[data-y]").focus(); }
     function begin(x) {
       qs = EX[x].q(); const last = t => /^None of the above/.test(t);
-      R = { x, i: 0, end: Date.now() + MIN * 60000, o: shuffle(qs.map((_, k) => k)), p: qs.map(q => { const k = shuffle(q.o.map((_, j) => j)); return k.filter(j => !last(q.o[j])).concat(k.filter(j => last(q.o[j]))); }), s: qs.map(() => []), f: [] };
+      R = { x, i: 0, end: Date.now() + MIN * 60000, o: shuffle(qs.map((_, k) => k)), p: qs.map(q => { const k = shuffle(q.o.map((_, j) => j)); return k.filter(j => !last(q.o[j])).concat(k.filter(j => last(q.o[j]))); }), s: qs.map(() => []), f: [], v: [] };
       save(); run();
     }
     function run() {
@@ -233,14 +245,16 @@
     }
     /* R.o = ordre des questions ; R.p[q] = ordre des options ; R.s[q] = options cochées (numéros d'origine) */
     function draw() {
-      const n = R.o[R.i], q = qs[n], sel = R.s[n], fl = R.f.includes(n), s = left();
-      Z.innerHTML = `<div class="sx"><div class="sx-top"><span>${EX[R.x].name} · question ${R.i + 1} / ${qs.length}</span><span class="sx-time${s < 600 ? " low" : ""}" role="timer" aria-label="Time left">${clock(s)}</span></div>
-<div class="q-text">${q.q}</div><div class="opts">${R.p[n].map((k, j) => `<button type="button" class="opt${sel.includes(k) ? " sel" : ""}" role="checkbox" aria-checked="${sel.includes(k)}" data-k="${k}"><span class="l">${"ABCDE"[j]}</span><span>${q.o[k]}</span></button>`).join("")}</div>
-<div class="sx-nav"><button type="button" class="btn" data-go="-1"${R.i ? "" : " disabled"}>← Back</button><button type="button" class="btn" data-f aria-pressed="${fl}">${fl ? "Unmark" : "Mark for later"}</button><span class="sp"></span>${R.i + 1 < qs.length ? '<button type="button" class="btn pri" data-go="1">Next →</button>' : '<button type="button" class="btn pri" data-end>Finish the exam</button>'}</div>
-<div class="sx-grid" role="group" aria-label="Questions">${R.o.map((m, j) => `<button type="button" data-j="${j}" class="${R.s[m].length ? "an" : ""}${j === R.i ? " cu" : ""}${R.f.includes(m) ? " fl" : ""}" aria-label="Question ${j + 1}${R.s[m].length ? ", answered" : ""}${R.f.includes(m) ? ", marked" : ""}">${j + 1}</button>`).join("")}</div>
-<p class="sx-key">Filled: answered. Dot: marked for later.</p>${R.i + 1 < qs.length ? '<div class="sx-nav"><button type="button" class="btn" data-end>Finish the exam</button></div>' : ""}<div class="sx-msg"></div></div>`;
+      R.v = R.v || []; const n = R.o[R.i], q = qs[n], sel = R.s[n], done = R.v.includes(n), right = good(q, sel), fl = R.f.includes(n), s = left();
+      Z.innerHTML = `<div class="sx"><div class="sx-top"><span>${EX[R.x].name} · question ${R.i + 1} / ${qs.length}</span><span class="sx-time${s < 600 ? " low" : ""}" role="timer" aria-label="Time left">${clock(s)}</span></div>${sw()}
+<div class="q-text">${q.q}</div>${done ? opts(q, sel, R.p[n]) + `<div class="sx-fb${right ? " ok" : ""}" role="status" tabindex="-1"><b>${right ? "Correct" : "Not correct"}</b>${q.e ? `<p>${q.e}</p>` : ""}</div>` : `<div class="opts">${R.p[n].map((k, j) => `<button type="button" class="opt${sel.includes(k) ? " sel" : ""}" role="checkbox" aria-checked="${sel.includes(k)}" data-k="${k}"><span class="l">${"ABCDE"[j]}</span><span>${q.o[k]}</span></button>`).join("")}</div>${inst() ? `<div class="sx-nav"><button type="button" class="btn pri" data-c${sel.length ? "" : " disabled"}>Check my answer</button></div>` : ""}`}
+<div class="sx-nav"><button type="button" class="btn" data-go="-1"${R.i ? "" : " disabled"}>← Back</button><button type="button" class="btn" data-f aria-pressed="${fl}">${fl ? "Unmark" : "Mark for later"}</button><span class="sp"></span>${R.i + 1 < qs.length ? `<button type="button" class="btn${inst() && !done ? "" : " pri"}" data-go="1">Next →</button>` : '<button type="button" class="btn pri" data-end>Finish the exam</button>'}</div>
+<div class="sx-grid" role="group" aria-label="Questions">${R.o.map((m, j) => `<button type="button" data-j="${j}" class="${R.v.includes(m) ? (good(qs[m], R.s[m]) ? "ok" : "ko") : R.s[m].length ? "an" : ""}${j === R.i ? " cu" : ""}${R.f.includes(m) ? " fl" : ""}" aria-label="Question ${j + 1}${R.s[m].length ? ", answered" : ""}${R.f.includes(m) ? ", marked" : ""}">${j + 1}</button>`).join("")}</div>
+<p class="sx-key">Filled: answered. Dot: marked for later.${R.v.length ? " Green: correct. Red: not correct." : ""}</p>${R.i + 1 < qs.length ? '<div class="sx-nav"><button type="button" class="btn" data-end>Finish the exam</button></div>' : ""}<div class="sx-msg"></div></div>`;
+      bindSw(draw);
+      const ck = Z.querySelector("[data-c]"); if (ck) ck.onclick = () => { R.v.push(n); save(); draw(); const fb = Z.querySelector(".sx-fb"); fb.focus({ preventScroll: true }); fb.scrollIntoView({ block: "nearest" }); };
       const to = j => { R.i = j; save(); draw(); top(); };
-      Z.querySelectorAll(".opt").forEach(b => b.onclick = () => { const k = +b.dataset.k, h = sel.indexOf(k); h < 0 ? sel.push(k) : sel.splice(h, 1); b.classList.toggle("sel", h < 0); b.setAttribute("aria-checked", h < 0); Z.querySelector(".sx-grid .cu").classList.toggle("an", sel.length > 0); save(); });
+      Z.querySelectorAll(".opt").forEach(b => b.onclick = () => { const k = +b.dataset.k, h = sel.indexOf(k); h < 0 ? sel.push(k) : sel.splice(h, 1); b.classList.toggle("sel", h < 0); b.setAttribute("aria-checked", h < 0); Z.querySelector(".sx-grid .cu").classList.toggle("an", sel.length > 0); if (ck) ck.disabled = !sel.length; save(); });
       Z.querySelectorAll("[data-go]").forEach(b => b.onclick = () => to(R.i + +b.dataset.go));
       Z.querySelectorAll("[data-j]").forEach(b => b.onclick = () => to(+b.dataset.j));
       Z.querySelector("[data-f]").onclick = () => { fl ? R.f.splice(R.f.indexOf(n), 1) : R.f.push(n); save(); draw(); };
@@ -253,7 +267,7 @@
       const D = R; R = null;
       const show = all => D.o.map((n, j) => {
         if (!all && ok[j]) return ""; const q = qs[n], s = D.s[n];
-        return `<div class="sx-r"><div class="hd">Question ${j + 1} · ${CHN[q.ch]} · <b class="${ok[j] ? "ok" : "ko"}">${ok[j] ? "Correct" : s.length ? "Not correct" : "No answer"}</b></div><div class="q-text">${q.q}</div><ul class="sx-o">${D.p[n].map(k => { const g = q.a.includes(k), m = s.includes(k); return `<li class="${g ? "g" : m ? "w" : ""}"><span>${q.o[k]}</span><em>${g ? (m ? "Correct, ticked" : "Correct, not ticked") : m ? "Wrong, ticked" : ""}</em></li>`; }).join("")}</ul>${q.e ? `<p class="ex">${q.e}</p>` : ""}</div>`;
+        return `<div class="sx-r"><div class="hd">Question ${j + 1} · ${CHN[q.ch]} · <b class="${ok[j] ? "ok" : "ko"}">${ok[j] ? "Correct" : s.length ? "Not correct" : "No answer"}</b></div><div class="q-text">${q.q}</div>${opts(q, s, D.p[n])}${q.e ? `<p class="ex">${q.e}</p>` : ""}</div>`;
       }).join("") || "<p>Every answer is correct.</p>";
       Z.innerHTML = `<div class="sx"><div class="sx-top"><span>${X.name} · result</span></div><div class="sx-big">${score} / ${qs.length}</div><p>${(score / qs.length * 20).toFixed(1)} / 20 · ${late ? "time is up" : "done in " + dur(used)}</p>
 <div class="sx-ch">${by.map(c => `<div><span>${c.name}</span><i><u style="width:${c.g / c.t * 100}%"></u></i><span>${c.g} / ${c.t}</span></div>`).join("")}</div>
