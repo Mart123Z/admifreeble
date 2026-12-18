@@ -81,7 +81,7 @@
     [/Ctrl/g, "Contrôle"], [/Shift/g, "Chifte"], [/Alt\+F5/g, "Alte F5"], [/ \+ /g, " plus "], [/\+/g, " "], [/×/g, " fois "], [/≤/g, " inférieur ou égal à "], [/≥/g, " supérieur ou égal à "],
     [/>=/g, " supérieur ou égal à "], [/<=/g, " inférieur ou égal à "], [/>/g, " supérieur à "], [/</g, " inférieur à "], [/…/g, "."], [/[«»"]/g, ""]
   ];
-  const sayText = s => PH.reduce((t, [re, rep]) => t.replace(re, rep), String(s).replace(/<[^>]+>/g, ""));
+  const sayText = (s, ph) => (ph || PH).reduce((t, [re, rep]) => t.replace(re, rep), String(s).replace(/<[^>]+>/g, ""));
   const est = s => Math.max(1400, String(s).replace(/<[^>]+>/g, "").length * 66);   // durée lue sans voix (ms)
 
   /* ---------- CSS ---------- */
@@ -570,7 +570,7 @@
 <div class="xlv-prog">${v.steps.map((s, i) => `<i data-i="${i}" title="Étape ${i + 1}"></i>`).join("")}</div><span class="xlv-num"></span><button type="button" data-a="snd"></button><select data-a="voice" aria-label="Voix" hidden></select></div>
 <p class="xlv-hint" hidden></p>`;
     const wrap = box.querySelector(".xlv-wrap"), cap = box.querySelector(".xlv-cap"), q = s => box.querySelector(s);
-    const S = Stage(wrap); let idx = 0, playing = false, muted = pref.get("mute", false) || !synth;
+    const S = (v.Stage || Stage)(wrap); let idx = 0, playing = false, muted = pref.get("mute", false) || !synth;
     const fit = () => { const k = wrap.clientWidth / SW; S.root.style.transform = `scale(${k})`; wrap.style.height = (SH * k) + "px"; };
     fit(); const ro = window.ResizeObserver ? new ResizeObserver(fit) : null; ro && ro.observe(wrap);
 
@@ -601,7 +601,7 @@
       const tk = S.token;
       return new Promise((res, rej) => {
         let done = false; const end = () => { if (done) return; done = true; clearTimeout(t); tk === S.token ? res() : rej(S.ABORT); };
-        const u = new SpeechSynthesisUtterance(sayText(text)); const vo = pickVoice(); if (vo) u.voice = vo;
+        const u = new SpeechSynthesisUtterance(sayText(text, v.PH)); const vo = pickVoice(); if (vo) u.voice = vo;
         u.lang = vo ? vo.lang : "fr-FR"; u.rate = 1.02; u.onend = end; u.onerror = end;
         const t = setTimeout(end, ms * 2.4 + 4000);   // sécurité si la fin n'est jamais signalée
         synth.speak(u);
@@ -651,7 +651,7 @@
     const ids = D && BY_FICHE[D.id]; if (!ids || !container) return;
     injectCSS(); stopActive();
     const list = ids.map(id => VIDEOS[id]).filter(Boolean);
-    const det = document.createElement("details"); det.className = "xlv";
+    const det = document.createElement("details"); det.className = "xlv" + (list[0] && list[0].skin ? " " + list[0].skin : "");
     det.innerHTML = `<summary><span class="xlv-ic">${ICO.play}</span>Vidéos explicatives<small>${list.length} vidéo${list.length > 1 ? "s" : ""}</small><span class="xlv-ch">▾</span></summary>
 <div class="xlv-body"><div class="xlv-list">${list.map(v => `<button type="button" class="xlv-it" data-v="${v.id}"><span class="xlv-pl">${ICO.play}</span><span><b>${v.t}</b><span class="d">${v.sub}</span><span class="t">≈ ${totalSec(v)} s</span></span></button>`).join("")}</div><div class="xlv-player" hidden></div></div>`;
     const bar = container.querySelector(":scope > .toolbar");
@@ -1130,5 +1130,5 @@
     xl4: ["minmax", "maxifs", "frequency", "median", "quartile", "variance", "correl", "chart"],
     xl5: ["goalseek", "solver", "csv"]
   };
-  window.XLV = { place, VIDEOS, BY_FICHE };
+  window.XLV = { place, VIDEOS, BY_FICHE };   // scratch-videos.js y ajoute ses vidéos (v.Stage, v.PH, v.skin)
 })();

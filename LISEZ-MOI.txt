@@ -26,6 +26,8 @@ Contenu du dossier
   xl-videos.js          vidéos explicatives du cours Excel : menu dépliant « Vidéos explicatives » en haut de la
                         Fiche et de la Synthèse de chaque Block. Animations d'un Excel simplifié + voix de synthèse
                         de l'appareil (français) + sous-titres. Scénarios et liste par Block en bas du fichier.
+  scratch-videos.js     vidéos explicatives du cours Computing Logic (Scratch), une par chapitre. Même lecteur que
+                        xl-videos.js (à charger avant) ; éditeur à blocs original qui exécute vraiment les scripts.
 
 Deux services gratuits, sans carte bancaire :
   - Firebase (Google) : comptes + sauvegarde (offre « Spark » gratuite)
