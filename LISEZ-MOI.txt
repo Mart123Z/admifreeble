@@ -121,4 +121,7 @@ SEMESTRES (S1 à S5)
     (barre latérale, menu mobile et accueil). Le choix est mémorisé.
   - Un cours sans champ « sem » compte pour S1. Pour un cours de S2 : ajoute "sem": 2 dans son
     M.courses.push({...}). Le bouton S2 se dégrise tout seul dès qu'un cours y est rattaché.
+  - S2 : les matières sont listées (décembre 2026), chapitres à venir. Pour remplir une matière, ajoute ses
+    chapitres dans son « chapters » (index.html, « Semestre 2 ») sans changer son id.
+    Une nouvelle couleur de matière se déclare aussi dans tools/ de Scrollib et de SAiM.
   - Le lien « Calculer ma moyenne » ouvre https://mart123z.github.io/moyennes-ieseg/
