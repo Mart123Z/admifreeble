@@ -124,4 +124,6 @@ SEMESTRES (S1 à S5)
   - S2 : les matières sont listées (décembre 2026), chapitres à venir. Pour remplir une matière, ajoute ses
     chapitres dans son « chapters » (index.html, « Semestre 2 ») sans changer son id.
     Une nouvelle couleur de matière se déclare aussi dans tools/ de Scrollib et de SAiM.
+  - Advanced Excel (S2) affiche aussi les Blocks 1 à 5 du S1 (« linked »: "excel") : mêmes pages, même progression.
+    Ajouter les Blocks 6 et suivants dans son « chapters ».
   - Le lien « Calculer ma moyenne » ouvre https://mart123z.github.io/moyennes-ieseg/
