@@ -77,6 +77,7 @@
   const scr = () => document.documentElement.dataset.course === "scratch" && /^#scratch-/.test(location.hash);
   const on = () => scr() || (document.documentElement.dataset.course === "business" && /^#business-/.test(location.hash)) ||
     (document.documentElement.dataset.course === "projman" && /^#projman-/.test(location.hash)) ||
+    (document.documentElement.dataset.course === "algo" && /^#algo-/.test(location.hash)) ||
     (document.documentElement.dataset.course === "efb" && /^#efb(ii)?-/.test(location.hash)) ||
     (document.documentElement.dataset.course === "global" && /^#global-/.test(location.hash) && !!window.GHB && GHB.cur() === "en");
   let obs = null, busy = false;
