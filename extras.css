@@ -734,3 +734,18 @@ html.wb-lock,html.wb-lock body{overflow:hidden;overscroll-behavior:none}
 .ev-chs a b{color:var(--cc);font-weight:700}
 .ev-chs a:hover{border-color:var(--cc)}
 @media (max-width:640px){.tg{min-width:calc(44px + var(--n) * 92px)}.tg-head,.tg-all{grid-template-columns:44px repeat(var(--n),minmax(0,1fr))}.tg-body{grid-template-columns:44px minmax(0,1fr)}.tg.one{min-width:0}}
+
+/* Étiquette « Attention » : supports de cours manquants ou incomplets */
+.warn-t{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid currentColor;background:#FFF3D6;color:#7A4B00;font-size:11px;font-weight:600;line-height:1.35;white-space:nowrap}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .warn-t{background:#33270B;color:#F2C766}}
+:root[data-theme="dark"] .warn-t{background:#33270B;color:#F2C766}
+.chlist .ch-miss{display:block;padding-left:37px}
+.chlist .ch-miss .gi-in{width:100%;box-sizing:border-box;display:grid;grid-template-columns:96px minmax(0,1fr) 200px;gap:4px 14px;align-items:center;padding:9px 12px}
+.chlist .ch-miss .ti{color:var(--muted)}
+.chlist .ch-w{display:grid;gap:3px;justify-items:start}
+.chlist .ch-w small{font-size:11.5px;color:var(--muted);line-height:1.35}
+.side ol .ch-miss .gi-in{display:flex;gap:8px;align-items:baseline;padding:6px 10px 6px 34px;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.side ol .ch-miss .n{font-family:var(--f-mono);font-size:11.5px;min-width:20px}
+.side .warn-t{font-size:10px;padding:1px 6px}
+.warn-b{margin:18px 0}
+@media (max-width:640px){.chlist .ch-miss{padding-left:26px}.chlist .ch-miss .gi-in{grid-template-columns:1fr}}
