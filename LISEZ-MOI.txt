@@ -34,6 +34,8 @@ Contenu du dossier
   py-lab.js             mini-interpréteur Python (onglet « Python lab » : exécution pas à pas). À charger AVANT algo.js.
   algo.js               Algorithmic Thinking (S2) : Units 1 à 9, séances d'entraînement, examens blancs. Les sorties affichées
                         sont calculées par py-lab.js.
+  quantfin.js           Quantitative Methods (S2) : 10 chapitres, « Exam toolkit », examens blancs et 9 calculateurs (distribution, Bayes,
+                        binomiale, loi conjointe, intégrales, densités, valeur temporelle de l'argent, emprunts).
   scratch-exams.js      les 3 examens blancs de Computing Logic (Scratch) : 50 questions, 2 h, correction à la fin ou après chaque question.
                         L'examen 1 reprend les quiz des chapitres ; questions des examens 2 et 3 dans ce fichier.
   scratch-videos.js     vidéos explicatives du cours Computing Logic (Scratch), une par chapitre. Même lecteur que
