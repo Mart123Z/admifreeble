@@ -292,7 +292,7 @@
     function setTab(name) {
       S.tab = name;
       $(".xv-tabs").innerHTML = (TABS.includes(name) ? TABS : TABS.concat(name)).map(t => `<span data-t="${t}" class="${t === name ? "on" : ""}">${t}</span>`).join("");
-      const items = RIB[name] || RIB.Home;
+      const items = (S.rib && S.rib[name]) || RIB[name] || RIB.Home;   // v.rib : ruban propre à une vidéo
       $(".xv-rib").innerHTML = items.map(b => b === "|" ? `<div class="xv-sep"></div>` : `<div class="xv-b" data-b="${esc(b)}"><i>${ICON[b] || "▪"}</i>${esc(b)}</div>`).join("");
     }
     function colorize(txt, toks) {
@@ -318,7 +318,7 @@
       const sh0 = v.sheet || {}; S.rows = sh0.view || Array.from({ length: NROWS }, (_, i) => i + 1);
       ov.innerHTML = ""; root.querySelectorAll(".xv-dlg,.xv-menu,.xv-pp,.xv-chip,.xv-note,.xv-key,.xv-arw,.xv-chart,.xv-sh").forEach(e => e.remove());
       root.querySelector(".xv-title").textContent = (v.file || "Classeur1") + " - Excel";
-      buildGrid(v.sheet || {}); setTab(v.tab || "Home");
+      S.rib = v.rib; buildGrid(v.sheet || {}); setTab(v.tab || "Home");
       const sh = v.sheet || {};
       (sh.rows || []).forEach((row, i) => row.forEach((val, j) => { if (val !== "" && val != null) setCell(colL(j + 1) + (i + (sh.first || 1)), (sh.hdr && i === 0) ? `<b>${val}</b>` : val); }));
       Object.entries(sh.cells || {}).forEach(([k, val]) => setCell(k, val));
@@ -541,6 +541,10 @@
       }
     } else {
       V.forEach((v, i) => { const hh = v / max * ch; out += `<rect class="bar" style="animation-delay:${i * .08}s" x="${pl + bw * i + gap / 2}" y="${pt + ch - hh}" width="${bw - gap}" height="${hh}" fill="${XC[0]}"/>`; });
+      if (c.err) c.err.forEach((e, i) => {   // barres d'erreur : marge ± e
+        const x = pl + bw * i + bw / 2, y1 = pt + ch - (V[i] + e) / max * ch, y2 = pt + ch - (V[i] - e) / max * ch;
+        out += `<path class="sl" style="animation-delay:.6s" d="M${x} ${y1}V${y2}M${x - 7} ${y1}h14M${x - 7} ${y2}h14" stroke="#262626" stroke-width="1.8" fill="none"/>`;
+      });
       if (c.cum) {
         const tot = V.reduce((a, b) => a + b, 0); let acc = 0; const pts = V.map((v, i) => { acc += v; return [pl + bw * i + bw / 2, pt + ch - acc / tot * ch, acc / tot]; });
         out += `<polyline class="sl" style="animation-delay:.5s" points="${pts.map(p => p[0] + "," + p[1]).join(" ")}" fill="none" stroke="${XC[1]}" stroke-width="2.5"/>`;
@@ -1130,5 +1134,5 @@
     xl4: ["minmax", "maxifs", "frequency", "median", "quartile", "variance", "correl", "chart"],
     xl5: ["goalseek", "solver", "csv"]
   };
-  window.XLV = { place, VIDEOS, BY_FICHE };   // scratch-videos.js y ajoute ses vidéos (v.Stage, v.PH, v.skin)
+  window.XLV = { place, VIDEOS, BY_FICHE, PH };   // scratch-videos.js y ajoute ses vidéos (v.Stage, v.PH, v.skin)
 })();
