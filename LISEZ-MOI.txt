@@ -138,4 +138,6 @@ SEMESTRES (S1 à S5)
     Ajouter les Blocks 6 et suivants dans son « chapters ».
   - Étiquette « ⚠ Attention » : champ « warn » sur un chapitre incomplet, liste « missing » sur un cours pour les parties
     du syllabus sans support (ex. English for Business S2). Les retirer quand le contenu est ajouté.
+    Le cours entier porte aussi une étiquette (accueil et barre latérale), calculée toute seule : cours sans chapitre,
+    « warn », « missing » ou élément « soon ». Rien à régler, elle disparaît quand tout est complété.
   - Le lien « Calculer ma moyenne » ouvre https://mart123z.github.io/moyennes-ieseg/
