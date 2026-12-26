@@ -385,7 +385,7 @@ Q('r = −0.8. R²?',['−0.64','0.36','0.64','0.8'],2,'',.64),Q('V(e) = 20, V(Y
 MK('stats-xl','Excel','Excel for statistics',()=>({id:'stx',
 sections:[
 {id:'exp',title:'What to practise',html:`
-<p>Practise pivot tables with the “bank” file <b>by Session 7</b>. You must be able to:</p>
+<p>Practise pivot tables with the “bank” file. You must be able to:</p>
 <ol><li>calculate the frequencies of one variable and draw its graph (categorical, discrete, continuous with intervals);</li><li>create a cross table with percentages by line or column;</li><li>create a table of conditional means, for example an average per group.</li></ol>`},
 {id:'piv',title:'Pivot tables',html:`
 <p>Click in the data, then <b>Insert &gt; PivotTable</b>. Drag the fields into the areas.</p>
