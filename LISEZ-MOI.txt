@@ -43,6 +43,10 @@ Contenu du dossier
                         boîte à moustaches, rendements, Simpson, échantillonnage, marge d'erreur). À charger après quantfin.js.
   respjur.js            Responsabilité juridique (S2, en français) : 11 chapitres, « Boîte à outils », examens blancs et 11 outils (arbres de
                         décision, qualification à cocher, simulateur d'exonération). Fiches A4 (ESS) en bas du fichier.
+  carte.js / carte.css  cartes mentales zoomables des cours du S2 (page #carte-<id du cours>), avec les outils de schémas.
+  cartes/               une carte par cours (cartes/<id>.js), chargée seulement à l'ouverture. Pour en ajouter une : créer le
+                        fichier, ajouter l'id dans FILES (carte.js) et augmenter carte.js?v= dans index.html. Une branche par
+                        chapitre, sans notation ni déroulement du cours.
   scratch-exams.js      les 3 examens blancs de Computing Logic (Scratch) : 50 questions, 2 h, correction à la fin ou après chaque question.
                         L'examen 1 reprend les quiz des chapitres ; questions des examens 2 et 3 dans ce fichier.
   scratch-videos.js     vidéos explicatives du cours Computing Logic (Scratch), une par chapitre. Même lecteur que
