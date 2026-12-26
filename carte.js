@@ -9,7 +9,8 @@
     quantfin: 1,
     algo: 1,
     efbii: 1,
-    excelii: 1
+    excelii: 1,
+    fakestats: 1
   };
   const DATA = {};
   const has = id => id in FILES;
