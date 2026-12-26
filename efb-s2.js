@@ -5,9 +5,6 @@
 const css=document.createElement('style');
 css.textContent=`
 .efb2-t{max-width:860px}
-.efb2-t .rw{display:grid;grid-template-columns:minmax(0,1fr) 64px 96px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
-.efb2-t .rw small{display:block;color:var(--muted);font-size:12.5px}
-.efb2-t .rw>b{font-family:var(--f-mono);font-size:13px;color:var(--accent);text-align:right}
 .efb2-t input[type=number],.efb2-t textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:100%;box-sizing:border-box}
 .efb2-t textarea{font-size:15px;line-height:1.55;min-height:74px;resize:vertical}
 .efb2-t .out{border:2px solid var(--accent);border-radius:12px;padding:14px 16px;margin:16px 0;background:var(--accent-soft);line-height:1.6}
@@ -28,21 +25,6 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}cat
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const E=window.EFB2={};
-/* Calculateur de note : coefficients du document « Course Evaluation Weightings » */
-E.GRADE=()=>({id:'grade',label:'Grade calculator',render(p){
-  const K='efb2-grade',R=[['Participation','PARTN',10],['CONT1 · Product pitch video','CONT1',15],['CONT2 · Marketing & promotion proposal','CONT2',21],['Grammar test 1','EXERC1',8],['Grammar test 2','EXERC2',8],['Grammar test 3','EXERC3',8],['Final exam','ENDT',30]];
-  let v=load(K,{});
-  p.innerHTML='<div class="efb2-t"><div class="box plus"><b class="t">How it works</b>Type the marks you already have (out of 20) and leave the others empty. The tool shows your average so far and the mark you need on everything that is left.</div>'+
-   R.map((r,i)=>'<div class="rw"><span>'+r[0]+'<small>'+r[1]+'</small></span><b>'+r[2]+'%</b><input type="number" min="0" max="20" step="0.25" inputmode="decimal" data-i="'+i+'" aria-label="'+r[0]+' mark out of 20" value="'+esc(v[i]??'')+'"></div>').join('')+
-   '<div class="rw"><span>Target<small>final grade you are aiming for</small></span><b></b><input type="number" min="0" max="20" step="0.25" data-i="t" aria-label="Target grade" value="'+esc(v.t??12)+'"></div><div class="out" aria-live="polite"></div></div>';
-  const out=p.querySelector('.out');
-  const upd=()=>{let w=0,s=0;R.forEach((r,i)=>{const x=parseFloat(v[i]);if(!isNaN(x)){w+=r[2];s+=x*r[2]}});const t=parseFloat(v.t??12),left=100-w;
-    let h=w?'<b>Average so far: '+(s/w).toFixed(2)+' / 20</b> on '+w+'% of the grade.<br>':'<b>No marks yet.</b> ';
-    if(left&&!isNaN(t)){const n=(t*100-s)/left;h+=n<=0?'Your target of '+t+' is already secured.':n>20?'A final grade of '+t+' is out of reach: it would take '+n.toFixed(2)+' / 20 on the remaining '+left+'%.':'To finish with '+t+' / 20 you need <b>'+n.toFixed(2)+' / 20</b> on average on the remaining '+left+'%.'}
-    else if(!left)h='<b>Final grade: '+(s/100).toFixed(2)+' / 20</b>';
-    out.innerHTML=h};
-  p.querySelectorAll('input').forEach(i=>i.oninput=()=>{v[i.dataset.i]=i.value;save(K,v);upd()});upd();
-}});
 /* Préparation du pitch : un champ par étape, durée estimée à 140 mots par minute */
 E.PITCH=()=>({id:'pitch',label:'90-second pitch builder',render(p){
   const K='efb2-pitch',WPM=140,B=[['Hook','10 s','A surprising fact, a question or a short scene. No “Hello, my name is…”.'],['Problem','20 s','The hero’s world and what goes wrong in it. Who suffers, and what existing products do not solve.'],['Solution','20 s','Your product steps in: what it is, in one sentence, then how it works. This is slide 1.'],['Benefits','20 s','Feature → advantage → benefit, for one or two features only. This is slide 2.'],['Weakness','10 s','The question the angels will ask, and what you will do about it.'],['Ask + FOMO','10 s','What you want from them, and what they would miss by saying no.']];
@@ -69,48 +51,28 @@ E.series=(S,FINAL,desc)=>{const A=S.concat(FINAL?[{name:'Final MCQ',desc:desc+' 
 CH["efbii-0"]=function(){const F=(function(){window.__SC=undefined;window.__TRI=undefined;window.FICHE=undefined;window.__SERIES=undefined;
 window.FICHE={id:'efb2o',
 sections:[
-{id:'glance',title:'The course at a glance',html:`
-<p>English for Business S2 is worth <mark class="k">2 ECTS</mark>, which means <b>60 hours of work</b>: <b>9 sessions of 2 h 40</b> (24 hours in class) and about <b>3 hours a week</b> on your own (grammar, homework, assignments).</p>
+{id:'glance',title:'Four modules',html:`
 <h3>What you should be able to do at the end</h3>
 <ul><li>Explain how a <b>company is organised</b> and talk about its <b>finance</b> with the right terms.</li><li>Give a <b>convincing pitch</b> with a pitch deck.</li><li>Use the key concepts and tools of the <b>marketing mix</b>.</li><li>Build a full <b>marketing proposal</b> to bring a product to a new market.</li></ul>
-<div class="tbl"><table><thead><tr><th>Module</th><th>Topic</th><th>Where it is assessed</th></tr></thead><tbody>
-<tr><td>1</td><td>Company Organisation &amp; Finance</td><td>Final exam</td></tr>
-<tr><td>2</td><td>New Product Development &amp; Innovation</td><td>CONT1 (pitch video) + final exam</td></tr>
-<tr><td>3</td><td>Marketing &amp; Promotion</td><td>CONT2 (group proposal) + final exam</td></tr>
-<tr><td>4</td><td>Social Media Marketing</td><td>CONT2 (group proposal) + final exam</td></tr></tbody></table></div>
-<div class="box piege"><b class="t">All four modules are in the final exam</b>The weightings table links Module 1 only to the exam, but the welcome slides say the exam tests the vocabulary of <b>the four modules</b>.</div>`},
-{id:'marks',title:'How the grade is calculated',html:`
-<div class="tbl"><table><thead><tr><th>Assessment</th><th>Aurion code</th><th>Weight</th></tr></thead><tbody>
-<tr><td>Participation</td><td>PARTN</td><td><mark class="k">10%</mark></td></tr>
-<tr><td>Three self-study grammar tests</td><td>EXERC1, 2, 3</td><td><mark class="k">24%</mark> (3 × 8%)</td></tr>
-<tr><td>CONT1: individual product pitch video</td><td>CONT1</td><td><mark class="k">15%</mark></td></tr>
-<tr><td>CONT2: group marketing &amp; promotion proposal</td><td>CONT2</td><td><mark class="k">21%</mark></td></tr>
-<tr><td>Final exam</td><td>ENDT</td><td><mark class="k">30%</mark></td></tr></tbody></table></div>
-<p>The two assignments together weigh <b>36%</b>, more than the final exam. Grammar counts twice: 24% in the tests, then again in the exam. Try the “Grade calculator” tab.</p>
-<h3>What the participation mark rewards</h3>
-<p>Regular attendance, active participation, a positive atmosphere, speaking <b>only English</b>, attentiveness, homework done, and no phone or laptop unless the teacher says so. <b>Being late counts as an absence.</b></p>`},
-{id:'gram',title:'The three grammar tests',html:`
-<div class="tbl"><table><thead><tr><th>Test</th><th>Lesson</th><th>Units</th><th>Topics</th></tr></thead><tbody>
-<tr><td><b>1</b></td><td>Lesson 3</td><td>9–10<br>11–14</td><td><mark class="k">Active and passive voice</mark><br><mark class="k">Modals</mark></td></tr>
-<tr><td><b>2</b></td><td>Lesson 5</td><td>17–18<br>22–23</td><td><mark class="k">Conditionals</mark><br><mark class="k">Phrasal verbs</mark></td></tr>
-<tr><td><b>3</b></td><td>Lesson 8</td><td>19–20<br>25</td><td><mark class="k">Verb + -ing or infinitive</mark><br><mark class="k">Make, do, have, get</mark></td></tr></tbody></table></div>
-<p>These are <b>13 units</b> of self-study: nobody goes through them for you in class.</p>`},
-{id:'exam',title:'The final exam (30%)',html:`
-<p>The welcome slides announce three parts:</p>
-<ol><li><b>Grammar</b> from the self-study programme (the 13 units above).</li><li><b>Vocabulary</b> from the four modules.</li><li><b>One written expression question</b> about one of the modules.</li></ol>
-<div class="box plus"><b class="t">Not stated in the course material</b>The length of the exam, the number of points per part and the number of words expected are not given. Ask your teacher.</div>`},
-{id:'rules',title:'Assignment rules that cost marks',html:`
-<ul><li><b>CONT1</b>: upload the video on <b>MyCourses</b>. It is <b>never accepted by email</b>. Up to <b>48 hours late</b>, you get half the grade; after that, <b>0</b>.</li>
-<li><b>CONT2</b>: send the slides to the teacher <b>before</b> the session. A <b>slide with your sources</b> is expected and will be checked.</li>
-<li><b>No notecards</b> in the second semester, for any presentation.</li>
-<li>If you miss a graded presentation, tell the teacher <b>and</b> your group beforehand.</li>
-<li>If you miss a lesson, check MyCourses, ask a classmate or write to the teacher, and catch up <b>before</b> the next one.</li></ul>
-<div class="box piege"><b class="t">Attention · dates from last year</b>The documents are those of <b>January 2026</b>: the CONT1 deadline they give (Friday 13 March 2026, 6 p.m.) has passed. Wait for the 2027 date on MyCourses.</div>`},
+<div class="tbl"><table><thead><tr><th>Module</th><th>Topic</th></tr></thead><tbody>
+<tr><td>1</td><td>Company Organisation &amp; Finance</td></tr>
+<tr><td>2</td><td>New Product Development &amp; Innovation</td></tr>
+<tr><td>3</td><td>Marketing &amp; Promotion</td></tr>
+<tr><td>4</td><td>Social Media Marketing</td></tr></tbody></table></div>`},
+{id:'gram',title:'Grammar topics to revise',html:`
+<p>The grammar is <b>self-study</b>: 13 units of <i>Business Grammar Builder</i>.</p>
+<div class="tbl"><table><thead><tr><th>Units</th><th>Topic</th></tr></thead><tbody>
+<tr><td>9–10</td><td><mark class="k">Active and passive voice</mark></td></tr>
+<tr><td>11–14</td><td><mark class="k">Modals</mark></td></tr>
+<tr><td>17–18</td><td><mark class="k">Conditionals</mark></td></tr>
+<tr><td>19–20</td><td><mark class="k">Verb + -ing or infinitive</mark></td></tr>
+<tr><td>22–23</td><td><mark class="k">Phrasal verbs</mark></td></tr>
+<tr><td>25</td><td><mark class="k">Make, do, have, get</mark></td></tr></tbody></table></div>`},
 {id:'llm',title:'Using AI (LLMs) in your research',html:`
 <p>The course shares a page adapted from the USC writing guide. An <b>LLM</b> (<i>large language model</i>) can help you:</p>
 <ul><li>explore a topic and turn it into a <b>research question</b>, then into sub-questions;</li><li>start looking for <b>sources</b> and summarise them to judge whether they are relevant;</li><li>outline and structure an <b>argument</b>, then draft and improve in several rounds.</li></ul>
 <p>Its limits, according to the page: information that can be <mark class="k">out of date</mark>, weak <mark class="k">long, structured texts</mark>, trouble with <mark class="k">several tasks at once</mark>, <mark class="k">hidden bias</mark>, and answers that sound right but are <mark class="k">inaccurate</mark>. So always <b>proofread and verify</b>.</p>
-<div class="box plus"><b class="t">Nuance</b>The page describes older tools. It says most LLMs are not connected to the Internet and accept only text, while warning that this is changing quickly. Many current assistants can search the web and read images. The advice to check every source still holds, and your teacher will check yours.</div>`},
+<div class="box plus"><b class="t">Nuance</b>The page describes older tools. It says most LLMs are not connected to the Internet and accept only text, while warning that this is changing quickly. Many current assistants can search the web and read images. The advice to check every source still holds.</div>`},
 {id:'cover',title:'What is missing on this site',html:`
 <div class="box piege"><b class="t">Attention · checked on MyCourses on 24 December 2026</b>For your group, the course page has only the general documents, the two assignment guidelines and three video modules. The class handouts are not there.</div>
 <div class="tbl"><table><thead><tr><th>Part of the syllabus</th><th>Status</th><th>What is missing</th></tr></thead><tbody>
@@ -120,52 +82,9 @@ sections:[
 <tr><td>Module 4 · Social Media Marketing</td><td><b>Missing</b></td><td>Everything</td></tr>
 <tr><td>Grammar · 13 units</td><td><b>Missing</b></td><td>The pages of units 9–14, 17–20, 22, 23 and 25</td></tr></tbody></table></div>`}
 ],
-diagrams:`
-<div class="dg"><h3>Where the 100% comes from</h3><p class="hint">Continuous assessment is worth 70% before you even sit the exam.</p>
-<div class="efb-bars"><div><span>Final exam</span><i style="width:100%">30%</i></div><div><span>Grammar tests</span><i style="width:80%">24%</i></div><div><span>CONT2</span><i style="width:70%">21%</i></div><div><span>CONT1</span><i style="width:50%">15%</i></div><div><span>Participation</span><i style="width:33.3%">10%</i></div></div></div>
-<div class="dg"><h3>The nine sessions</h3><p class="hint">Only the dates given in the course material. The CONT1 deadline is a date, not a session.</p>
-<ol class="steps"><li><b>Lesson 3</b><small>grammar test 1 · passive, modals</small></li><li><b>Lesson 5</b><small>grammar test 2 · conditionals, phrasal verbs</small></li><li><b>Lesson 8</b><small>grammar test 3 · -ing / infinitive, make / do / have / get</small></li><li><b>Lesson 9</b><small>CONT2 · group presentation</small></li><li><b>Exam period</b><small>final exam · grammar, vocabulary, writing</small></li></ol></div>`,
-extraTabs:[EFB2.GRADE()]
+diagrams:'',extraTabs:[],flashcards:[],qcm:[],only:['fiche','synthese']
 };
-(function(){
-const F=window.FICHE;
-F.flashcards=[
-{tag:'Course',q:'How many ECTS and hours of work?',a:'<b>2 ECTS = 60 hours</b>, including 24 hours in class.'},
-{tag:'Course',q:'How many sessions, and how long?',a:'<b>9 sessions of 2 h 40</b>.'},
-{tag:'Course',q:'Name the four modules.',a:'1 Company Organisation &amp; Finance · 2 New Product Development &amp; Innovation · 3 Marketing &amp; Promotion · 4 Social Media Marketing.'},
-{tag:'Grade',q:'Weight of the final exam?',a:'<b>30%</b> (ENDT).'},
-{tag:'Grade',q:'Weight of CONT1 and CONT2?',a:'CONT1 <b>15%</b>, CONT2 <b>21%</b>: 36% together.'},
-{tag:'Grade',q:'Weight of the grammar tests?',a:'3 tests × 8% = <b>24%</b>.'},
-{tag:'Grade',q:'Weight of participation?',a:'<b>10%</b>.'},
-{tag:'Grammar',q:'Test 1: when, and on what?',a:'Lesson 3 · active and passive voice (units 9–10), modals (units 11–14).'},
-{tag:'Grammar',q:'Test 2: when, and on what?',a:'Lesson 5 · conditionals (17–18), phrasal verbs (22–23).'},
-{tag:'Grammar',q:'Test 3: when, and on what?',a:'Lesson 8 · verb + -ing or infinitive (19–20), make / do / have / get (25).'},
-{tag:'Exam',q:'What are the three parts of the final exam?',a:'Self-study <b>grammar</b>, <b>vocabulary</b> of the four modules, one <b>written expression</b> question.'},
-{tag:'Rules',q:'You submit CONT1 one day late. What happens?',a:'You get <b>half the grade</b> (up to 48 hours late), then 0.'},
-{tag:'Rules',q:'Can you send the CONT1 video by email?',a:'<b>No</b>, only through MyCourses.'},
-{tag:'Rules',q:'Which slide will the teacher check in CONT2?',a:'The <b>sources</b> slide.'},
-{tag:'AI',q:'What does LLM stand for?',a:'<b>Large language model</b>.'},
-{tag:'AI',q:'Give three limits of LLMs listed in the course.',a:'Out-of-date information, hidden bias, inaccurate answers (also: long structured texts, several tasks at once).'}];
-const Q=(q,o,a,e)=>({q,o,a,e});
-window.__SERIES=EFB2.series([
-{name:'Course and grading',desc:'Weights, tests and exam',q:[
-Q('How much is the final exam worth?',['24%','30%','36%','40%'],1,'ENDT: 30%.'),
-Q('Which single assessment weighs the most after the final exam?',['Participation','CONT1, the pitch video','CONT2, the group proposal','Grammar test 3'],2,'CONT2 is worth 21%; each grammar test is worth 8%.'),
-Q('Grammar test 1 covers:',['Conditionals and phrasal verbs','The passive voice and modals','Make, do, have and get','Verb + -ing or infinitive'],1,'Units 9 to 14, in lesson 3.'),
-Q('In which lesson does the second grammar test take place?',['Lesson 3','Lesson 5','Lesson 8','Lesson 9'],1,'Tests are in lessons 3, 5 and 8.'),
-Q('Which part of the course is assessed only in the final exam, according to the weightings table?',['Module 1','Module 2','Module 3','Module 4'],0,'Company Organisation & Finance.'),
-Q('What is NOT announced as part of the final exam?',['Vocabulary from the modules','A written expression question','A listening comprehension','Grammar from the self-study units'],2,'The slides mention grammar, vocabulary and writing only.')]},
-{name:'Rules and AI',desc:'Assignments, conduct, LLMs',q:[
-Q('You upload the CONT1 video 24 hours after the deadline. You get:',['0','Half the grade','The full grade','The full grade minus 2 points'],1,'Half the grade up to 48 hours late, then 0.'),
-Q('How do you submit the CONT1 video?',['By email to the teacher','On a USB key in class','On MyCourses','On YouTube, with a public link'],2,'Videos are not accepted by email.'),
-Q('In the second semester, notecards are:',['Allowed for bullet points only','Compulsory for the group work','Allowed if they are handwritten','Not allowed in presentations'],3,'The slides say no notecards in S2.'),
-Q('Arriving late to a session counts as:',['A warning for the group','An absence','Half an absence','A lower CONT2 mark'],1,'“Lateness = absence”.'),
-Q('According to the course page on LLMs, what must you always do with the output?',['Translate it','Quote it word for word','Proofread and verify it','Shorten it by half before using it'],2,'Answers can sound right and still be wrong.'),
-Q('Which use of an LLM does the course page suggest?',['Turning a topic into research questions','Replacing the sources slide','Recording the pitch in your place','Writing the essay without checking facts'],0,'It can help explore, question, summarise, outline and redraft.')]}
-]);
-F.qcm=window.__SERIES[0].q;F.mixDesc='The 12 questions in a random order';
-})();
-return window.FICHE;})();F.ess=ESS["efbii-0"]||null;F.essMeta={"course":"English for Business S2","label":"Overview","title":"The course at a glance"};F.nb=NB["efbii-0"]||null;F.qcmSeries=window.__SERIES;F.mixName="Random mix";return F;};
+return window.FICHE;})();F.ess=ESS["efbii-0"]||null;F.essMeta={"course":"English for Business S2","label":"Overview","title":"Modules, grammar topics and AI"};F.nb=NB["efbii-0"]||null;F.qcmSeries=window.__SERIES;F.mixName="Random mix";return F;};
 
 /* ================= Module 2 ================= */
 CH["efbii-2"]=function(){const F=(function(){window.__SC=undefined;window.__TRI=undefined;window.FICHE=undefined;window.__SERIES=undefined;
@@ -240,16 +159,11 @@ sections:[
 <tr><td><b>Benefit</b></td><td>What’s in it for me?</td><td>You stop buying plastic bottles, so you save money.</td></tr></tbody></table></div>
 <p><b>Problem–Solution</b> is simpler: one side of the slide shows the <b>problem</b> (who has it, how serious it is), the other shows your <b>solution</b> and the result.</p>
 <div class="box retenir"><b class="t">Which one?</b>Choose <b>Problem–Solution</b> if people already feel the pain. Choose <b>FAB</b> if the product is new enough to need explaining. To find the benefit, take a feature and ask “<b>so what?</b>” until the answer is about the customer.</div>`},
-{id:'cont1',title:'CONT1: the 90-second pitch video (15%)',html:`
+{id:'cont1',title:'CONT1: the 90-second pitch video',html:`
 <p><b>The situation</b>: a TV show, <i>Angels Invest</i>, is looking for inventors to pitch to business angels. You have a revolutionary product but no money. You send a video to be selected.</p>
-<ul><li><b>Individual</b> work, video of about <mark class="k">90 seconds</mark>.</li><li>An <b>innovative product</b> that is <b>not yet well known</b> and that you believe is revolutionary.</li><li>A pitch deck of <mark class="k">2 slides</mark>: slide 1 shows the <b>product</b>, slide 2 shows <b>FAB or Problem–Solution</b>. Key words, images, key figures, and creativity.</li><li>You are <b>visible the whole time</b>, <b>standing up</b>, next to the big screen.</li><li><b>No notes</b>, and no reading from a computer screen.</li><li>You must watch the videos on MyCourses before you can upload yours.</li></ul>
-<h3>How it is marked (20 points)</h3>
-<div class="tbl"><table><thead><tr><th>Criterion</th><th>Points</th><th>What the teacher looks at</th></tr></thead><tbody>
-<tr><td>Grammar and vocabulary</td><td>5</td><td>correct forms, appropriate words</td></tr>
-<tr><td>Discourse management</td><td>5</td><td>content, organisation, <b>linking words</b></td></tr>
-<tr><td>Pronunciation</td><td>5</td><td><b>-s</b> and <b>-ed</b> endings, word and sentence stress, intonation, easy to understand</td></tr>
-<tr><td>Communicative achievement</td><td>5</td><td>persuasion, energy, body language, pitch deck, video quality and lighting, <b>not reading</b></td></tr></tbody></table></div>
-<div class="box piege"><b class="t">Late work</b>The TV advert says late videos “will not be considered”, but that is part of the story. The real rule: <b>half the grade up to 48 hours late, then 0</b>.</div>`},
+<ul><li><b>Individual</b> work, video of about <mark class="k">90 seconds</mark>.</li><li>An <b>innovative product</b> that is <b>not yet well known</b> and that you believe is revolutionary.</li><li>A pitch deck of <mark class="k">2 slides</mark>: slide 1 shows the <b>product</b>, slide 2 shows <b>FAB or Problem–Solution</b>. Key words, images, key figures, and creativity.</li><li>You are <b>visible the whole time</b>, <b>standing up</b>, next to the big screen.</li><li><b>No notes</b>, and no reading from a computer screen.</li></ul>
+<h3>What to work on</h3>
+<ul><li><b>Grammar and vocabulary</b>: correct forms, appropriate words.</li><li><b>Discourse</b>: content, organisation, <b>linking words</b>.</li><li><b>Pronunciation</b>: <b>-s</b> and <b>-ed</b> endings, word and sentence stress, intonation.</li><li><b>Communication</b>: persuasion, energy, body language, clear slides, good lighting, <b>not reading</b>.</li></ul>`},
 {id:'lang',title:'Useful language and a model pitch',html:`
 <div class="box plus"><b class="t">Complement</b>These phrases and the model are suggestions, not course material.</div>
 <div class="tbl"><table><thead><tr><th>Step</th><th>Phrases</th></tr></thead><tbody>
@@ -291,7 +205,7 @@ EFB.GAP([
 {title:'Linking words for your pitch',bank:['as a result','because','that’s why','unlike','which means that'],items:[
  {s:'People throw food away ___ they are not sure it is safe.',a:['because']},{s:'Nobody had solved this problem. ___ I created FreshLid.',a:['that’s why|that is why']},{s:'___ existing products, it needs no app.',a:['unlike']},{s:'It has no app, ___ children can use it too.',a:['which means that|which means']},{s:'You waste less. ___, you save money.',a:['as a result']}]}
 ]),
-APPTAB('The exam includes one written expression question on one of the modules. The wording is not known: these two questions are examples, and the answers are suggestions.',`
+APPTAB('Two written expression questions to practise. The questions are examples, and the answers are suggestions.',`
 <h3 class="ex-h">1. “Great ideas come from lonely geniuses.” Do you agree?</h3>
 ${SOL('Suggested answer',`<p>We often imagine an inventor alone in a room, waiting for a flash of inspiration. I disagree with this picture, for two reasons.</p><p>First, ideas need other people. According to Steven Johnson, an idea is a network. In the seventeenth century, English coffeehouses brought together people with different expertise, and this mix helped new ideas to appear. In the same way, Kevin Dunbar’s research shows that most scientific breakthroughs happen in meetings rather than alone at a microscope.</p><p>Second, ideas need time. Darwin described his theory as a sudden discovery, but his notebooks prove that he had been working on it for months. Johnson calls this a slow hunch.</p><p>Of course, talent and concentration still matter. However, a company that wants to innovate should connect its employees and give them time, instead of waiting for a genius.</p>`)}
 <h3 class="ex-h">2. Explain how to prepare a successful pitch to an investor.</h3>
@@ -328,7 +242,7 @@ F.flashcards=[
 {tag:'FAB',q:'What does FAB stand for?',a:'<b>Feature</b> (has) · <b>Advantage</b> (does) · <b>Benefit</b> (customer gains).'},
 {tag:'CONT1',q:'What goes on the two slides?',a:'Slide 1: the <b>product</b>. Slide 2: <b>FAB or Problem–Solution</b>.'},
 {tag:'CONT1',q:'How long is the video, and how do you stand?',a:'About <b>90 seconds</b>, <b>standing up</b>, visible at all times, no notes.'},
-{tag:'CONT1',q:'What are the four marking criteria?',a:'Grammar and vocabulary · discourse management · pronunciation · communicative achievement (<b>5 points each</b>).'}];
+{tag:'CONT1',q:'Which four skills does a good pitch show?',a:'<b>Grammar</b> and vocabulary · <b>discourse</b> (organisation, linking words) · <b>pronunciation</b> · <b>communication</b> (energy, body language).'}];
 const Q=(q,o,a,e)=>({q,o,a,e});
 const S=[
 {name:'Part 1',desc:'Where good ideas come from',q:[
@@ -356,8 +270,8 @@ Q('Which product should you choose?',['A famous product that everyone uses','An 
 Q('Which of these is allowed?',['Sitting at your desk','Reading from your screen','Standing next to the slides','Using small notecards'],2,'You must stand, be visible, and not read.'),
 Q('“It has a built-in filter” is:',['a feature','an advantage','a benefit','a problem'],0,'It says what the product has.'),
 Q('Which sentence is a benefit?',['It weighs 200 grams.','It folds in two seconds.','It is made of aluminium.','You arrive at work relaxed.'],3,'A benefit is what the customer gains.'),
-Q('Using linking words helps you mainly with:',['pronunciation','discourse management','video quality and lighting','body language'],1,'Content, organisation, linking words: 5 points.'),
-Q('What happens if you upload the video three days late?',['You lose 2 points','You get half the grade','You get 0','You must do it again in front of the class'],2,'Half the grade up to 48 hours, then 0.')]}];
+Q('Using linking words helps you mainly with:',['pronunciation','discourse management','video quality and lighting','body language'],1,'Content, organisation, linking words.'),
+Q('What does slide 2 of the pitch deck show?',['The team and its qualifications','The price list','FAB or Problem–Solution','Your sources'],2,'Slide 1 shows the product.')]}];
 const FINAL=[
 Q('A “hunch” is:',['a proven fact','an instinct','a contract','a short break'],1,''),
 Q('Which word means an important discovery after a long effort?',['breakthrough','background','breakdown','feedback'],0,''),
@@ -373,7 +287,7 @@ Q('Which phrase introduces a weakness honestly?',['Imagine a world where…','As
 Q('It works by ___ the air in the room.',['clean','cleans','to clean','cleaning'],3,'Preposition + -ing.'),
 Q('In FAB, the A stands for:',['audience','advantage','ambition','action'],1,''),
 Q('Pitching to your own company, you should show how the project helps:',['the decision-makers’ goals','your personal holidays','a competitor’s image','the neighbours of the office'],0,''),
-Q('How many points is pronunciation worth in CONT1?',['2','5','10','15'],1,'Four criteria, 5 points each.')];
+Q('Which linking phrase introduces a consequence?',['Unlike','As a result','Because of','For example'],1,'You waste less. As a result, you save money.')];
 window.__SERIES=EFB2.series(S,FINAL,'The whole module');
 F.qcm=FINAL;
 })();
@@ -418,9 +332,9 @@ sections:[
 <tr><td><mark class="k">a brand launch</mark></td><td>the moment a brand arrives on a market</td></tr>
 <tr><td><mark class="k">a billboard</mark></td><td>a very large outdoor poster</td></tr></tbody></table></div>
 <div class="box piege"><b class="t">Careful</b><b>a brand</b> = une marque, but <b>a mark</b> = une note or une trace. <b>behaviour</b> (UK) / <b>behavior</b> (US, used in the module). <b>An advertisement</b> (an ad, an advert) = une publicité; <b>advertising</b> = la publicité in general, uncountable. <b>Publicity</b> = media attention.</div>`},
-{id:'cont2',title:'CONT2: the marketing & promotion proposal (21%)',html:`
+{id:'cont2',title:'CONT2: the marketing & promotion proposal',html:`
 <p><b>The situation</b>: you work for a <b>French marketing and advertising agency</b>. A company from the <b>UK or the US</b> wants to launch its product in <b>France</b>, where it is not widely available yet. You present your proposal to its international marketing team, and you compete with other agencies.</p>
-<ul><li>Groups of <b>3 or 4</b>; <mark class="k">15 minutes for 3 students, 20 minutes for 4</mark>.</li><li>In the <b>final lesson</b> (session 9). Slides are compulsory. <b>No notes.</b></li><li>The <b>product is given</b>: the guidelines contain a link to a wheel that draws it.</li></ul>
+<ul><li>Groups of <b>3 or 4</b>; <mark class="k">15 minutes for 3 students, 20 minutes for 4</mark>.</li><li>With <b>slides</b> and <b>without notes</b>.</li><li>The <b>product is given</b>: the guidelines contain a link to a wheel that draws it.</li></ul>
 <h3>The eight things the brief asks for</h3>
 <ol><li>Good <b>knowledge</b> of the product and of the <b>state of the market</b> in France.</li><li>The <mark class="k">target market</mark>.</li><li>The <mark class="k">marketing mix</mark>: you have the Product, you choose <b>Price, Place and Promotion</b>.</li><li>The <b>promotional tools</b>, and how you will use them.</li><li>The <b>media</b>, with your reasons, showing that you understand the <b>French media</b>.</li><li>A new <mark class="k">slogan in English</mark> for the French market.</li><li>A <mark class="k">billboard</mark> for big cities.</li><li>A <mark class="k">TikTok-style promotional video</mark>.</li></ol>
 <p>Also expected: a professional attitude, the marketing vocabulary learnt in class, visual ideas on the slides, a <b>sources</b> slide, and answers to <b>questions</b> at the end. The “Proposal checklist” tab follows this list.</p>`},
@@ -458,7 +372,7 @@ diagrams:`
 extraTabs:[
 EFB2.CHECK('cont2','Proposal checklist','Tick each item when your group has finished it. The first two lists come from the assignment guidelines and the welcome slides; the last one is a Complement. Your ticks stay on this device.',[
 ['Content asked for in the brief',[['We can explain the product and its home market'],['We have figures on the French market','with a source for each figure'],['Our target market is defined'],['Price, with a comparison to competitors'],['Place: shops, online, cities'],['Promotion: every tool is described, with how it is used'],['Media are chosen and justified for France'],['A new slogan in English'],['A billboard'],['A TikTok-style video']]],
-['Presentation rules',[['Slides sent to the teacher before the session'],['A slide with all our sources'],['15 minutes for 3 students, 20 minutes for 4','timed at least once'],['Nobody uses notes'],['Everybody can answer questions on every part']]],
+['Presentation rules',[['A slide with all our sources'],['15 minutes for 3 students, 20 minutes for 4','timed at least once'],['Nobody uses notes'],['Everybody can answer questions on every part']]],
 ['Details that make a difference',[['A French translation of the slogan on the billboard','Toubon law'],['Speaking time shared equally'],['The video plays on the classroom computer','and we have a copy on a USB key'],['Marketing vocabulary from class used in every part']]]]),
 TRI([
 {title:'Bottom-up or top-down?',cats:['Bottom-up','Top-down'],items:[
@@ -476,7 +390,7 @@ EFB.GAP([
 {title:'Put the verb in the right form',items:[
  {s:'We suggest ___ (start) in Paris.',a:['starting']},{s:'We recommend ___ (use) short videos.',a:['using']},{s:'This campaign would ___ (allow) us to reach young adults.',a:['allow']},{s:'We are confident of ___ (reach) our goal.',a:['reaching']},{s:'People are more interested in ___ (know) what a brand believes.',a:['knowing']}]}
 ]),
-APPTAB('The exam includes one written expression question on one of the modules. The wording is not known: these two questions are examples, and the answers are suggestions.',`
+APPTAB('Two written expression questions to practise. The questions are examples, and the answers are suggestions.',`
 <h3 class="ex-h">1. Should brands take a position on social issues?</h3>
 ${SOL('Suggested answer',`<p>Today, many consumers want to know what a company stands for before they buy its products. In my opinion, brands can take a position, but only under certain conditions.</p><p>On the one hand, it can strengthen a brand. When Nike supported Colin Kaepernick, some customers were angry at first. However, according to Debbie Millman, most people supported the company in the long run, because its action showed its values.</p><p>On the other hand, a position must be sincere. If a company talks about equality but does not respect its own employees, consumers will notice, and it will lose their trust.</p><p>To conclude, I believe that brands should speak only when their behaviour matches their message. If they do not have a clear answer to the question “why?”, it is better to stay silent.</p>`)}
 <h3 class="ex-h">2. A British biscuit company wants to enter the French market. What would you advise?</h3>
@@ -509,7 +423,7 @@ F.flashcards=[
 {tag:'CONT2',q:'Who are you, and who is the client?',a:'A <b>French agency</b>; a company from the <b>UK or the US</b>.'},
 {tag:'CONT2',q:'How long is the presentation?',a:'<b>15 minutes</b> for 3 students, <b>20 minutes</b> for 4.'},
 {tag:'CONT2',q:'Which three creations must you show?',a:'A <b>slogan</b> in English, a <b>billboard</b>, a <b>TikTok-style video</b>.'},
-{tag:'CONT2',q:'When is it, and what is it worth?',a:'Final lesson (<b>session 9</b>), <b>21%</b> of the grade.'},
+{tag:'CONT2',q:'What must you know about the market?',a:'The product and the <b>state of the market in France</b>: competitors, prices, customers.'},
 {tag:'France',q:'What must go with an English slogan in France?',a:'A <b>French translation</b> (Toubon law, 1994). Complement.'},
 {tag:'Language',q:'We suggest ___ (launch) in Paris.',a:'<b>launching</b>: suggest / recommend + -ing'}];
 const Q=(q,o,a,e)=>({q,o,a,e});
@@ -539,8 +453,8 @@ Q('How long must a group of four speak?',['10 minutes','15 minutes','20 minutes'
 Q('Which element of the mix do you NOT have to decide?',['Product','Price','Place','Promotion'],0,'The product is given.'),
 Q('In which language is the new slogan?',['French only','English','Both are forbidden','The language of your choice'],1,'The brief asks for a slogan in English.'),
 Q('Which of these is required in the brief?',['A radio jingle','A TikTok-style video','A shop design','A printed catalogue'],1,'Also a slogan and a billboard.'),
-Q('What will the teacher check in your slides?',['The sources','The font size','The number of photos','The colour of the logo'],0,'A sources slide is expected.'),
-Q('When should the slides reach the teacher?',['During the presentation','The week after','Before the session','Only if there is a problem with the computer'],2,'To avoid delays and technical issues.')]}];
+Q('Which slide must the proposal include?',['The sources','The team’s CVs','The history of the agency','A price list of all rivals'],0,'A sources slide is expected.'),
+Q('How should you present your choice of media?',['As a simple list','In French only','With your reasons','Without naming any'],2,'The brief asks for reasons, and for knowledge of the French media.')]}];
 const FINAL=[
 Q('“To stand for” something means:',['to represent it','to wait for it','to refuse it','to pay for it'],0,''),
 Q('The modern return to bottom-up branding began roughly:',['250 years ago','50 years ago','10 years ago','10,000 years ago'],2,'According to the video.'),
@@ -554,7 +468,7 @@ Q('American spelling of “comportement”:',['behaviour','behavior','behaviur',
 Q('The French word “marque” (Nike, Apple) is:',['mark','brand','sign','label'],1,''),
 Q('Under the Toubon law, an English slogan on a French billboard needs:',['a special tax','a French translation','the mayor’s approval','a smaller logo'],1,'Complement.'),
 Q('Your proposal is presented to:',['French customers','business angels','the client’s marketing team','a TV audience watching at home'],2,''),
-Q('CONT2 is worth:',['15%','21%','24%','30%'],1,''),
+Q('A short, memorable phrase used in advertising is:',['a logo','a slogan','a brief','a billboard'],1,''),
 Q('“There is a gap in the market” means that:',['a need is not satisfied','the market has collapsed','prices are too different','the shops are too far away'],0,''),
 Q('Which is the best reason for choosing a medium?',['It is the most expensive one','It reaches our target market','We use it ourselves','It has existed for a long time'],1,'The brief asks for reasons.')];
 window.__SERIES=EFB2.series(S,FINAL,'The whole module');
@@ -563,26 +477,24 @@ F.qcm=FINAL;
 return window.FICHE;})();F.ess=ESS["efbii-3"]||null;F.essMeta={"course":"English for Business S2","label":"Module 3","title":"Marketing & Promotion"};F.nb=NB["efbii-3"]||null;F.qcmSeries=window.__SERIES;F.mixName="Random mix";return F;};
 
 Object.assign(ESS,{
-"efbii-0":{idea:"70% of the grade is decided <b>before</b> the final exam: grammar tests (24%), CONT2 (21%), CONT1 (15%) and participation (10%).",blocks:[
- {t:"Grade",k:"tab",head:["Assessment","Weight"],rows:[["Final exam (ENDT)","30%"],["3 grammar tests (EXERC1–3)","24%"],["CONT2 · group proposal","21%"],["CONT1 · pitch video","15%"],["Participation","10%"]]},
- {t:"Grammar tests",k:"def",items:[["Test 1 · lesson 3","passive (9–10), modals (11–14)"],["Test 2 · lesson 5","conditionals (17–18), phrasal verbs (22–23)"],["Test 3 · lesson 8","-ing or infinitive (19–20), make / do / have / get (25)"]]},
- {t:"Final exam",k:"list",items:["Grammar of the 13 self-study units","Vocabulary of the four modules","One written expression question on a module"]},
- {t:"Rules",k:"list",items:["CONT1 only on MyCourses, never by email","Late: half the grade up to 48 hours, then 0","CONT2: slides sent before the session, with sources","No notecards in S2 · late = absent · English only"]},
+"efbii-0":{idea:"Four modules, from company organisation to social media marketing, plus <b>13 grammar units</b> to revise on your own.",blocks:[
+ {t:"Modules",k:"def",items:[["1","Company Organisation & Finance"],["2","New Product Development & Innovation"],["3","Marketing & Promotion"],["4","Social Media Marketing"]]},
+ {t:"Grammar topics",k:"tab",head:["Units","Topic"],rows:[["9–10","active and passive"],["11–14","modals"],["17–18","conditionals"],["19–20","-ing or infinitive"],["22–23","phrasal verbs"],["25","make / do / have / get"]]},
  {t:"AI",k:"list",items:["Useful to explore, question, summarise, outline","Risks: bias, errors, old information","Always proofread and verify"]},
- {t:"Attention",k:"trap",items:["Module 1, Module 4 and grammar: no material yet","Modules 2 and 3: class handouts missing","Dates in the documents are those of 2026"]}]},
+ {t:"Attention",k:"trap",items:["Module 1, Module 4 and grammar: no material yet","Modules 2 and 3: class handouts missing"]}]},
 "efbii-2":{idea:"Good ideas come from <b>connections and time</b>, not from a flash; to sell one, tell a <b>story</b> that makes the audience afraid of <b>missing out</b>.",blocks:[
  {t:"Where ideas come from",k:"def",items:[["Idea","a network, a new combination"],["Liquid network","a place where people and ideas mix"],["Slow hunch","an idea that takes a long time to develop"]]},
  {t:"The examples",k:"tab",head:["Story","Lesson"],rows:[["Coffeehouse, Oxford 1650","mix people, stay sharp"],["NeoNurture","recombine: car parts"],["Dunbar’s labs","ideas appear in meetings"],["Darwin","slow hunch"],["GPS, 1957","open platform, unplanned uses"]]},
  {t:"Pitch in 3 steps",k:"flow",items:["Know your audience","Hero’s journey: world, conflict, hero","Face your weaknesses"]},
  {t:"What to show",k:"def",items:[["Venture capitalist","market size, return"],["Philanthropist","social impact"],["Your company","loyalty, revenue, internal goals"]]},
  {t:"FAB (Complement)",k:"flow",items:["Feature: it has","Advantage: it does","Benefit: you gain"]},
- {t:"CONT1",k:"list",items:["Alone, 90 seconds, standing, no notes","2 slides: product, then FAB or Problem–Solution","Innovative product, not yet well known","4 criteria × 5 points: grammar, discourse, pronunciation, communication"]},
+ {t:"CONT1",k:"list",items:["Alone, 90 seconds, standing, no notes","2 slides: product, then FAB or Problem–Solution","Innovative product, not yet well known","Work on: grammar, linking words, pronunciation, energy"]},
  {t:"Traps",k:"trap",items:["First coffeehouse in England, not in Europe","research: no plural","experiment ≠ experience","revenue ≠ profit"]}]},
 "efbii-3":{idea:"Brands began with people, were taken over by corporations and are <b>going back to people</b>: to launch a product, start with <b>why</b> and with the <b>target</b>.",blocks:[
  {t:"Three periods of branding",k:"tab",head:["Period","Model"],rows:[["from 10,000 years ago","bottom-up"],["last 250 years","top-down (corporations)"],["last 10 years","bottom-up again"]]},
  {t:"Key ideas",k:"list",items:["Branding = saying who we are without words","Consumers look at what a company stands for","Two questions: why? what benefit?","Success = how many people believe in it"]},
  {t:"Examples",k:"def",items:[["Nike / Kaepernick","anger, then long-term support"],["Black Lives Matter","tools of a brand, aims of a movement"],["#MeToo, pink pussy hat","grassroots change"]]},
  {t:"Marketing mix",k:"def",items:[["Product","given in CONT2"],["Price","compared with competitors"],["Place","shops, online, cities"],["Promotion","tools, media, message"]]},
- {t:"CONT2: 8 items",k:"list",items:["Market · target · mix · tools · media","Slogan in English · billboard · TikTok-style video","3 students: 15 min · 4 students: 20 min · session 9","No notes, sources slide, questions at the end"]},
+ {t:"CONT2: 8 items",k:"list",items:["Market · target · mix · tools · media","Slogan in English · billboard · TikTok-style video","3 students: 15 min · 4 students: 20 min","No notes, sources slide, questions at the end"]},
  {t:"Traps",k:"trap",items:["suggest / recommend + -ing","brand ≠ mark · advertising ≠ publicity","English slogan: add the French translation","behaviour (UK), behavior (US)"]}]}
 });

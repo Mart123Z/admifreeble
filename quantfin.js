@@ -934,7 +934,7 @@ ${F('from EAR to nominal rate: r = m [(1 + EAR)<sup>1/m</sup> − 1]')}`},
 ${T(['No','Payment','Interest','Principal','Balance'],SCH(10000,.05,4,4,P2).concat([['…','…','…','…','…']]))}
 <p>First line: 10,000 × 0.0125 = 125.00; 693.47 − 125.00 = 568.47; 10,000 − 568.47 = 9,431.53.</p>
 <div class="box retenir"><b class="t">Over time</b>The payment is constant. The interest part <b>falls</b>, because the balance falls. The principal part <b>rises</b>. The balance falls faster and faster.</div>
-<div class="box plus"><b class="t">Rounding</b>A final balance of $0.01 is normal and is not penalised in the exam.</div>`},
+<div class="box plus"><b class="t">Rounding</b>A final balance of $0.01 is normal: it comes from rounding the payment.</div>`},
 {id:'solve',title:'Four elements: find the missing one',html:`
 <p>The loan is an <b>annuity</b>: its amount is the present value of its payments.</p>
 ${T(['You look for','Formula','Example'],[['the <b>amount</b> PV',fr('CF','r/m')+' [1 − (1 + r/m)<sup>−N</sup>]','€500 a month, 4 years, 6%: <b>€21,290.16</b>'],['the <b>payment</b> CF',fr('PV × r/m','1 − (1 + r/m)<sup>−N</sup>'),'$10,000, 16 quarters, 4.5%: <b>$686.44</b>'],['the <b>number</b> N','− '+fr('ln(1 − PV × r ÷ (CF × m))','ln(1 + r/m)'),'$10,000 at 5%, $650 a quarter: 17.19 → <b>18</b>'],['the <b>rate</b> r','no formula: Excel, financial calculator','—']])}
@@ -1019,10 +1019,6 @@ const {K,Q,T,F,fr,m,n,g}=QMF;
 /* ================= Exam toolkit ================= */
 QMF.MK('quantfin-ex','Exam toolkit','Formula sheet, methods and lexicon',()=>({id:'qfx',
 sections:[
-{id:'fmt',title:'How the course is graded',html:`
-${T(['Assessment','Weight','Content'],[['Mid-term exam','<mark class="k">40%</mark>','Chapters <b>1 to 4</b> (title of the revision documents)'],['Final exam','<mark class="k">50%</mark>','not specified on MyCourses'],['Two quizzes','<mark class="k">2 × 5%</mark>','not specified on MyCourses']])}
-<ul><li>The formula sheet will <b>not</b> be provided in the exam: learn it.</li><li>Bring pen, paper and a calculator with the <b>nCr</b>, <b>e<sup>x</sup></b> and <b>ln</b> keys.</li><li>The online quizzes on MyCourses are only for practice: they do not count, and you can repeat them.</li></ul>
-<div class="box piege"><b class="t">Attention · to confirm in class</b>The formula sheet is dated 2025-2026. Ask your teacher for the coverage of the final exam and the dates of the two quizzes.</div>`},
 {id:'f1',title:'Formulas · probability (Chapters 1 to 5)',html:`
 ${T(['Topic','Formula'],[['Expected value','E(X) = Σ x f(x) · E(aX + bY + c) = aE(X) + bE(Y) + c'],['Variance','Var(X) = E(X²) − μ² · σ = √Var(X)'],['CDF','F(x) = P(X ≤ x) · P(a &lt; X ≤ b) = F(b) − F(a)'],['Addition','P(A ∪ B) = P(A) + P(B) − P(A ∩ B)'],['Conditional','P(A | B) = P(A ∩ B) ÷ P(B)'],['Independence','P(A ∩ B) = P(A) P(B)'],['Total probability','P(T) = P(T | D) P(D) + P(T | D′) P(D′)'],['Bayes','P(D | T) = P(T | D) P(D) ÷ P(T)'],['Combinations','nCr = n! ÷ [r! (n − r)!]'],['Binomial','P(X = x) = nCx p<sup>x</sup> q<sup>n−x</sup> · E = np · σ = √(npq)'],['Covariance','Cov = E(XY) − μ<sub>X</sub> μ<sub>Y</sub>'],['Correlation','ρ = Cov ÷ (σ<sub>X</sub> σ<sub>Y</sub>)'],['Iterated expectations','E(X) = Σ E(X | Y = y) f<sub>Y</sub>(y)']])}`},
 {id:'f2',title:'Formulas · integrals and continuous variables (6 and 7)',html:`
@@ -1041,9 +1037,9 @@ ${T(['English','Français'],[['Sample space','Univers'],['Mutually exclusive eve
 diagrams:`<div class="dg"><h3>One course, two parts</h3><p class="hint">Probability first, then financial mathematics.</p><ol class="steps"><li><b>Chance</b><small>events, E(X), σ · 1–2</small></li><li><b>Information</b><small>conditional, Bayes · 3</small></li><li><b>Counting</b><small>binomial · 4</small></li><li><b>Two variables</b><small>covariance · 5</small></li><li><b>Continuous</b><small>integrals, normal · 6–7</small></li><li><b>Time and money</b><small>PV, FV, annuities · 8–9</small></li><li><b>Loans</b><small>EAR, schedule · 10</small></li></ol></div>`,
 extraTabs:[QMF.DIST(),QMF.BAY(),QMF.BIN(),QMF.JNT(),QMF.TVM(),QMF.LOAN()],
 flashcards:[
-K('Exam','Weight of the mid-term, final and quizzes?','40%, 50%, 2 × 5%.'),
-K('Exam','Is the formula sheet provided?','<b>No</b>.'),
-K('Exam','Chapters of the mid-term?','<b>1 to 4</b>.'),
+K('Method','“n independent trials, x successes”?','Binomial.'),
+K('Method','“Rate per…”, “total over…”?','Definite integral.'),
+K('Method','“How much can it vary?”','Standard deviation.'),
 K('Method','“At least one”?','1 − P(none)'),
 K('Method','“Among those who…”?','Conditional probability.'),
 K('Method','“Forever”?','Perpetuity: CF ÷ (r/m).'),
@@ -1179,7 +1175,7 @@ Object.assign(ESS,{
 {t:'Find…',k:'tab',head:['Element','How'],rows:[['PV','annuity formula'],['CF','PV r<sub>p</sub> ÷ [1 − (1 + r<sub>p</sub>)<sup>−N</sup>]'],['N','logarithm, round up'],['r','computer']]},
 {t:'Over time',k:'def',items:[['Payment','constant'],['Interest','falls'],['Principal','rises']]},
 {t:'Traps',k:'trap',items:['Do not compare total interest','Always round N up','Payment > first interest','The EAR does not depend on the length']}]},
-'quantfin-ex':{idea:'Mid-term <b>40%</b>, final <b>50%</b>, quizzes <b>10%</b>: no formula sheet, so learn the formulas <b>and</b> when to use them.',blocks:[
+'quantfin-ex':{idea:'Learn the formulas <b>and</b> when to use them: the words of the question tell you which one.',blocks:[
 {t:'Probability',k:'list',items:['E(X) = Σ x f(x) · Var = E(X²) − μ²','P(A | B) = P(A ∩ B) ÷ P(B)','Bayes: P(T | D) P(D) ÷ P(T)','Binomial: nCx p<sup>x</sup> q<sup>n−x</sup>']},
 {t:'Two variables',k:'list',items:['Cov = E(XY) − μ<sub>X</sub> μ<sub>Y</sub>','ρ = Cov ÷ (σ<sub>X</sub> σ<sub>Y</sub>)']},
 {t:'Finance',k:'list',items:['PV = FV (1 + r/m)<sup>−mT</sup>','Annuity: CF/r<sub>p</sub> [1 − (1 + r<sub>p</sub>)<sup>−N</sup>]','Perpetuity: CF/r<sub>p</sub>','EAR = (1 + r/m)<sup>m</sup> − 1']},

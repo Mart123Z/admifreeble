@@ -761,13 +761,9 @@ const {Q,K,T}=PM;
 /* ================= Exam toolkit ================= */
 PM.MK('projman-ex','Exam toolkit','Formula sheet, methods and cases',()=>({id:'pmx',
 sections:[
-{id:'fmt',title:'The two exams',html:`
-${T(['','Midterm','Final'],[['Weight','<mark class="k">30%</mark>','<mark class="k">70%</mark>'],['Length','60 minutes','90 minutes'],['Period','March','end of the semester'],['Content','Sessions <b>1 to 3</b>','Sessions <b>1 to 6</b>: theory, exercises <b>and case readings</b>'],['Format','on paper: MCQ and mostly problem-solving','on paper: MCQ and mostly problem-solving'],['Allowed','formula sheet provided, scratch paper, scientific calculator','the same']])}
-<ul><li><b>No question</b> on the Gantt Project software.</li><li>The retake covers the same content as the final exam.</li><li>The course manual counts about <b>75 hours</b> of work: 24 in class and 51 on your own.</li></ul>
-<div class="box piege"><b class="t">Attention · documents of 2025-2026</b>The files on MyCourses are those of last year. Check the format, the dates and the coverage when the course starts.</div>`},
 {id:'form',title:'Formula sheet',html:`
 ${T(['Topic','Formula','Decision'],[['Payback','investment ÷ yearly cash inflow','shortest'],['NPV','−I₀ + Σ F<sub>t</sub> / (1 + k)<sup>t</sup>','&gt; 0, and the highest'],['Forward pass','ES = max(EF before) · EF = ES + time',''],['Backward pass','LF = min(LS after) · LS = LF − time',''],['Slack','LS − ES = LF − EF','0 → critical'],['Project variance','Σ variances of the critical path','then √'],['Probability','z = (due date − μ) / σ','table'],['Due date','μ + z × σ','95%: 1.645 · 99%: 2.33'],['FMEA','impact × probability × detection','highest first'],['All suppliers fail','P(n) = S + (1 − S) U<sup>n</sup>',''],['EMV','[1 − P(n)] nC + P(n)(L + nC)','lowest cost'],['Crash cost','(crash cost − normal cost) / (normal time − crash time)','lowest, on the critical path']])}
-<div class="box plus"><b class="t">Good to know</b>The school provides a formula sheet, but its content is not on MyCourses. Learn these formulas anyway: the hard part is knowing <b>when</b> to use them.</div>`},
+<div class="box plus"><b class="t">Good to know</b>The hard part is not the formula, it is knowing <b>when</b> to use it: see “Which method for which question?” below.</div>`},
 {id:'tab',title:'Standard normal table (extract)',html:`
 <p>P(Z ≤ z). For a negative z: P(Z ≤ −z) = 1 − P(Z ≤ z).</p>
 ${T(['z','0.00','0.02','0.04','0.05','0.06','0.08'],[0,.2,.4,.6,.8,1,1.2,1.4,1.6,1.8,2,2.2,2.4,2.6,2.8].map(z=>['<b>'+z.toFixed(1)+'</b>'].concat([0,.02,.04,.05,.06,.08].map(d=>PM.phi(z+d).toFixed(4)))))}`},
@@ -777,13 +773,13 @@ ${T(['The question says…','Use'],[['“how fast do we recover the investment?�
 <ul><li>Investment counted as <b>negative</b> in the NPV?</li><li>Critical path: is slack zero from START to END without a break?</li><li>Only <b>critical</b> variances added? Square root taken?</li><li>EMV: did you choose the <b>lowest</b> cost?</li><li>Crashing: a critical activity, above its limit, one period at a time?</li><li>Final answer in a <b>sentence</b>, with the unit.</li></ul>`},
 {id:'cases',title:'The five case readings on one page',html:`
 ${T(['Case','Topic','Remember'],[['<b>Manhattan Project</b> (S3)','uncertainty','“factor of ten” · options in parallel · performance constrained, time enhanced, cost accepted'],['<b>Second Avenue Subway</b> (S5)','budget','$1.6 bn per km · regulation, politics, labour, stations · benchmarking and contingency'],['<b>Galaxy Note 7</b> (S5)','risk','rushed launch · self-testing = conflict of interest · root cause not found · $6.2 bn'],['<b>Pfizer</b> (S6)','acceleration','mRNA · parallel candidates, combined phases · quality constrained, time enhanced, cost accepted'],['<b>Paris 2024</b> (S6)','sustainability','−50% emissions · transport, construction, operations · 95% existing or temporary']])}
-<div class="box piege"><b class="t">Attention · one reading not covered here</b>Tutorial 1 has a sixth reading, on the preparation of a major golf tournament (scheduling). It is a scan and is not summarised here: read it on MyCourses, Tutorial Session 1. The exam covers the lecture sessions.</div>`}],
+<div class="box piege"><b class="t">Attention · one reading not covered here</b>Tutorial 1 has a sixth reading, on the preparation of a major golf tournament (scheduling). It is a scan and is not summarised here: read it on MyCourses, Tutorial Session 1.</div>`}],
 diagrams:`<div class="dg"><h3>One project, every method</h3><p class="hint">How the sessions follow one another.</p><ol class="steps"><li><b>Choose</b><small>payback, NPV · S1</small></li><li><b>Break down</b><small>WBS, DSM · S2–S4</small></li><li><b>Schedule</b><small>CPM · S2</small></li><li><b>Doubt</b><small>PERT, z · S3</small></li><li><b>Pay</b><small>top-down, bottom-up · S4–S5</small></li><li><b>Protect</b><small>FMEA, EMV · S4–S5</small></li><li><b>Speed up, close</b><small>crashing · S6</small></li></ol></div>`,
 extraTabs:[PM.LAB(),PM.SEL(),PM.EMV(),PM.CRASH()],
 flashcards:[
-K('Exam','Weight of the midterm and of the final?','30% and 70%.'),
-K('Exam','What does the midterm cover?','Lecture Sessions 1, 2 and 3.'),
-K('Exam','Are there questions on Gantt Project?','<b>No</b>.'),
+K('Method','Likelihood, impact and detection?','FMEA: multiply the three, highest score first.'),
+K('Method','“How long can activity X be delayed?”','Slack = LS − ES.'),
+K('Method','Super-event, unique event, several suppliers?','P(n) = S + (1 − S) U<sup>n</sup>, then the EMV.'),
 K('Method','“What due date gives a 99% chance?”','μ + 2.33 × σ'),
 K('Method','A rate of return and yearly cash flows?','NPV.'),
 K('Method','Normal and crash costs?','Crash cost per period, on the critical path.'),
@@ -892,7 +888,7 @@ Object.assign(ESS,{
 {t:'Sustainability',k:'def',items:[['Triple bottom line','people, planet, profit'],['Paris 2024','−50% emissions, 95% existing or temporary']]},
 {t:'Closure',k:'list',items:['Normal, premature, perpetual, failed, changed priority','Acceptance, resources, team, accounts, delivery, report']},
 {t:'Traps',k:'trap',items:['Do not crash a non-critical activity','Triple constraint ≠ triple bottom line']}]},
-'projman-ex':{idea:'Midterm <b>30%</b> (Sessions 1–3), final <b>70%</b> (Sessions 1–6): recognise the type of question, apply the formula, answer in a sentence.',blocks:[
+'projman-ex':{idea:'<b>Recognise</b> the type of question, <b>apply</b> the formula, <b>answer</b> in a sentence with the unit.',blocks:[
 {t:'Choose the method',k:'tab',head:['Clue','Tool'],rows:[['rate + yearly cash flows','NPV'],['predecessors','CPM'],['variances + deadline','z score'],['super-event, suppliers','EMV'],['normal / crash','crash cost'],['likelihood, impact, detection','FMEA']]},
 {t:'Formulas',k:'list',items:['NPV = −I₀ + Σ F / (1 + k)<sup>t</sup>','Slack = LS − ES','z = (D − μ) / σ · D = μ + zσ','P(n) = S + (1 − S) U<sup>n</sup> · EMV = nC + P L','Crash = Δcost / Δtime']},
 {t:'Useful z',k:'def',items:[['60%','0.25'],['95%','1.645'],['99%','2.33']]},

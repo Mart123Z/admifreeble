@@ -448,7 +448,7 @@ student_1 = Student("Ben", [14, 11, 9])
 student_2 = Student("Lea", [12, 15, 10])
 print(student_1.name, round(student_1.average(), 2))
 print(student_2.name, round(student_2.average(), 2))`)}
-<div class="box plus"><b class="t">Complement</b><code>__init__</code> runs when the object is created, and <code>self</code> is the object itself. Writing your own class is optional in the course (enrichment, not graded); the four words above are in the unit.</div>`}],
+<div class="box plus"><b class="t">Complement</b><code>__init__</code> runs when the object is created, and <code>self</code> is the object itself. Writing your own class goes further than the unit; the four words above are in it.</div>`}],
 diagrams:`
 <div class="dg"><h3>Which mode do I need?</h3><p class="hint">'w' deletes the old content.</p><div class="tree"><div class="node dark"><b>What do I want to do?</b></div><div class="vline"></div><div class="kids"><div class="node"><b>'r'</b><small>read</small></div><div class="node acc"><b>'a'</b><small>add at the end</small></div><div class="node acc"><b>'w'</b><small>start from zero</small></div></div></div></div>
 <div class="dg"><h3>One class, many objects</h3><p class="hint">The class is the mould.</p><div class="tree"><div class="node dark"><b>Class Student</b><small>attributes: name, grades · method: average()</small></div><div class="vline"></div><div class="kids"><div class="node"><b>student_1</b><small>Ben</small></div><div class="node"><b>student_2</b><small>Lea</small></div><div class="node"><b>…</b></div></div></div></div>`,
@@ -1780,13 +1780,13 @@ for rating in ratings:
     valid_ratings = valid_ratings + 1
 average_rating = total_rating / valid_ratings
 print("Average Customer Rating: ", average_rating)`;
+/* Schéma « Yearly tax » dans la Synthèse : à côté de la méthode 1 (voir synth-figs.js) */
+window.SYF_OVR=Object.assign(window.SYF_OVR||{},{al10:{d1:'m1'}});
 ALGO.MK('algo-10','Units 10 & 11','Practice sessions and exam toolkit',()=>({id:'al10',
 sections:[
-{id:'ex',title:'The exams',html:`
-${T(['','Mid-term','Final'],[['Weight','<mark class="k">30%</mark> (6 points out of 20)','<mark class="k">70%</mark> (14 points out of 20)'],['When','after Session 6','after Session 11'],['Format','<b>on paper</b>','<b>on paper</b>']])}
-<p>The slides of Sessions 10 and 11 train you for <b>five kinds of questions</b>:</p>
-<ol><li>write the steps in words and draw a <b>flowchart</b>;</li><li>write a <b>complete program</b> from instructions;</li><li>say what a program <b>prints</b> (MCQ);</li><li>find and fix <b>10 mistakes</b> in a program;</li><li>write a <b>function</b> and call it.</li></ol>
-<div class="box plus"><b class="t">To confirm in class</b>MyCourses does not say which units the mid-term covers. From the calendar, it comes after Units 1 to 6. The file “Akindi Instructions” suggests that MCQ answers are filled in on a sheet that is read automatically: read it before the exam.</div>`},
+{id:'ex',title:'Five kinds of questions',html:`
+<p>The practice slides train you for <b>five kinds of questions</b>:</p>
+<ol><li>write the steps in words and draw a <b>flowchart</b>;</li><li>write a <b>complete program</b> from instructions;</li><li>say what a program <b>prints</b> (MCQ);</li><li>find and fix <b>10 mistakes</b> in a program;</li><li>write a <b>function</b> and call it.</li></ol>`},
 {id:'m1',title:'Method 1: write a program on paper',html:`
 <ol><li>Underline the <b>inputs</b>, the <b>rules</b> and the <b>output</b>.</li><li>Choose the type of each input: <code>int()</code>, <code>float()</code> or text.</li><li>Several cases? <b>if-elif-else</b>. A list to go through? <b>for</b>. Repeat until valid? <b>while</b>.</li><li>Use the <b>exact variable names</b> of the question.</li><li>Check: colons, indentation, quotation marks, brackets, <code>==</code>.</li><li>Test with one simple value <b>and</b> with the limit values (50, 75…).</li></ol>
 ${O(SHIP,['50'])}
@@ -1836,7 +1836,7 @@ f.close()`)}`}],
 diagrams:`
 <div class="dg"><h3>Which structure do I need?</h3><p class="hint">Look for the key words in the question.</p><div class="bz-grid"><div class="bz-card"><span class="en">“if… otherwise…”</span><b>if – elif – else</b></div><div class="bz-card"><span class="en">“for each…”</span><b>for</b></div><div class="bz-card"><span class="en">“as long as…”, “until…”</span><b>while</b></div><div class="bz-card"><span class="en">“takes… and returns…”</span><b>def … return</b></div><div class="bz-card"><span class="en">“ignore…”, “skip…”</span><b>continue</b></div><div class="bz-card"><span class="en">“add to the file”</span><b>open(…, "a")</b></div></div></div>
 <div class="dg"><h3>Yearly tax</h3><p class="hint">Practice Session II, exercise 1.</p>${ALGO.TAX()}</div>`,
-extraTabs:[PY.LAB([['Shipping fee',SHIP,'50'],['Yearly tax',TAX,'4000'],['Customer ratings',RAT],['Bugs: seasons',BUG1,'summer'],['Bugs: championship',BUG2],['Blank page','# Write your program here\nprint("Hello, World!")\n']],'The exam is on paper: write your answer on paper first, then type it here to check it. For the two “Bugs” programs, correct the mistakes one by one: the page tells you where Python stops next.'),
+extraTabs:[PY.LAB([['Shipping fee',SHIP,'50'],['Yearly tax',TAX,'4000'],['Customer ratings',RAT],['Bugs: seasons',BUG1,'summer'],['Bugs: championship',BUG2],['Blank page','# Write your program here\nprint("Hello, World!")\n']],'Write your answer on paper first, then type it here to check it. For the two “Bugs” programs, correct the mistakes one by one: the page tells you where Python stops next.'),
 APPTAB('Exercises of Practice Sessions I and II. The solutions of exercises 1 to 9 come from the slides (some lines are simplified); the others are suggestions.',`
 <h3 class="ex-h">1. Shipping fee</h3><p>Below €50: €5. Below €75: €3. Otherwise no fee. Display the total cost. The flowchart is in <a href="#algo-1">Unit 1</a>.</p>${SOL('Solution',O(SHIP,['60']))}
 <h3 class="ex-h">2. Customer ratings</h3><p>Ratings go from 1 to 6. Ignore the 3s, add up the others, count them, and print the average.</p>${C(R`ratings = [4, 5, 3, 6, 2, 3, 1, 6, 3, 5, 6, 4, 4, 1, 2, 5]
@@ -1930,8 +1930,8 @@ name = input("What is your name? ")
 print("Hello", name)
 guess_the_word()`)+'<p>The <code>else</code> of the while-loop runs only if the loop ends without break, that is, when there are no turns left.</p>')}`)],
 flashcards:[
-K('Exam','Weight of the mid-term and the final?','30% and 70%, both <b>on paper</b>.'),
-K('Exam','Five kinds of practice questions?','Flowchart, complete program, output, 10 mistakes, function.'),
+K('Method','“Takes… and returns…”?','<b>def</b> … <b>return</b>'),
+K('Method','Five kinds of practice questions?','Flowchart, complete program, output, 10 mistakes, function.'),
 K('Method','“For each…” in the question?','<b>for</b>'),
 K('Method','“As long as…”, “until…”?','<b>while</b>'),
 K('Method','“Ignore the 3s”?','<code>if x == 3: continue</code>'),
@@ -2178,7 +2178,7 @@ Object.assign(ESS,{
 {t:'Methods',k:'list',items:['lower, upper, isdigit, split, join']},
 {t:'Traps',k:'trap',items:['str() before joining a digit','shuffle() returns None','"a" to keep the previous passwords']}]},
 'algo-10':{idea:'On paper: find the <b>structure</b> in the words of the question, write with the <b>exact names</b>, then <b>trace</b> your program with the limit values.',blocks:[
-{t:'Exams',k:'def',items:[['Mid-term','30%, after Session 6'],['Final','70%, after Session 11'],['Format','on paper']]},
+{t:'Five kinds of questions',k:'list',items:['Steps and flowchart','Complete program','What does it print?','Find 10 mistakes','Write and call a function']},
 {t:'Words → code',k:'tab',head:['Question','Code'],rows:[['if… otherwise','if / else'],['for each','for'],['until, as long as','while'],['ignore','continue'],['takes… returns','def / return'],['add to the file','open(f, "a")']]},
 {t:'10 mistakes',k:'list',items:['Import, quotation marks, names','= / ==, colon, brackets','while / for, elif without if','Numbers and signs compared with the text']},
 {t:'Outputs',k:'list',items:['print before / after the update','inside / outside the loop','last value included?']},
