@@ -1,0 +1,31 @@
+/* Rubrique « Révision S1 » (revision-s1.js) */
+.rv{max-width:1080px}
+.rv-top h1{margin:0 0 8px}
+.rv-top .lede{margin:0 0 14px}
+.rv-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:40px}
+.rv-help{font-size:14px;color:var(--muted)}
+.rv-chips{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 2px;margin:10px 0 14px}
+.rv-c{--sm:64px;scroll-margin-top:var(--sm);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:18px}
+.rv-c>header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:12px}
+.rv-c h2{margin:0;font-size:23px;line-height:1.2;outline:0}
+.rv-c h2::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--cc);margin-right:10px}
+.rv-c>header .cm-link{margin-left:auto}
+.rv-c>header p{flex-basis:100%;margin:0;color:var(--muted)}
+.rv-k{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.rv-k>div{border-top:1px solid var(--line);padding:10px 0 11px;min-width:0}
+.rv-k dt{font-weight:600;margin:0 0 2px}
+.rv-k dt a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.rv-k dt a:hover{text-decoration-color:currentColor}
+.rv-k dd{margin:0;line-height:1.5;overflow-wrap:break-word}
+.rv-a.off{display:block;border-radius:6px;background:var(--paper);cursor:pointer;position:relative}
+.rv-a.off,.rv-a.off *{color:transparent!important;user-select:none}
+.rv-a.off::after{content:"Afficher";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;font-weight:600}
+.rv-t{border-top:1px solid var(--line);padding-top:12px}
+.rv-t h3{font:600 15px/1.3 var(--f-body);margin:0 0 5px;color:var(--bad)}
+.rv-t ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.rv-home{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:0 0 18px}
+.rv-home>div{flex:1 1 300px}
+.rv-home h2{margin:0 0 3px;font-size:23px}
+.rv-home p{margin:0;color:var(--muted)}
+.rv-home .btn,.rv-act .btn{text-decoration:none}
+@media (max-width:760px){.rv-k{grid-template-columns:1fr}.rv-c{padding:16px}.rv-c>header .cm-link{margin-left:0}}

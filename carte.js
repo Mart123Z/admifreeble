@@ -12,10 +12,22 @@
     excelii: 1,
     fakestats: 1,
     respjur: 1,
-    stats: 1
+    stats: 1,
+    /* S1 : cartes ouvertes depuis la rubrique « Révision S1 » (revision-s1.js), sans bouton dans les fiches du S1 */
+    droit: 1,
+    eco: 1,
+    conso: 1,
+    maths: 1,
+    business: 1,
+    excel: 1,
+    global: 1,
+    lv1: 1,
+    efb: 1,
+    scratch: 1,
+    aptb: 1
   };
   const DATA = {};
-  const has = id => id in FILES;
+  const has = id => id in FILES, s1 = c => (c.sem || 1) === 1, shown = c => has(c.id) && !s1(c);
 
   /* ---------- Écrire une carte ----------
      CARTE.add('droit', F => ({ sub: 'phrase au centre', b: [
@@ -115,9 +127,9 @@
 
   /* ---------- Liens vers la carte ---------- */
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M9.8 10L6 6.9M14.2 10L18 6.9M9.8 14L6 17.1M14.2 14L18 17.1"/></svg>';
-  const btn = c => has(c.id) ? '<a class="cm-link" href="#carte-' + c.id + '">' + ICON + "Carte mentale</a>" : "";
-  const sideLi = (c, cur) => has(c.id) ? '<li class="cm-side"><a href="#carte-' + c.id + '"' + (cur === "carte-" + c.id ? ' aria-current="page"' : "") + '><span class="n">' + ICON + "</span><span>Carte mentale</span></a></li>" : "";
-  const opt = (c, cur) => has(c.id) ? '<option value="carte-' + c.id + '"' + (cur === "carte-" + c.id ? " selected" : "") + ">Carte mentale</option>" : "";
+  const btn = c => shown(c) ? '<a class="cm-link" href="#carte-' + c.id + '">' + ICON + "Carte mentale</a>" : "";
+  const sideLi = (c, cur) => shown(c) ? '<li class="cm-side"><a href="#carte-' + c.id + '"' + (cur === "carte-" + c.id ? ' aria-current="page"' : "") + '><span class="n">' + ICON + "</span><span>Carte mentale</span></a></li>" : "";
+  const opt = (c, cur) => shown(c) ? '<option value="carte-' + c.id + '"' + (cur === "carte-" + c.id ? " selected" : "") + ">Carte mentale</option>" : "";
 
   /* ---------- Page ---------- */
   let off = null; /* retire les écouteurs de la carte précédente */
@@ -129,10 +141,10 @@
     if ((c.sem || 1) !== SEM) { SEM = c.sem || 1; S.set("hub-sem", SEM) }
     document.documentElement.dataset.course = c.accent;
     document.title = "Carte mentale · " + c.short + " · Admifreeble";
-    main.innerHTML = '<div class="cm-page"><div class="crumbs"><a href="#accueil">Accueil</a><span>›</span><span>' + esc(c.name) + "</span><span>›</span><span>Carte mentale</span></div>" +
+    main.innerHTML = '<div class="cm-page"><div class="crumbs"><a href="#accueil">Accueil</a><span>›</span>' + (s1(c) ? '<a href="#revision-s1">Révision S1</a><span>›</span>' : "") + "<span>" + esc(c.name) + "</span><span>›</span><span>Carte mentale</span></div>" +
       '<div class="cm-head"><h1>Carte mentale</h1><nav class="cm-chips" aria-label="Aller à une branche"></nav></div>' +
       '<div class="cm-stage" tabindex="0" role="region" aria-label="Carte mentale : ' + esc(c.name) + '. Flèches pour se déplacer, plus et moins pour zoomer, 0 pour tout voir."><p class="cm-wait">Chargement de la carte…</p></div></div>';
-    buildSide("carte-" + id); window.scrollTo(0, 0);
+    buildSide(s1(c) ? "revision-s1" : "carte-" + id); window.scrollTo(0, 0);
     const stage = main.querySelector(".cm-stage");
     Promise.all([load(id), document.fonts && document.fonts.ready]).then(r => { if (stage.isConnected) mount(stage, main.querySelector(".cm-chips"), c, r[0]) })
       .catch(e => { if (stage.isConnected) { stage.innerHTML = '<p class="cm-wait">La carte n’a pas pu se charger (' + esc(e.message) + '). <button type="button" class="btn">Réessayer</button></p>'; stage.querySelector("button").onclick = () => page(id) } });
@@ -262,5 +274,5 @@
   }
   window.addEventListener("hashchange", () => { if (off && !/^#carte-/.test(location.hash)) off() });
 
-  window.CARTE = { add: (id, f) => { DATA[id] = f(F) }, page, has, btn, side: sideLi, opt, files: FILES };
+  window.CARTE = { add: (id, f) => { DATA[id] = f(F) }, page, has, btn, side: sideLi, opt, icon: ICON, files: FILES };
 })();
