@@ -39,6 +39,8 @@ Contenu du dossier
   stats.js              Inferential Statistics (S2) : révision, chapitres 1 à 4, Excel, « Exam toolkit », examens blancs et 6 calculateurs
                         (loi normale, simulateur d'échantillons, intervalles, moyennes, khi-deux, régression). Reprend les outils
                         de quantfin.js : à charger APRÈS lui.
+  fakestats.js          Robust and Fake Statistics (S2) : 6 chapitres, « Toolkit », QCM blancs et 6 outils (axe tronqué, moyenne et
+                        boîte à moustaches, rendements, Simpson, échantillonnage, marge d'erreur). À charger après quantfin.js.
   scratch-exams.js      les 3 examens blancs de Computing Logic (Scratch) : 50 questions, 2 h, correction à la fin ou après chaque question.
                         L'examen 1 reprend les quiz des chapitres ; questions des examens 2 et 3 dans ce fichier.
   scratch-videos.js     vidéos explicatives du cours Computing Logic (Scratch), une par chapitre. Même lecteur que
