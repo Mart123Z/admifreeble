@@ -755,3 +755,10 @@ html.wb-lock,html.wb-lock body{overflow:hidden;overscroll-behavior:none}
 .side summary .warn-t{flex:none}
 .warn-b{margin:18px 0}
 @media (max-width:640px){.chlist .ch-miss{padding-left:26px}.chlist .ch-miss .gi-in{grid-template-columns:1fr}}
+
+/* Étiquette « Pas mon prof » (champ autreProf d'un cours) */
+.prof-t{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid currentColor;background:#E7EEF8;color:#24467A;font-size:12px;font-weight:600;line-height:1.35;white-space:nowrap}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .prof-t{background:#16243A;color:#A9C6F2}}
+:root[data-theme="dark"] .prof-t{background:#16243A;color:#A9C6F2}
+header.top .cc-w{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin-top:12px}
+header.top .cc-w small{font-size:13px;color:var(--muted);line-height:1.4}
