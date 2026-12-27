@@ -55,7 +55,7 @@ Contenu du dossier
                         fichier, ajouter l'id dans FILES (carte.js) et augmenter carte.js?v= dans index.html. Une branche par
                         chapitre, sans notation ni déroulement du cours.
   revision-s1.js / .css  rubrique « Révision S1 » (page #revision-s1), en haut du S1 : l'essentiel des 11 matières, dans DATA, avec
-                        le bouton « Me tester ». Les cartes mentales du S1 (cartes/) s'ouvrent seulement depuis cette page.
+                        le bouton « Me tester ». Les cartes mentales du S1 s'ouvrent aussi depuis chaque cours.
   scratch-exams.js      les 3 examens blancs de Computing Logic (Scratch) : 50 questions, 2 h, correction à la fin ou après chaque question.
                         L'examen 1 reprend les quiz des chapitres ; questions des examens 2 et 3 dans ce fichier.
   scratch-videos.js     vidéos explicatives du cours Computing Logic (Scratch), une par chapitre. Même lecteur que
