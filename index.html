@@ -555,6 +555,9 @@ body{margin:0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ghlang button[aria-pressed="true"]{color:#2A1E05}}
 .ghlang button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .ccard header .ghlang{margin:2px 0 4px;color:inherit;font-size:inherit}
+.xllang{display:inline-flex;align-items:center;gap:7px;min-height:28px;color:var(--muted);font-size:13.5px;white-space:nowrap;cursor:pointer;flex:none}
+.xllang input{accent-color:var(--c-excel);width:17px;height:17px;margin:0;cursor:pointer}
+.xllang:hover{color:var(--ink)}
 /* La frise Global History défile dans son cadre au lieu d’élargir la page sur mobile */
 .chgrid>.chmain{min-width:0}
 .fr{max-width:100%;box-sizing:border-box}
@@ -7687,7 +7690,7 @@ function home(){
   main.innerHTML='<div class="hero"><div class="eyebrow">Révisions</div><h1>Admifreeble</h1><p class="lede">Toutes tes matières au même endroit, rangées par cours puis par chapitre. Chaque chapitre garde sa synthèse, ses schémas, ses outils interactifs, ses corrigés et ses flashcards, avec plusieurs séries de QCM pour s’entraîner. Chaque matière se termine par des QCM finaux (examens blancs).</p>'+
    '<div class="stats"><span><b>'+CS().length+'</b>cours</span><span><b>'+nch+'</b>chapitres</span><span><b>'+nfc+'</b>flashcards</span><span><b>'+nq+'</b>questions de QCM</span><span><b>'+nser+'</b>séries d’entraînement</span><span><b>'+nfin+'</b>examens blancs</span><span><b>'+known+'</b>cartes maîtrisées</span></div>'+
    gprog()+(lastC?'<a class="resume" href="#'+lastC.ch.id+'">Reprendre : '+esc(lastC.ch.label+' · '+lastC.ch.title)+' →</a>':'')+'</div>'+(window.EXTRA?EXTRA.home():'')+(window.REV&&SEM===1?REV.home():'')+
-   '<p class="st-legend">Clique sur le rond d’un chapitre pour indiquer où tu en es :'+ST.slice(1).concat(ST[0]).map(x=>'<span><button type="button" class="st" data-st="'+x.k+'" tabindex="-1" aria-hidden="true"><i></i></button>'+x.l+'</span>').join('')+'</p>'+warnInfo('in-home')+'<div class="courses">'+CS().map(c=>'<section class="ccard" style="--cc:var(--c-'+c.accent+')"><header><h2>'+esc(c.name)+(lacks(c)?' '+lackMark(c):'')+'</h2>'+(c.id==='global'&&window.GHB?GHB.btn():'')+(c.id==='lv1'&&window.ESP?ESP.btn():'')+'<span>'+(c.groups?c.groups.length+(c.groups.length>1?' modules · ':' module · ')+c.groups.map(g=>g.name).join(', '):chs(c).length?chs(c).filter(x=>!x.final&&!x.extra).length+' '+esc(c.unit.toLowerCase())+(chs(c).filter(x=>!x.final&&!x.extra).length>1?'s':'')+(c.chapters.some(x=>x.extra)?' + '+c.chapters.filter(x=>x.extra).map(x=>x.label.toLowerCase()).join(' + '):''):c.subs?c.subs.length+' langues':c.groups?c.groups.length+(c.groups.length>1?' modules · ':' module · ')+c.groups.map(g=>g.name).join(', '):'Nouveau cours')+(c.teacher?' · '+esc(c.teacher):'')+'</span>'+(cdone01(c)===null?'':'<span class="cc-p" title="Avancement du cours"><span class="bar"><i style="width:'+pc(cdone01(c))+'%"></i></span><b>'+pc(cdone01(c))+' %</b></span>')+stBar(c)+(window.CARTE?CARTE.btn(c):'')+profTag(c)+'</header>'+bookBar(c)+(c.id==='eco'&&window.NOTA?NOTA.homeLink():'')+'<ol class="chlist">'+(c.groups?grpsHtml(c,0):c.subs?c.subs.map(l=>'<li class="lang'+(l.off?' off':'')+'"><span class="flag" aria-hidden="true">'+l.flag+'</span><span class="ti">'+esc(l.name)+'</span>'+(l.off?'<em class="na">Non abordé</em>':'<em class="soon">Fiches à venir</em>')+'</li>').join(''):chs(c).length?'':'<li class="ch-soon">Les chapitres de ce cours arrivent bientôt.</li>')+(c.groups?[]:withMiss(c)).map(ch=>{if(ch.miss)return missLi(ch);const p=prog(ch.id),d=done01(ch.id);return '<li>'+stBtn(ch.id)+'<a href="#'+ch.id+'"><span class="lab">'+esc(ch.label)+'</span><span class="ti">'+esc(ch.title)+(ch.warn?' '+warnTag(ch.warn):'')+'</span>'+(noProg(ch.id)?'<span class="pr pr-m"><span class="pr-t">'+(META[ch.id].what?esc(META[ch.id].what):META[ch.id].method?'Méthode · exemple et exercice corrigés':'Fiche de formules et synthèse')+'</span></span>':'<span class="pr'+(d>=1?' full':'')+'"><span class="pr-t">'+(ch.final?p.done+' / '+p.ns+' examens faits':(p.fc?p.k+' / '+p.fc+' cartes · ':'')+'QCM '+p.done+'/'+p.ns)+(p.pct!==null?'<span class="pr-s" title="Moyenne de tes meilleurs scores aux QCM">score '+p.pct+' %</span>':'')+'</span><span class="pr-l"><span class="bar"><i style="width:'+pc(d)+'%"></i></span><b>'+(d>=1?'✓ 100 %':pc(d)+' %')+'</b></span></span>')+'</a></li>'}).join('')+(c.linked&&!c.chapters.length?'<li class="ch-soon">'+esc(c.unit)+' '+(linkedOf(c).length+1)+' et suivants : bientôt. Les '+linkedOf(c).length+' premiers sont ceux du S'+semOf(M.courses.find(x=>x.id===c.linked))+', avec ta progression.</li>':'')+'</ol></section>').join('')+'</div>'+
+   '<p class="st-legend">Clique sur le rond d’un chapitre pour indiquer où tu en es :'+ST.slice(1).concat(ST[0]).map(x=>'<span><button type="button" class="st" data-st="'+x.k+'" tabindex="-1" aria-hidden="true"><i></i></button>'+x.l+'</span>').join('')+'</p>'+warnInfo('in-home')+'<div class="courses">'+CS().map(c=>'<section class="ccard" style="--cc:var(--c-'+c.accent+')"><header><h2>'+esc(c.name)+(lacks(c)?' '+lackMark(c):'')+'</h2>'+(c.id==='global'&&window.GHB?GHB.btn():'')+(c.id==='lv1'&&window.ESP?ESP.btn():'')+(c.id==='excelii'&&window.XLE?XLE.btn():'')+'<span>'+(c.groups?c.groups.length+(c.groups.length>1?' modules · ':' module · ')+c.groups.map(g=>g.name).join(', '):chs(c).length?chs(c).filter(x=>!x.final&&!x.extra).length+' '+esc(c.unit.toLowerCase())+(chs(c).filter(x=>!x.final&&!x.extra).length>1?'s':'')+(c.chapters.some(x=>x.extra)?' + '+c.chapters.filter(x=>x.extra).map(x=>x.label.toLowerCase()).join(' + '):''):c.subs?c.subs.length+' langues':c.groups?c.groups.length+(c.groups.length>1?' modules · ':' module · ')+c.groups.map(g=>g.name).join(', '):'Nouveau cours')+(c.teacher?' · '+esc(c.teacher):'')+'</span>'+(cdone01(c)===null?'':'<span class="cc-p" title="Avancement du cours"><span class="bar"><i style="width:'+pc(cdone01(c))+'%"></i></span><b>'+pc(cdone01(c))+' %</b></span>')+stBar(c)+(window.CARTE?CARTE.btn(c):'')+profTag(c)+'</header>'+bookBar(c)+(c.id==='eco'&&window.NOTA?NOTA.homeLink():'')+'<ol class="chlist">'+(c.groups?grpsHtml(c,0):c.subs?c.subs.map(l=>'<li class="lang'+(l.off?' off':'')+'"><span class="flag" aria-hidden="true">'+l.flag+'</span><span class="ti">'+esc(l.name)+'</span>'+(l.off?'<em class="na">Non abordé</em>':'<em class="soon">Fiches à venir</em>')+'</li>').join(''):chs(c).length?'':'<li class="ch-soon">Les chapitres de ce cours arrivent bientôt.</li>')+(c.groups?[]:withMiss(c)).map(ch=>{if(ch.miss)return missLi(ch);const p=prog(ch.id),d=done01(ch.id);return '<li>'+stBtn(ch.id)+'<a href="#'+ch.id+'"><span class="lab">'+esc(ch.label)+'</span><span class="ti">'+esc(ch.title)+(ch.warn?' '+warnTag(ch.warn):'')+'</span>'+(noProg(ch.id)?'<span class="pr pr-m"><span class="pr-t">'+(META[ch.id].what?esc(META[ch.id].what):META[ch.id].method?'Méthode · exemple et exercice corrigés':'Fiche de formules et synthèse')+'</span></span>':'<span class="pr'+(d>=1?' full':'')+'"><span class="pr-t">'+(ch.final?p.done+' / '+p.ns+' examens faits':(p.fc?p.k+' / '+p.fc+' cartes · ':'')+'QCM '+p.done+'/'+p.ns)+(p.pct!==null?'<span class="pr-s" title="Moyenne de tes meilleurs scores aux QCM">score '+p.pct+' %</span>':'')+'</span><span class="pr-l"><span class="bar"><i style="width:'+pc(d)+'%"></i></span><b>'+(d>=1?'✓ 100 %':pc(d)+' %')+'</b></span></span>')+'</a></li>'}).join('')+(c.linked&&!c.chapters.length?'<li class="ch-soon">'+esc(c.unit)+' '+(linkedOf(c).length+1)+' et suivants : bientôt. Les '+linkedOf(c).length+' premiers sont ceux du S'+semOf(M.courses.find(x=>x.id===c.linked))+', avec ta progression.</li>':'')+'</ol></section>').join('')+'</div>'+
    '<p class="howto">La progression d’un chapitre compte pour moitié les flashcards maîtrisées et pour moitié les séries de QCM faites : elle n’atteint 100 % que quand tout est fait. Le « score » est la moyenne de tes meilleurs résultats aux QCM. Tout est enregistré sur ton compte : tu la retrouves sur n’importe quel appareil. Les encadrés « Complément » signalent ce qui ne vient pas des diapositives ; les corrigés sont des propositions sauf mention contraire.</p>';
   buildSide(null); window.scrollTo(0,0);
 }
@@ -7697,7 +7700,7 @@ function chapter(id){
   document.documentElement.dataset.course=c.accent; document.title=ch.title+' · '+c.short;
   const prev=c.chapters[i-1], next=c.chapters[i+1];
   CUR=id;
-  main.innerHTML='<div class="chgrid"><div class="chmain"><div class="crumbs"><a href="#accueil">Accueil</a><span>›</span><span>'+esc(c.name)+'</span><span>›</span><span>'+esc(ch.label)+'</span>'+stBtn(id,true)+(c.id==='global'&&window.GHB?GHB.btn():'')+(c.id==='lv1'&&window.ESP?ESP.btn():'')+(c.id==='eco'&&window.NOTA?NOTA.btn(id):'')+(window.CARTE?CARTE.btn(c):'')+(window.WB&&window.FB&&FB.isAdmin?WB.btn(id,ch.title):'')+'<button type="button" class="tonotes">Mes notes ↓</button></div>'+
+  main.innerHTML='<div class="chgrid"><div class="chmain"><div class="crumbs"><a href="#accueil">Accueil</a><span>›</span><span>'+esc(c.name)+'</span><span>›</span><span>'+esc(ch.label)+'</span>'+stBtn(id,true)+(c.id==='global'&&window.GHB?GHB.btn():'')+(c.id==='lv1'&&window.ESP?ESP.btn():'')+(c.id==='excelii'&&window.XLE?XLE.btn():'')+(c.id==='eco'&&window.NOTA?NOTA.btn(id):'')+(window.CARTE?CARTE.btn(c):'')+(window.WB&&window.FB&&FB.isAdmin?WB.btn(id,ch.title):'')+'<button type="button" class="tonotes">Mes notes ↓</button></div>'+
    '<header class="top"><div class="numeral">'+esc(ch.num)+'</div><div class="eyebrow">'+esc(c.name+' · '+ch.label)+'</div><h1>'+esc(ch.title)+'</h1><p class="lede">'+esc(ch.lede)+'</p>'+profTag(c)+'</header>'+(ch.warn?'<div class="box piege warn-b"><b class="t">⚠ '+(ch.warnEn?'Incomplete chapter':'Chapitre incomplet')+'</b>'+esc(ch.warnEn||ch.warn)+'</div>':'')+
    '<nav class="tabs" role="tablist" aria-label="Sections du chapitre"></nav><div class="panels"></div>'+
    '<div class="pager">'+(prev?'<a href="#'+prev.id+'"><small>← '+esc(prev.label)+'</small>'+esc(prev.title)+'</a>':'<span></span>')+(next?'<a class="next" href="#'+next.id+'"><small>'+esc(next.label)+' →</small>'+esc(next.title)+'</a>':'<span></span>')+'</div>'+
@@ -7751,7 +7754,7 @@ let DLP=null;
 function slug(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 async function hubDL(kind,btn){
   const x=ALL.find(y=>y.ch.id===CUR); if(!x) return;
-  const en=!!(window.GHB&&GHB.pdf(CUR)), url='pdf/'+CUR+(en?'-en':'')+'-'+kind+'.pdf', name=(kind==='fiche'?(en?'Sheet - ':'Fiche - '):kind==='notes'?'Cours manuscrit - ':(en?'Course - ':'Cours - '))+slug(x.ch.label+' '+x.ch.title)+'.pdf';
+  const en=!!(window.GHB&&GHB.pdf(CUR)||window.XLE&&XLE.pdf(CUR)), url='pdf/'+CUR+(en?'-en':'')+'-'+kind+'.pdf', name=(kind==='fiche'?(en?'Sheet - ':'Fiche - '):kind==='notes'?'Cours manuscrit - ':(en?'Course - ':'Cours - '))+slug(x.ch.label+' '+x.ch.title)+'.pdf';
   const old=btn.innerHTML; btn.disabled=true; btn.lastChild.textContent=' Préparation…';
   try{
     if(!DLP) DLP=(window.claude&&window.claude.use)?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
@@ -7762,7 +7765,7 @@ async function hubDL(kind,btn){
   finally{btn.disabled=false;btn.innerHTML=old}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]'); if(b) hubDL(b.dataset.dl,b)});
-function route(){const h=(location.hash||'').slice(1); if(window.GHB&&GHB.hold(h)) return; if(window.EXTRA){EXTRA.reset(h); if(EXTRA.routes[h]) return EXTRA.routes[h]();} if(h==='eco-notations'&&window.NOTA) return NOTA.page(); if(h==='revision-s1'&&window.REV) return REV.page(); if(window.CARTE&&/^carte-/.test(h)) return CARTE.page(h.slice(6)); if(!h||h==='accueil') home(); else chapter(h);}
+function route(){const h=(location.hash||'').slice(1); if(window.GHB&&GHB.hold(h)) return; if(window.XLE&&XLE.hold(h)) return; if(window.EXTRA){EXTRA.reset(h); if(EXTRA.routes[h]) return EXTRA.routes[h]();} if(h==='eco-notations'&&window.NOTA) return NOTA.page(); if(h==='revision-s1'&&window.REV) return REV.page(); if(window.CARTE&&/^carte-/.test(h)) return CARTE.page(h.slice(6)); if(!h||h==='accueil') home(); else chapter(h);}
 /* Démarré par auth.js une fois la progression du compte chargée */
 window.__appStart=function(){NOTES.reload();if(!window.__appStarted){window.__appStarted=true;window.addEventListener('hashchange',route)}route()};
 
@@ -7778,16 +7781,17 @@ window.__appStart=function(){NOTES.reload();if(!window.__appStarted){window.__ap
 <script src="compta.js?v=1"></script>
 <script src="fakestats.js?v=1"></script>
 <script src="excel-s2-ex.js?v=1"></script>
+<script src="excel-s2-lang.js?v=1"></script>
 <script src="respjur.js?v=1"></script>
 <script src="aptb-s2.js?v=1"></script>
 <script src="espagnol.js?v=2"></script>
 <script src="extras.js?v=20261215g"></script>
 <script src="rappels.js?v=2"></script>
-<script src="hl.js?v=3"></script>
+<script src="hl.js?v=4"></script>
 <script src="notations.js"></script>
-<script src="i18n-biz.js?v=8"></script>
+<script src="i18n-biz.js?v=9"></script>
 <script src="synth-figs.js"></script>
-<script src="xl-videos.js?v=5"></script>
+<script src="xl-videos.js?v=6"></script>
 <script src="xl-videos-s2.js?v=1"></script>
 <script src="scratch-videos.js?v=1"></script>
 <script src="scratch-exams.js?v=2"></script>
@@ -7804,9 +7808,9 @@ window.__appStart=function(){NOTES.reload();if(!window.__appStarted){window.__ap
 <script src="maths-ch7.js?v=1"></script>
 <script src="maths-ch8.js?v=1"></script>
 <script src="grand-test.js?v=1"></script>
-<script src="carte.js?v=8"></script>
+<script src="carte.js?v=9"></script>
 <script src="revision-s1.js?v=1"></script>
-<script src="ink.js?v=6"></script>
+<script src="ink.js?v=7"></script>
 <script src="qcm-draft.js?v=2"></script>
 <script src="firebase-config.js"></script>
 <script type="module" src="auth.js?v=3"></script>

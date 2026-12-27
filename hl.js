@@ -131,9 +131,11 @@
     }
   }
 
-  /* Global History : un surlignage reste dans la langue où il a été fait (hl.l = "fr" | "en") */
-  const ghLang = () => (CUR && /^global-/.test(CUR) && window.GHB ? GHB.cur() : null);
-  const sameLang = h => { const L = ghLang(); return !L || !h.l || h.l === L; };
+  /* Global History et Advanced Excel : un surlignage reste dans la langue où il a été fait (hl.l = "fr" | "en") */
+  const xl = () => !!(CUR && /^excelii-/.test(CUR) && window.XLE);
+  const ghLang = () => (CUR && /^global-/.test(CUR) && window.GHB ? GHB.cur() : xl() ? (XLE.on() ? "en" : "fr") : null);
+  /* sans langue : Global History l'affiche dans les deux, Advanced Excel en français (seule langue avant la case « English ») */
+  const sameLang = h => { const L = ghLang(); return !L || (h.l || (xl() ? "fr" : L)) === L; };
 
   /* ---------- Application sur les onglets ---------- */
   function roots() {

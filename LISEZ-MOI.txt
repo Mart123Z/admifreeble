@@ -29,6 +29,10 @@ Contenu du dossier
   xl-videos-s2.js       vidéos d’Advanced Excel (S2, Blocks 6 à 9), à charger après xl-videos.js ; mêmes règles.
   excel-s2-ex.js        Advanced Excel (S2) : exercices des Blocks 6 à 9, révision et cinq anciens examens avec réponses (pages
                         excelii-ex et excelii-exam). Une question = [numéro, énoncé, réponse, résultat, explication, Block].
+  excel-s2-lang.js      Advanced Excel : case « English » (français par défaut), titres anglais. Choix enregistré sur le compte.
+  excel-s2-en.js        Advanced Excel en anglais (Blocks 6 à 9, exercices, examens, vidéos), chargé seulement si la case est cochée.
+                        Carte mentale anglaise : cartes/excelii-en.js ; PDF anglais : pdf/excelii-…-en-….pdf.
+                        Si le français change, faire le même changement en anglais.
   efb-s2.js             English for Business S2 (cours efbii) : vue d’ensemble, modules 2 et 3, préparation du
                         pitch et liste à cocher du CONT2. À charger après efb.js.
   projman.js            Project Management (S2) : 6 séances, « Exam toolkit », examens blancs et outils (réseau CPM / PERT,

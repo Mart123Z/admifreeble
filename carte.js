@@ -120,16 +120,25 @@
   function load(id) {
     if (DATA[id]) return Promise.resolve(DATA[id]);
     return wait[id] || (wait[id] = new Promise((ok, ko) => {
-      const s = document.createElement("script"); s.src = "cartes/" + id + ".js?v=" + FILES[id];
+      const s = document.createElement("script"); s.src = "cartes/" + id + ".js?v=" + FILES[id.replace(/-en$/, "")];
       s.onload = () => DATA[id] ? ok(DATA[id]) : ko(new Error("contenu absent"));
       s.onerror = () => { delete wait[id]; s.remove(); ko(new Error("fichier non chargé")) };
       document.head.appendChild(s);
     }));
   }
 
+  /* Interface de la page ; en anglais pour Advanced Excel quand la case « English » est cochée (cartes/excelii-en.js) */
+  const enMap = id => id === "excelii" && !!window.XLE && XLE.want();
+  const UI = {
+    fr: { map: "Carte mentale", home: "Accueil", go: "Aller à une branche", keys: ". Flèches pour se déplacer, plus et moins pour zoomer, 0 pour tout voir.", wait: "Chargement de la carte…", ko: "La carte n’a pas pu se charger", retry: "Réessayer", open: "Ouvrir la fiche →", out: "Dézoomer", in: "Zoomer", fit: "Tout voir", full: "Plein écran", small: "Réduire",
+      touch: "Écarte deux doigts pour zoomer, glisse pour te déplacer.", mouse: "Molette ou pavé tactile pour zoomer, glisser pour se déplacer, clic sur une branche pour l’ouvrir.", sep: " : ", pc: " %" },
+    en: { map: "Mind map", home: "Home", go: "Go to a branch", keys: ". Arrow keys to move, plus and minus to zoom, 0 to see everything.", wait: "Loading the map…", ko: "The map could not be loaded", retry: "Try again", open: "Open the sheet →", out: "Zoom out", in: "Zoom in", fit: "See all", full: "Full screen", small: "Exit full screen",
+      touch: "Pinch to zoom, drag to move.", mouse: "Scroll or use the trackpad to zoom, drag to move, click a branch to open it.", sep: ": ", pc: "%" }
+  };
+
   /* ---------- Liens vers la carte ---------- */
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M9.8 10L6 6.9M14.2 10L18 6.9M9.8 14L6 17.1M14.2 14L18 17.1"/></svg>';
-  const btn = c => has(c.id) ? '<a class="cm-link" href="#carte-' + c.id + '">' + ICON + "Carte mentale</a>" : "";
+  const btn = c => has(c.id) ? '<a class="cm-link" href="#carte-' + c.id + '">' + ICON + UI[enMap(c.id) && /^#excelii-/.test(location.hash) ? "en" : "fr"].map + "</a>" : "";
   const sideLi = (c, cur) => has(c.id) ? '<li class="cm-side"><a href="#carte-' + c.id + '"' + (cur === "carte-" + c.id ? ' aria-current="page"' : "") + '><span class="n">' + ICON + "</span><span>Carte mentale</span></a></li>" : "";
   const opt = (c, cur) => has(c.id) ? '<option value="carte-' + c.id + '"' + (cur === "carte-" + c.id ? " selected" : "") + ">Carte mentale</option>" : "";
 
@@ -140,26 +149,27 @@
     if (!c || !has(id)) return home();
     if (off) off();
     CUR = null;
+    const en = enMap(id), T = en ? UI.en : UI.fr;
     if ((c.sem || 1) !== SEM) { SEM = c.sem || 1; S.set("hub-sem", SEM) }
     document.documentElement.dataset.course = c.accent;
-    document.title = "Carte mentale · " + c.short + " · Admifreeble";
-    main.innerHTML = '<div class="cm-page"><div class="crumbs"><a href="#accueil">Accueil</a><span>›</span><span>' + esc(c.name) + "</span><span>›</span><span>Carte mentale</span></div>" +
-      '<div class="cm-head"><h1>Carte mentale</h1><nav class="cm-chips" aria-label="Aller à une branche"></nav></div>' +
-      '<div class="cm-stage" tabindex="0" role="region" aria-label="Carte mentale : ' + esc(c.name) + '. Flèches pour se déplacer, plus et moins pour zoomer, 0 pour tout voir."><p class="cm-wait">Chargement de la carte…</p></div></div>';
+    document.title = T.map + " · " + c.short + " · Admifreeble";
+    main.innerHTML = '<div class="cm-page"><div class="crumbs"><a href="#accueil">' + T.home + "</a><span>›</span><span>" + esc(c.name) + "</span><span>›</span><span>" + T.map + "</span>" + (id === "excelii" && window.XLE ? XLE.btn() : "") + "</div>" +
+      '<div class="cm-head"><h1>' + T.map + '</h1><nav class="cm-chips" aria-label="' + T.go + '"></nav></div>' +
+      '<div class="cm-stage" tabindex="0" role="region" aria-label="' + T.map + T.sep + esc(c.name) + T.keys + '"><p class="cm-wait">' + T.wait + '</p></div></div>';
     buildSide("carte-" + id); window.scrollTo(0, 0);
     const stage = main.querySelector(".cm-stage");
-    Promise.all([load(id), document.fonts && document.fonts.ready]).then(r => { if (stage.isConnected) mount(stage, main.querySelector(".cm-chips"), c, r[0]) })
-      .catch(e => { if (stage.isConnected) { stage.innerHTML = '<p class="cm-wait">La carte n’a pas pu se charger (' + esc(e.message) + '). <button type="button" class="btn">Réessayer</button></p>'; stage.querySelector("button").onclick = () => page(id) } });
+    Promise.all([load(en ? id + "-en" : id), document.fonts && document.fonts.ready]).then(r => { if (stage.isConnected) mount(stage, main.querySelector(".cm-chips"), c, r[0], T) })
+      .catch(e => { if (stage.isConnected) { stage.innerHTML = '<p class="cm-wait">' + T.ko + " (" + esc(e.message) + '). <button type="button" class="btn">' + T.retry + '</button></p>'; stage.querySelector("button").onclick = () => page(id) } });
   }
 
   const CW = 324, GX = 34, GY = 22, PAD = 30, GUT = 26;
-  function mount(stage, chips, c, D) {
+  function mount(stage, chips, c, D, T) {
     const own = new Map(M.courses.flatMap(k => k.chapters.map(h => [h.id, h])));
     stage.innerHTML = '<div class="cm-world"><svg class="cm-links" aria-hidden="true"></svg><div class="cm-core"><b>' + esc(c.name) + "</b><span>" + tx(D.sub || "") + "</span></div>" +
-      D.b.map((b, i) => { const h = own.get(b.ch); return '<section class="cm-br" data-i="' + i + '" style="--bc:' + col(i + 1) + '"><header class="cm-hd"><h2>' + (b.n || h ? "<small>" + esc(b.n || h.label) + "</small>" : "") + tx(b.t) + "</h2>" + (h ? '<a href="#' + b.ch + '">Ouvrir la fiche →</a>' : "") + "</header>" +
+      D.b.map((b, i) => { const h = own.get(b.ch); return '<section class="cm-br" data-i="' + i + '" style="--bc:' + col(i + 1) + '"><header class="cm-hd"><h2>' + (b.n || h ? "<small>" + esc(b.n || h.label) + "</small>" : "") + tx(b.t) + "</h2>" + (h ? '<a href="#' + b.ch + '">' + T.open + "</a>" : "") + "</header>" +
         b.c.map(k => '<article class="cm-card"><h3>' + tx(k[0]) + "</h3>" + (k[1] ? "<p>" + tx(k[1]) + "</p>" : "") + (k[2] || "") + "</article>").join("") + '<div class="cm-big" aria-hidden="true"><span>' + (b.n || h ? "<small>" + esc(b.n || h.label) + "</small>" : "") + tx(b.t) + "</span></div></section>" }).join("") + "</div>" +
-      '<div class="cm-ctl" role="group" aria-label="Zoom"><button type="button" data-z="out" aria-label="Dézoomer">−</button><output></output><button type="button" data-z="in" aria-label="Zoomer">+</button><button type="button" data-z="fit" class="w">Tout voir</button><button type="button" data-z="full" class="w cm-full">Plein écran</button></div>' +
-      '<p class="cm-hint">' + (matchMedia("(pointer:coarse)").matches ? "Écarte deux doigts pour zoomer, glisse pour te déplacer." : "Molette ou pavé tactile pour zoomer, glisser pour se déplacer, clic sur une branche pour l’ouvrir.") + "</p>";
+      '<div class="cm-ctl" role="group" aria-label="Zoom"><button type="button" data-z="out" aria-label="' + T.out + '">−</button><output></output><button type="button" data-z="in" aria-label="' + T.in + '">+</button><button type="button" data-z="fit" class="w">' + T.fit + '</button><button type="button" data-z="full" class="w cm-full">' + T.full + '</button></div>' +
+      '<p class="cm-hint">' + (matchMedia("(pointer:coarse)").matches ? T.touch : T.mouse) + "</p>";
     const world = stage.querySelector(".cm-world"), core = stage.querySelector(".cm-core"), links = stage.querySelector(".cm-links"), out = stage.querySelector("output");
     const BR = [...stage.querySelectorAll(".cm-br")].map(el => ({ el, hd: el.querySelector(".cm-hd"), cards: [...el.querySelectorAll(".cm-card")], big: el.querySelector(".cm-big") }));
     chips.innerHTML = D.b.map((b, i) => '<button type="button" data-i="' + i + '" style="--bc:' + col(i + 1) + '"><i></i>' + tx(b.s || b.t) + "</button>").join("");
@@ -221,7 +231,7 @@
       tx0 = Math.max(m - W * s, Math.min(w - m, tx0)); ty0 = Math.max(m - H * s, Math.min(h - m, ty0));
       world.style.transform = "translate(" + tx0 + "px," + ty0 + "px) scale(" + s + ")";
       const far = s < FAR; stage.classList.toggle("far", far); stage.style.setProperty("--k", 1 / s);
-      out.textContent = Math.round(s * 100) + " %";
+      out.textContent = Math.round(s * 100) + T.pc;
       stage.querySelector('[data-z="in"]').disabled = s >= MAX * .999; stage.querySelector('[data-z="out"]').disabled = s <= minS() * 1.001;
       let at = -1; if (!far) BR.forEach((b, i) => { const X = (w / 2 - tx0) / s, Y = (h / 2 - ty0) / s; if (X >= b.x && X <= b.x + b.w && Y >= b.y && Y <= b.y + b.H) at = i });
       chips.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === at));
@@ -247,7 +257,7 @@
     const step = f => { const [w, h] = size(); home0 = false; go(s * f, (w / 2 - tx0) / s, (h / 2 - ty0) / s) };
     stage.querySelector(".cm-ctl").onclick = e => { const b = e.target.closest("button"); if (!b) return; const z = b.dataset.z; if (z === "in") step(1.45); else if (z === "out") step(1 / 1.45); else if (z === "fit") fit(); else full() };
     const pg = stage.closest(".cm-page"), fb = stage.querySelector(".cm-full");
-    function full(force) { const on = force === undefined ? !pg.classList.contains("cm-max") : force; pg.classList.toggle("cm-max", on); document.documentElement.classList.toggle("cm-lock", on); fb.textContent = on ? "Réduire" : "Plein écran"; fb.setAttribute("aria-pressed", on) }
+    function full(force) { const on = force === undefined ? !pg.classList.contains("cm-max") : force; pg.classList.toggle("cm-max", on); document.documentElement.classList.toggle("cm-lock", on); fb.textContent = on ? T.small : T.full; fb.setAttribute("aria-pressed", on) }
 
     const at = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] };
     stage.addEventListener("wheel", e => { e.preventDefault(); const u = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? 300 : 1, d = Math.max(-140, Math.min(140, e.deltaY * u)), p = at(e); if (d) zoomAt(Math.exp(-d * (e.ctrlKey ? .012 : .0022)), p[0], p[1]) }, { passive: false });

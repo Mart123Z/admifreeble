@@ -32,17 +32,17 @@
 
   /* ---------- Voix ---------- */
   const synth = window.speechSynthesis || null;
-  let voices = [];
+  let voices = [], voicesEn = [];   // voicesEn : vidéos en anglais (v.en, voir excel-s2-en.js)
   function loadVoices() {
     if (!synth) return;
-    voices = synth.getVoices().filter(v => /^fr(-|_|$)/i.test(v.lang));
-    voices.sort((a, b) => vscore(b) - vscore(a));
+    const all = synth.getVoices(), of = re => all.filter(v => re.test(v.lang)).sort((a, b) => vscore(b) - vscore(a));
+    voices = of(/^fr(-|_|$)/i); voicesEn = of(/^en(-|_|$)/i);
   }
   function vscore(v) {
     let s = 0;
-    if (/fr[-_]FR/i.test(v.lang)) s += 4;
+    if (/fr[-_]FR|en[-_](GB|US)/i.test(v.lang)) s += 4;
     if (/natural|neural|online|premium|enhanced|amélioré/i.test(v.name)) s += 8;
-    if (/denise|vivienne|henri|eloise|remy|amélie|amelie|audrey|thomas|marie|google/i.test(v.name)) s += 3;
+    if (/denise|vivienne|henri|eloise|remy|amélie|amelie|audrey|thomas|marie|google|sonia|ryan|aria|jenny|guy|samantha|daniel/i.test(v.name)) s += 3;
     if (/compact|espeak/i.test(v.name)) s -= 6;
     if (v.localService === false) s += 1;
     return s;
@@ -565,13 +565,21 @@
     son: '<svg viewBox="0 0 12 12"><path d="M1 4h2.5L7 1v10L3.5 8H1z" fill="currentColor"/><path d="M8.6 3.6a3.4 3.4 0 0 1 0 4.8M10 2.2a5.4 5.4 0 0 1 0 7.6" stroke="currentColor" fill="none" stroke-width="1.2"/></svg>',
     mute: '<svg viewBox="0 0 12 12"><path d="M1 4h2.5L7 1v10L3.5 8H1z" fill="currentColor"/><path d="M8.5 4.2l3 3.6M11.5 4.2l-3 3.6" stroke="currentColor" stroke-width="1.3"/></svg>'
   };
+  /* Libellés du lecteur ; anglais pour les vidéos marquées « en » */
+  const UI = {
+    fr: { prev: "Étape précédente", next: "Étape suivante", again: "Recommencer", step: "Étape", voice: "Voix", play: "Lecture", pause: "Pause", resume: "Reprendre", replay: "Revoir", muted: "Son coupé", head: "Vidéos explicatives", n: n => n + " vidéo" + (n > 1 ? "s" : ""),
+      noSynth: "Ce navigateur ne lit pas la voix de synthèse : suis les sous-titres.", noVoice: "Aucune voix française n’est installée sur cet appareil : la vidéo avance avec les sous-titres." },
+    en: { prev: "Previous step", next: "Next step", again: "Start again", step: "Step", voice: "Voice", play: "Play", pause: "Pause", resume: "Resume", replay: "Watch again", muted: "Muted", head: "Explainer videos", n: n => n + " video" + (n > 1 ? "s" : ""),
+      noSynth: "This browser cannot read text aloud: follow the subtitles.", noVoice: "No English voice is installed on this device: the video plays with subtitles." }
+  };
   let active = null;   // un seul lecteur à la fois sur la page
   function stopActive() { if (active) active.stop(); }
 
   function Player(box, v) {
+    const T = v.en ? UI.en : UI.fr, VK = v.en ? "voice-en" : "voice", VO = () => v.en ? voicesEn : voices;
     box.innerHTML = `<div class="xlv-wrap"></div><p class="xlv-cap" aria-live="polite"></p>
-<div class="xlv-ctl"><button type="button" class="pri" data-a="play"></button><button type="button" data-a="prev" title="Étape précédente" aria-label="Étape précédente">${ICO.prev}</button><button type="button" data-a="next" title="Étape suivante" aria-label="Étape suivante">${ICO.next}</button><button type="button" data-a="again" title="Recommencer" aria-label="Recommencer">${ICO.again}</button>
-<div class="xlv-prog">${v.steps.map((s, i) => `<i data-i="${i}" title="Étape ${i + 1}"></i>`).join("")}</div><span class="xlv-num"></span><button type="button" data-a="snd"></button><select data-a="voice" aria-label="Voix" hidden></select></div>
+<div class="xlv-ctl"><button type="button" class="pri" data-a="play"></button><button type="button" data-a="prev" title="${T.prev}" aria-label="${T.prev}">${ICO.prev}</button><button type="button" data-a="next" title="${T.next}" aria-label="${T.next}">${ICO.next}</button><button type="button" data-a="again" title="${T.again}" aria-label="${T.again}">${ICO.again}</button>
+<div class="xlv-prog">${v.steps.map((s, i) => `<i data-i="${i}" title="${T.step} ${i + 1}"></i>`).join("")}</div><span class="xlv-num"></span><button type="button" data-a="snd"></button><select data-a="voice" aria-label="${T.voice}" hidden></select></div>
 <p class="xlv-hint" hidden></p>`;
     const wrap = box.querySelector(".xlv-wrap"), cap = box.querySelector(".xlv-cap"), q = s => box.querySelector(s);
     const S = (v.Stage || Stage)(wrap); let idx = 0, playing = false, muted = pref.get("mute", false) || !synth;
@@ -579,21 +587,21 @@
     fit(); const ro = window.ResizeObserver ? new ResizeObserver(fit) : null; ro && ro.observe(wrap);
 
     function voiceUI() {
-      const sel = q('[data-a="voice"]');
+      const sel = q('[data-a="voice"]'), voices = VO();
       if (!synth || !voices.length) { sel.hidden = true; return; }
-      const want = pref.get("voice", ""); sel.innerHTML = voices.map(x => `<option value="${esc(x.name)}"${x.name === want ? " selected" : ""}>${esc(x.name.replace(/^Microsoft |^Google /, "").replace(/ - .*| \(.*\)/, ""))}</option>`).join("");
+      const want = pref.get(VK, ""); sel.innerHTML = voices.map(x => `<option value="${esc(x.name)}"${x.name === want ? " selected" : ""}>${esc(x.name.replace(/^Microsoft |^Google /, "").replace(/ - .*| \(.*\)/, ""))}</option>`).join("");
       sel.hidden = voices.length < 2 || muted;
     }
-    const pickVoice = () => voices.find(x => x.name === pref.get("voice", "")) || voices[0] || null;
+    const pickVoice = () => VO().find(x => x.name === pref.get(VK, "")) || VO()[0] || null;
     function ui() {
-      q('[data-a="play"]').innerHTML = playing ? ICO.pause + "Pause" : ICO.play + (idx >= v.steps.length ? "Revoir" : idx > 0 ? "Reprendre" : "Lecture");
-      q('[data-a="snd"]').innerHTML = muted ? ICO.mute + "Son coupé" : ICO.son + "Voix";
+      q('[data-a="play"]').innerHTML = playing ? ICO.pause + T.pause : ICO.play + (idx >= v.steps.length ? T.replay : idx > 0 ? T.resume : T.play);
+      q('[data-a="snd"]').innerHTML = muted ? ICO.mute + T.muted : ICO.son + T.voice;
       q('[data-a="snd"]').disabled = !synth;
       box.querySelectorAll(".xlv-prog i").forEach((e, i) => { e.className = i < idx ? "done" : i === idx && playing ? "cur" : ""; });
       q(".xlv-num").textContent = Math.min(idx + 1, v.steps.length) + " / " + v.steps.length;
       const hint = q(".xlv-hint");
-      if (!synth) { hint.hidden = false; hint.textContent = "Ce navigateur ne lit pas la voix de synthèse : suis les sous-titres."; }
-      else if (!muted && !voices.length) { hint.hidden = false; hint.textContent = "Aucune voix française n’est installée sur cet appareil : la vidéo avance avec les sous-titres."; }
+      if (!synth) { hint.hidden = false; hint.textContent = T.noSynth; }
+      else if (!muted && !VO().length) { hint.hidden = false; hint.textContent = T.noVoice; }
       else hint.hidden = true;
       voiceUI();
     }
@@ -601,12 +609,12 @@
 
     function speak(text) {
       const ms = est(text);
-      if (muted || !synth || !voices.length) return S.W(ms + 300);
+      if (muted || !synth || !VO().length) return S.W(ms + 300);
       const tk = S.token;
       return new Promise((res, rej) => {
         let done = false; const end = () => { if (done) return; done = true; clearTimeout(t); tk === S.token ? res() : rej(S.ABORT); };
         const u = new SpeechSynthesisUtterance(sayText(text, v.PH)); const vo = pickVoice(); if (vo) u.voice = vo;
-        u.lang = vo ? vo.lang : "fr-FR"; u.rate = 1.02; u.onend = end; u.onerror = end;
+        u.lang = vo ? vo.lang : v.en ? "en-GB" : "fr-FR"; u.rate = 1.02; u.onend = end; u.onerror = end;
         const t = setTimeout(end, ms * 2.4 + 4000);   // sécurité si la fin n'est jamais signalée
         synth.speak(u);
       });
@@ -643,7 +651,7 @@
       else if (a === "next") { if (idx + 1 < v.steps.length) play(idx + 1); }
       else if (a === "snd") { muted = !muted; pref.set("mute", muted); if (playing) play(idx); else ui(); }
     });
-    q('[data-a="voice"]').addEventListener("change", e => { pref.set("voice", e.target.value); if (playing) play(idx); });
+    q('[data-a="voice"]').addEventListener("change", e => { pref.set(VK, e.target.value); if (playing) play(idx); });
     if (synth && "onvoiceschanged" in synth) synth.addEventListener("voiceschanged", ui);
     rebuild(0).then(() => { ui(); capOf(0); cap.innerHTML = `<span style="color:var(--muted,#586374)">${v.d}</span>`; });
     return api;
@@ -652,11 +660,12 @@
   /* ---------- Menu dépliant ---------- */
   const totalSec = v => Math.round(v.steps.reduce((t, s) => t + est(s.s) + 450, 0) / 1000 / 5) * 5;
   function place(D, container) {
-    const ids = D && BY_FICHE[D.id]; if (!ids || !container) return;
+    const en = !!(window.XLE && XLE.on() && D && window.XLV.BY_FICHE_EN && window.XLV.BY_FICHE_EN[D.id]), T = en ? UI.en : UI.fr;   // case « English » d'Advanced Excel
+    const ids = en ? window.XLV.BY_FICHE_EN[D.id] : D && BY_FICHE[D.id]; if (!ids || !container) return;
     injectCSS(); stopActive();
     const list = ids.map(id => VIDEOS[id]).filter(Boolean);
     const det = document.createElement("details"); det.className = "xlv" + (list[0] && list[0].skin ? " " + list[0].skin : "");
-    det.innerHTML = `<summary><span class="xlv-ic">${ICO.play}</span>Vidéos explicatives<small>${list.length} vidéo${list.length > 1 ? "s" : ""}</small><span class="xlv-ch">▾</span></summary>
+    det.innerHTML = `<summary><span class="xlv-ic">${ICO.play}</span>${T.head}<small>${T.n(list.length)}</small><span class="xlv-ch">▾</span></summary>
 <div class="xlv-body"><div class="xlv-list">${list.map(v => `<button type="button" class="xlv-it" data-v="${v.id}"><span class="xlv-pl">${ICO.play}</span><span><b>${v.t}</b><span class="d">${v.sub}</span><span class="t">≈ ${totalSec(v)} s</span></span></button>`).join("")}</div><div class="xlv-player" hidden></div></div>`;
     const bar = container.querySelector(":scope > .toolbar");
     bar ? bar.after(det) : container.prepend(det);

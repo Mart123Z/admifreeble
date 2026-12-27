@@ -27,9 +27,11 @@
   const isAdmin = () => window.DEV !== "phone" && !!(window.FB && window.FB.isAdmin);
   /* Global History : une surface d'annotation par langue. L'anglais (langue par défaut,
      où sont les annotations existantes) garde l'ancien enregistrement (ink-global-N) ;
-     le français a le sien (ink-global-N-fr). */
+     le français a le sien (ink-global-N-fr).
+     Advanced Excel : pareil, avec le français par défaut et ink-excelii-N-en pour l'anglais. */
   const curId = () => {
     if (typeof CUR === "undefined" || !CUR) return null;
+    if (/^excelii-/.test(CUR) && window.XLE && XLE.on()) return CUR + "-en";
     return /^global-/.test(CUR) && window.GHB && GHB.cur() === "fr" ? CUR + "-fr" : CUR;
   };
 

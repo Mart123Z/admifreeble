@@ -1,4 +1,4 @@
-/* Interface en anglais pour les chapitres en anglais : Business exploration et Global History (version EN).
+/* Interface en anglais pour les chapitres en anglais : Business exploration, Global History (version EN), cours du S2 en anglais, Advanced Excel (case « English »).
    Traduit à la volée les libellés de l'interface (onglets, flashcards, QCM, notes) dans la page du chapitre. */
 (function () {
   const W = {
@@ -78,7 +78,8 @@
   const on = () => scr() || (document.documentElement.dataset.course === "business" && /^#business-/.test(location.hash)) ||
     (document.documentElement.dataset.course === "projman" && /^#projman-/.test(location.hash)) ||
     (document.documentElement.dataset.course === "algo" && /^#algo-/.test(location.hash)) ||
-    /^#(quantfin|stats|fakestats)-/.test(location.hash) ||
+    /^#(quantfin|stats|fakestats|compta)-/.test(location.hash) ||
+    (/^#excelii-/.test(location.hash) && !!window.XLE && XLE.on()) ||
     (document.documentElement.dataset.course === "efb" && /^#efb(ii)?-/.test(location.hash)) ||
     (document.documentElement.dataset.course === "global" && /^#global-/.test(location.hash) && !!window.GHB && GHB.cur() === "en");
   let obs = null, busy = false;
