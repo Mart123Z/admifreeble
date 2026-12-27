@@ -14,6 +14,7 @@
     fakestats: 1,
     respjur: 1,
     stats: 1,
+    aptbii: 1,
     /* S1 : cartes ouvertes depuis la rubrique « Révision S1 » (revision-s1.js), sans bouton dans les fiches du S1 */
     droit: 1,
     eco: 1,
