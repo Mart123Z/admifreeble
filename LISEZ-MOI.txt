@@ -154,8 +154,8 @@ SEMESTRES (S1 à S5)
     Une nouvelle couleur de matière se déclare aussi dans tools/ de Scrollib et de SAiM.
   - Advanced Excel (S2) affiche aussi les Blocks 1 à 5 du S1 (« linked »: "excel") : mêmes pages, même progression.
     Ajouter les Blocks 6 et suivants dans son « chapters ».
-  - Étiquette « ⚠ Attention » : champ « warn » sur un chapitre incomplet, liste « missing » sur un cours pour les parties
+  - Logo ⚠ (seul, sans le mot « Attention » ; un bandeau l'explique sous le menu, au-dessus des cours) : champ « warn » sur un chapitre incomplet, liste « missing » sur un cours pour les parties
     du syllabus sans support (ex. English for Business S2). Les retirer quand le contenu est ajouté.
-    Le cours entier porte aussi une étiquette (accueil et barre latérale), calculée toute seule : cours sans chapitre,
-    « warn », « missing » ou élément « soon ». Rien à régler, elle disparaît quand tout est complété.
+    Le cours entier porte aussi le logo (accueil et barre latérale), calculé tout seul : cours sans chapitre,
+    « warn », « missing » ou élément « soon ». Rien à régler, il disparaît quand tout est complété.
   - Le lien « Calculer ma moyenne » ouvre https://mart123z.github.io/moyennes-ieseg/

@@ -115,7 +115,7 @@ ${ST([['Draw','place the area'],['Area from the mean','for example 95% in the mi
 ${T(['Middle area','90%','95%','99%','80%','68%'],[['z','<mark class="k">1.645</mark>','<mark class="k">1.96</mark>','<mark class="k">2.576</mark>','1.28','1']])}
 ${BX('ex','Symmetric interval · grades N(70, 10)','95%: 70 ± 1.96 × 10 = <b>50.4 to 89.6</b>. 80%: 70 ± 1.28 × 10 = <b>57.2 to 82.8</b>.')}`},
 {id:'lin',title:'Linearity and additivity (new topics)',html:`
-${BX('piege','⚠ Attention · slides missing','The programme announces these two topics for Session 1, but the slides are not on MyCourses. This section is based on standard results and on Exercises 2 and 3.')}
+${BX('piege','⚠ Slides missing','The programme announces these two topics for Session 1, but the slides are not on MyCourses. This section is based on standard results and on Exercises 2 and 3.')}
 ${T(['Property','Mean','Variance'],[['<b>Linearity</b>: aX + b','aμ + b','<mark class="k">a²σ²</mark>, so the standard deviation is |a|σ'],['<b>Additivity</b>: X + Y, <b>independent</b>','μ<sub>X</sub> + μ<sub>Y</sub>','<mark class="k">σ²<sub>X</sub> + σ²<sub>Y</sub></mark>'],['X − Y, independent','μ<sub>X</sub> − μ<sub>Y</sub>','σ²<sub>X</sub> <b>+</b> σ²<sub>Y</sub>'],['Sum of n independent copies of X','nμ','nσ², so the standard deviation is σ√n']])}
 <p>In every case the result is <b>still normal</b>. Add the variances, never the standard deviations.</p>
 ${BX('ex','Two students, grades N(70, 10)','The sum S has mean 140 and standard deviation √(100 + 100) = 14.14. P(S &gt; 150): z = 10 ÷ 14.14 = 0.71 → 0.5 − 0.2611 = <b>0.2389</b>.')}
