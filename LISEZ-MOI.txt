@@ -27,6 +27,8 @@ Contenu du dossier
                         Fiche et de la Synthèse de chaque Block. Animations d'un Excel simplifié + voix de synthèse
                         de l'appareil (français) + sous-titres. Scénarios et liste par Block en bas du fichier.
   xl-videos-s2.js       vidéos d’Advanced Excel (S2, Blocks 6 à 9), à charger après xl-videos.js ; mêmes règles.
+  excel-s2-ex.js        Advanced Excel (S2) : exercices des Blocks 6 à 9, révision et cinq anciens examens avec réponses (pages
+                        excelii-ex et excelii-exam). Une question = [numéro, énoncé, réponse, résultat, explication, Block].
   efb-s2.js             English for Business S2 (cours efbii) : vue d’ensemble, modules 2 et 3, préparation du
                         pitch et liste à cocher du CONT2. À charger après efb.js.
   projman.js            Project Management (S2) : 6 séances, « Exam toolkit », examens blancs et outils (réseau CPM / PERT,
