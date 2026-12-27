@@ -39,6 +39,9 @@ Contenu du dossier
   stats.js              Inferential Statistics (S2) : révision, chapitres 1 à 4, Excel, « Exam toolkit », examens blancs et 6 calculateurs
                         (loi normale, simulateur d'échantillons, intervalles, moyennes, khi-deux, régression). Reprend les outils
                         de quantfin.js : à charger APRÈS lui.
+  compta.js             Financial Accounting (S2) : séances 1 à 4, « Toolkit » avec un cas complet, QCM blancs et 6 outils (transactions pas à
+                        pas, capitaux propres, amortissement, COGS, flux de trésorerie). Les exercices sont dans CASES : tableau, compte de
+                        résultat, bilan et flux en sont déduits. FAF.check() vérifie l'équilibre. À charger après quantfin.js.
   fakestats.js          Robust and Fake Statistics (S2) : 6 chapitres, « Toolkit », QCM blancs et 6 outils (axe tronqué, moyenne et
                         boîte à moustaches, rendements, Simpson, échantillonnage, marge d'erreur). À charger après quantfin.js.
   respjur.js            Responsabilité juridique (S2, en français) : 11 chapitres, « Boîte à outils », examens blancs et 11 outils (arbres de
