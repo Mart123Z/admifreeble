@@ -6,8 +6,26 @@
   /* id du cours : v = version des fichiers (à augmenter si on les remplace), base = langue du cours (lancée par défaut),
      fr / en = [durée, début du chapitre 1, 2, 3, 4, conclusion] en secondes, ch = titres des chapitres [français, anglais] */
   const FILES = {
+    projman: { v: 1, base: "en", fr: [174,21,54,87,121,151], en: [157,19,48,77,109,137],
+      ch: [["Le départ", "The start"], ["Le planning", "The plan"], ["L’argent et le risque", "Money and risk"], ["La course finale", "The final rush"]] },
+    compta: { v: 1, base: "en", fr: [168,21,50,83,107,143], en: [161,18,48,83,107,141],
+      ch: [["Le bilan", "Balance sheet"], ["Le compte de résultat", "Income statement"], ["Le four", "The oven"], ["La trésorerie", "Cash flow"]] },
+    stats: { v: 1, base: "en", fr: [157,22,46,72,101,132], en: [149,21,46,69,97,127],
+      ch: [["La forme", "The shape"], ["L’échantillon", "The sample"], ["L’intervalle", "The interval"], ["Les liens", "The links"]] },
+    quantfin: { v: 1, base: "en", fr: [170,20,54,85,114,147], en: [165,18,56,84,110,143],
+      ch: [["L’incertitude", "Uncertainty"], ["L’info nouvelle", "New information"], ["L’aire", "The area"], ["Le temps", "Time"]] },
+    algo: { v: 1, base: "en", fr: [131,19,42,58,88,110], en: [116,16,36,51,76,95],
+      ch: [["L’algorithme", "The algorithm"], ["Les choix", "Choices"], ["Les boucles", "Loops"], ["Les fonctions", "Functions"]] },
+    excelii: { v: 1, base: "en", fr: [150,18,44,72,97,127], en: [134,16,38,64,85,113],
+      ch: [["L’import", "The import"], ["La recherche", "The lookup"], ["Les listes", "Living lists"], ["Le futur", "The future"]] },
     fakestats: { v: 1, base: "en", fr: [201,21,47,92,137,177], en: [185,18,43,88,128,164],
-      ch: [["Le graphique", "The chart"], ["Les moyennes", "The averages"], ["L’interprétation", "The meaning"], ["L’échantillon", "The sample"]] }
+      ch: [["Le graphique", "The chart"], ["Les moyennes", "The averages"], ["L’interprétation", "The meaning"], ["L’échantillon", "The sample"]] },
+    respjur: { v: 1, base: "fr", fr: [145,19,41,65,88,121], en: [139,17,41,63,84,117],
+      ch: [["Le vélo", "The bike"], ["L’accident", "The accident"], ["Le préjudice", "The loss"], ["Le contrat", "The contract"]] },
+    aptbii: { v: 1, base: "fr", fr: [153,23,44,71,92,131], en: [141,20,43,64,83,120],
+      ch: [["La citation", "The quote"], ["Notre cerveau", "Our brain"], ["La mémoire", "Memory"], ["Avec ou sans l’IA", "With or without AI"]] },
+    efbii: { v: 1, base: "en", fr: [147,18,41,74,96,126], en: [133,17,38,66,87,112],
+      ch: [["L’idée", "The idea"], ["Le pitch", "The pitch"], ["La marque", "The brand"], ["Le lancement", "The launch"]] }
   };
   const L = { fr: "Français", en: "English" };
   const has = id => id in FILES, src = (id, l) => "videos/" + id + "-" + l + ".mp4?v=" + FILES[id].v;

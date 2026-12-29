@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.335
+Un fichier de ventes arrive au bureau.
+
+00:00:03.335 --> 00:00:05.470
+Tout est collé dans une seule colonne,
+
+00:00:05.470 --> 00:00:07.406
+et personne n’y comprend rien.
+
+00:00:07.576 --> 00:00:09.974
+Un fichier maudit ? Moi, c’est SAM,
+
+00:00:09.974 --> 00:00:12.075
+et je vais le faire parler.
+
+00:00:12.245 --> 00:00:15.658
+Au programme : nettoyer, retrouver, calculer,
+
+00:00:15.658 --> 00:00:17.577
+puis simuler l’avenir.
+
+00:00:19.027 --> 00:00:22.265
+Premier indice : l’import. Un fichier CSV,
+
+00:00:22.265 --> 00:00:25.041
+c’est du texte avec des séparateurs.
+
+00:00:25.041 --> 00:00:27.682
+Il faut dire à Excel où couper.
+
+00:00:27.852 --> 00:00:31.784
+Text to Columns transforme une colonne en trois.
+
+00:00:31.784 --> 00:00:35.062
+Et le code 00421 ? On le garde en texte,
+
+00:00:35.062 --> 00:00:37.770
+sinon ses zéros disparaissent.
+
+00:00:37.940 --> 00:00:39.883
+Ensuite, on protège la feuille.
+
+00:00:39.883 --> 00:00:43.394
+Seules les cases déverrouillées restent modifiables.
+
+00:00:44.844 --> 00:00:47.462
+Deuxième indice : une référence, P03.
+
+00:00:47.462 --> 00:00:50.577
+VLOOKUP la cherche dans la première colonne,
+
+00:00:50.577 --> 00:00:52.172
+et ramène son prix.
+
+00:00:52.342 --> 00:00:55.170
+INDEX et MATCH font pareil dans tous les sens,
+
+00:00:55.170 --> 00:00:56.650
+même vers la gauche.
+
+00:00:56.820 --> 00:01:00.765
+Et les erreurs parlent. N/A : la valeur est introuvable. REF :
+
+00:01:00.765 --> 00:01:02.547
+une cellule a été supprimée.
+
+00:01:02.547 --> 00:01:05.852
+On lit l’erreur avant de la cacher avec IFERROR.
+
+00:01:06.022 --> 00:01:09.376
+Pour un texte, LEFT, MID et RIGHT le découpent,
+
+00:01:09.376 --> 00:01:12.125
+et TRIM enlève les espaces en trop.
+
+00:01:13.575 --> 00:01:17.332
+Troisième indice : les listes vivantes. Une seule formule,
+
+00:01:17.332 --> 00:01:19.211
+comme UNIQUE, SORT ou FILTER,
+
+00:01:19.211 --> 00:01:21.858
+remplit plusieurs cellules d’un coup.
+
+00:01:22.028 --> 00:01:25.092
+Il faut juste laisser la place libre. Sinon,
+
+00:01:25.092 --> 00:01:27.501
+Excel affiche une erreur SPILL.
+
+00:01:27.671 --> 00:01:31.246
+Les dates, elles, sont des nombres cachés.
+
+00:01:31.246 --> 00:01:36.269
+Dix jours ouvrés après le 4 janvier 2027 ? WORKDAY répond :
+
+00:01:36.269 --> 00:01:37.030
+le 18.
+
+00:01:38.480 --> 00:01:40.494
+Quatrième indice : le futur.
+
+00:01:40.494 --> 00:01:45.171
+Une table de données recalcule le profit pour plein de quantités.
+
+00:01:45.171 --> 00:01:48.659
+Ici, on gagne de l’argent après 1 000 ventes.
+
+00:01:48.829 --> 00:01:50.814
+Mais la demande est incertaine.
+
+00:01:50.814 --> 00:01:55.229
+La simulation de Monte-Carlo tire donc 1 000 scénarios au hasard.
+
+00:01:55.399 --> 00:01:58.002
+On lit alors le profit moyen, 2 000,
+
+00:01:58.002 --> 00:02:01.868
+et le risque de perdre de l’argent : environ 16 %.
+
+00:02:02.038 --> 00:02:03.891
+Et pour les tâches répétitives,
+
+00:02:03.891 --> 00:02:07.072
+une macro enregistre tes gestes, puis les rejoue.
+
+00:02:08.322 --> 00:02:11.819
+L’affaire est classée. Le fichier n’était pas maudit :
+
+00:02:11.819 --> 00:02:13.300
+il était mal rangé.
+
+00:02:13.470 --> 00:02:16.493
+Devant chaque fichier, garde quatre questions.
+
+00:02:16.493 --> 00:02:20.107
+Les données sont-elles propres ? Où est l’information ?
+
+00:02:20.107 --> 00:02:23.512
+Que dit l’erreur ? Et si les chiffres changent ?
+
+00:02:23.682 --> 00:02:27.468
+Voilà, tu sais de quoi on va parler. Bon cours !

@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.726
+Lina veut ouvrir un café. Elle a une idée,
+
+00:00:03.726 --> 00:00:06.863
+un devis de la banque, et beaucoup de questions.
+
+00:00:07.034 --> 00:00:10.491
+Est-ce que ça va marcher ? Combien ça va rapporter ? Moi,
+
+00:00:10.491 --> 00:00:14.259
+c’est SAM, et je vais l’aider à décider avec des chiffres.
+
+00:00:14.429 --> 00:00:15.250
+Dans ce cours,
+
+00:00:15.250 --> 00:00:18.302
+tu apprends à calculer avec deux choses difficiles :
+
+00:00:18.302 --> 00:00:19.843
+le hasard et le temps.
+
+00:00:21.293 --> 00:00:26.093
+Premier indice : l’incertitude. Les ventes seront de 10 000,
+
+00:00:26.093 --> 00:00:30.493
+5 000 ou 1 000 €, avec la même probabilité. En moyenne,
+
+00:00:30.493 --> 00:00:33.624
+ça fait 5 333 € : c’est l’espérance.
+
+00:00:33.794 --> 00:00:35.790
+Mais une moyenne ne dit pas tout.
+
+00:00:35.790 --> 00:00:37.665
+L’écart type mesure le risque :
+
+00:00:37.665 --> 00:00:41.242
+à quel point le résultat peut s’éloigner de la moyenne.
+
+00:00:41.412 --> 00:00:44.971
+Et quand on répète la même épreuve, succès ou échec,
+
+00:00:44.971 --> 00:00:48.325
+la loi binomiale donne la chance de chaque total.
+
+00:00:48.325 --> 00:00:50.995
+Sur 10 imprimantes, avec 5 % de pannes,
+
+00:00:50.995 --> 00:00:53.777
+60 % de chances de n’en avoir aucune.
+
+00:00:55.228 --> 00:00:58.486
+Deuxième indice : une nouvelle information.
+
+00:00:58.486 --> 00:01:02.350
+Prenons un test médical. 8 % des gens sont malades.
+
+00:01:02.350 --> 00:01:04.775
+Le test repère 95 % des malades,
+
+00:01:04.775 --> 00:01:07.526
+et se trompe pour 3 % des autres.
+
+00:01:07.696 --> 00:01:12.695
+Ton test est positif. Es-tu malade à 95 % ? Non : à 73 %.
+
+00:01:12.695 --> 00:01:17.945
+Parce que certains positifs sont des gens en bonne santé.
+
+00:01:18.115 --> 00:01:19.697
+C’est la formule de Bayes.
+
+00:01:19.697 --> 00:01:21.887
+Elle part de ce qu’on croyait avant,
+
+00:01:21.887 --> 00:01:25.119
+et le met à jour avec ce qu’on vient d’apprendre.
+
+00:01:26.569 --> 00:01:30.331
+Troisième indice : l’aire sous la courbe. Chaque jour,
+
+00:01:30.331 --> 00:01:33.953
+le café rapporte un peu plus. Pour trouver le total,
+
+00:01:33.953 --> 00:01:36.921
+on mesure l’aire : c’est une intégrale.
+
+00:01:37.091 --> 00:01:38.914
+Pour une variable continue,
+
+00:01:38.914 --> 00:01:41.616
+une probabilité est aussi une aire. Ici,
+
+00:01:41.616 --> 00:01:45.871
+la chance que la livraison arrive dans la première demi-heure :
+
+00:01:45.871 --> 00:01:47.000
+une sur deux.
+
+00:01:47.170 --> 00:01:48.547
+Et avec deux variables,
+
+00:01:48.547 --> 00:01:52.202
+la corrélation dit si elles bougent ensemble. Mais attention,
+
+00:01:52.202 --> 00:01:54.190
+elle ne prouve pas une cause.
+
+00:01:55.640 --> 00:01:59.778
+Quatrième indice : l’argent a une date. 1 000 € aujourd’hui,
+
+00:01:59.778 --> 00:02:02.581
+à 5 %, deviennent 1 050 € dans un an.
+
+00:02:02.751 --> 00:02:06.832
+Vers le futur, on capitalise. Vers le présent, on actualise.
+
+00:02:06.832 --> 00:02:11.095
+Et on n’additionne jamais deux sommes de dates différentes.
+
+00:02:11.265 --> 00:02:14.826
+Un prêt, c’est une suite de paiements égaux. À chaque fois,
+
+00:02:14.826 --> 00:02:18.637
+la part des intérêts diminue, et tu rembourses un peu plus.
+
+00:02:18.808 --> 00:02:20.959
+Et pour comparer deux offres,
+
+00:02:20.959 --> 00:02:25.338
+regarde le taux effectif annuel : 5 % calculés chaque mois,
+
+00:02:25.338 --> 00:02:27.369
+c’est en réalité 5,12 %.
+
+00:02:28.619 --> 00:02:31.852
+L’affaire est classée. Lina peut décider avec des chiffres,
+
+00:02:31.852 --> 00:02:33.582
+pas seulement à l’instinct.
+
+00:02:33.752 --> 00:02:36.624
+Devant chaque décision, garde quatre questions.
+
+00:02:36.624 --> 00:02:39.497
+Quel résultat en moyenne ? Quel est le risque ?
+
+00:02:39.497 --> 00:02:41.331
+Que change cette information ?
+
+00:02:41.331 --> 00:02:43.660
+Et à quelle date arrive l’argent ?
+
+00:02:43.830 --> 00:02:47.632
+Voilà, tu sais de quoi on va parler. Bon cours !

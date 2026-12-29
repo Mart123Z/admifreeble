@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:04.537
+Une marque vend des tablettes de chocolat de 200 grammes.
+
+00:00:04.537 --> 00:00:07.948
+Mais des clients sont sûrs qu’elles sont plus légères.
+
+00:00:08.119 --> 00:00:11.675
+Impossible de peser toute la production. Moi, c’est SAM,
+
+00:00:11.675 --> 00:00:14.784
+et je vais enquêter avec un seul échantillon.
+
+00:00:14.954 --> 00:00:16.074
+C’est tout le cours :
+
+00:00:16.074 --> 00:00:19.330
+partir de quelques observations pour conclure sur l’ensemble,
+
+00:00:19.330 --> 00:00:21.448
+en connaissant son risque d’erreur.
+
+00:00:22.898 --> 00:00:25.404
+Premier indice : la forme des données.
+
+00:00:25.404 --> 00:00:28.108
+Beaucoup de mesures dessinent une cloche.
+
+00:00:28.108 --> 00:00:29.744
+C’est la loi normale.
+
+00:00:29.914 --> 00:00:33.231
+Deux nombres la décrivent : la moyenne, au centre,
+
+00:00:33.231 --> 00:00:36.018
+et l’écart type, qui mesure la dispersion.
+
+00:00:36.018 --> 00:00:40.183
+Environ 95 % des valeurs sont à moins de deux écarts types.
+
+00:00:40.353 --> 00:00:42.648
+Pour comparer, on calcule un score z :
+
+00:00:42.648 --> 00:00:46.099
+à combien d’écarts types de la moyenne je me trouve ?
+
+00:00:47.549 --> 00:00:50.362
+Deuxième indice : l’échantillon.
+
+00:00:50.362 --> 00:00:55.975
+Je pèse 36 tablettes prises au hasard. Moyenne : 197 grammes.
+
+00:00:56.145 --> 00:00:59.364
+Mais un autre échantillon donnerait un autre résultat.
+
+00:00:59.364 --> 00:01:02.953
+La moyenne d’un échantillon dépend elle aussi du hasard.
+
+00:01:03.124 --> 00:01:05.808
+Bonne nouvelle : plus l’échantillon est grand,
+
+00:01:05.808 --> 00:01:09.251
+plus elle est précise. Mais pour diviser l’erreur par deux,
+
+00:01:09.251 --> 00:01:11.719
+il faut quatre fois plus de tablettes.
+
+00:01:13.169 --> 00:01:16.634
+Troisième indice : l’intervalle de confiance.
+
+00:01:16.634 --> 00:01:21.121
+Autour de mes 197 grammes, j’ajoute une marge d’erreur.
+
+00:01:21.291 --> 00:01:25.896
+J’obtiens de 195 à 199 grammes, avec 95 % de confiance.
+
+00:01:25.896 --> 00:01:29.162
+Les 200 grammes promis sont en dehors :
+
+00:01:29.162 --> 00:01:31.674
+les clients avaient raison.
+
+00:01:31.844 --> 00:01:32.428
+Et 95 %,
+
+00:01:32.428 --> 00:01:36.519
+ça veut dire que sur 100 enquêtes faites de cette façon,
+
+00:01:36.519 --> 00:01:40.788
+environ 95 intervalles contiendraient la vraie moyenne.
+
+00:01:42.238 --> 00:01:45.575
+Quatrième indice : les liens entre deux variables.
+
+00:01:45.575 --> 00:01:49.713
+L’usine A fait-elle des tablettes plus lourdes que l’usine B ?
+
+00:01:49.713 --> 00:01:51.899
+On compare les deux moyennes.
+
+00:01:52.069 --> 00:01:54.719
+Si l’intervalle de la différence contient zéro,
+
+00:01:54.719 --> 00:01:56.267
+il n’y a pas de preuve.
+
+00:01:56.437 --> 00:01:59.664
+Et pour deux catégories, comme le magasin et la satisfaction ?
+
+00:01:59.664 --> 00:02:04.079
+Le test du khi-deux compare ce qu’on observe à ce qu’on verrait sans aucun lien.
+
+00:02:04.249 --> 00:02:07.182
+Pour deux nombres, comme la publicité et les ventes,
+
+00:02:07.182 --> 00:02:09.100
+on trace une droite de régression.
+
+00:02:09.100 --> 00:02:12.454
+Et le R carré dit quelle part des ventes elle explique.
+
+00:02:13.704 --> 00:02:16.752
+L’affaire est classée. Avec seulement 36 tablettes,
+
+00:02:16.752 --> 00:02:19.453
+j’ai pu conclure sur toute la production.
+
+00:02:19.623 --> 00:02:22.474
+Devant chaque étude, garde quatre questions.
+
+00:02:22.474 --> 00:02:24.158
+Quelle est la population ?
+
+00:02:24.158 --> 00:02:26.556
+L’échantillon est-il pris au hasard ?
+
+00:02:26.556 --> 00:02:30.500
+Quelle est la marge d’erreur ? Et le lien est-il prouvé ?
+
+00:02:30.670 --> 00:02:34.487
+Voilà, tu sais de quoi on va parler. Bon cours !

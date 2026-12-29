@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.914
+Lina wants to open a café. She has an idea,
+
+00:00:03.914 --> 00:00:07.131
+an offer from the bank, and a lot of questions.
+
+00:00:07.301 --> 00:00:10.022
+Will it work? How much will it bring in? I’m SAM,
+
+00:00:10.022 --> 00:00:12.827
+and I’m going to help her decide with numbers.
+
+00:00:12.997 --> 00:00:13.849
+In this course,
+
+00:00:13.849 --> 00:00:16.635
+you learn to calculate with two difficult things:
+
+00:00:16.635 --> 00:00:17.795
+chance and time.
+
+00:00:19.245 --> 00:00:23.951
+First clue: uncertainty. Sales will be €10,000,
+
+00:00:23.951 --> 00:00:28.858
+€5,000 or €1,000, all equally likely. On average,
+
+00:00:28.858 --> 00:00:33.715
+that makes €5,333: this is the expected value.
+
+00:00:33.885 --> 00:00:36.522
+But an average does not tell you everything.
+
+00:00:36.522 --> 00:00:38.979
+The standard deviation measures the risk:
+
+00:00:38.979 --> 00:00:42.226
+how far the result can move away from the average.
+
+00:00:42.396 --> 00:00:46.112
+And when you repeat the same trial, success or failure,
+
+00:00:46.112 --> 00:00:49.963
+the binomial distribution gives the chance of each total.
+
+00:00:49.963 --> 00:00:52.598
+With 10 printers and a 5% failure rate,
+
+00:00:52.598 --> 00:00:55.415
+there is a 60% chance that none fails.
+
+00:00:56.866 --> 00:01:00.564
+Second clue: new information. Take a medical test.
+
+00:01:00.564 --> 00:01:04.188
+8% of people are ill. The test finds 95% of them,
+
+00:01:04.188 --> 00:01:07.175
+and it is wrong for 3% of the others.
+
+00:01:07.345 --> 00:01:12.173
+Your test is positive. Is there a 95% chance that you are ill?
+
+00:01:12.173 --> 00:01:16.940
+No: 73%. Because some of the positives are healthy people.
+
+00:01:17.110 --> 00:01:18.418
+This is Bayes’ formula.
+
+00:01:18.418 --> 00:01:20.693
+It starts from what you believed before,
+
+00:01:20.693 --> 00:01:23.617
+and updates it with what you have just learned.
+
+00:01:25.067 --> 00:01:27.924
+Third clue: the area under the curve. Every day,
+
+00:01:27.924 --> 00:01:30.781
+the café earns a little more. To find the total,
+
+00:01:30.781 --> 00:01:33.532
+you measure the area: this is an integral.
+
+00:01:33.702 --> 00:01:37.378
+For a continuous variable, a probability is also an area.
+
+00:01:37.378 --> 00:01:37.701
+Here,
+
+00:01:37.701 --> 00:01:41.571
+the chance that the delivery arrives in the first half hour:
+
+00:01:41.571 --> 00:01:42.531
+one in two.
+
+00:01:42.701 --> 00:01:44.031
+And with two variables,
+
+00:01:44.031 --> 00:01:46.866
+correlation tells you whether they move together.
+
+00:01:46.866 --> 00:01:49.547
+But be careful, it does not prove a cause.
+
+00:01:50.997 --> 00:01:56.125
+Fourth clue: money has a date. €1,000 today, at 5%,
+
+00:01:56.125 --> 00:01:59.090
+becomes €1,050 in one year.
+
+00:01:59.260 --> 00:02:02.476
+Towards the future, you compound. Towards the present,
+
+00:02:02.476 --> 00:02:03.250
+you discount.
+
+00:02:03.250 --> 00:02:06.835
+And you never add two amounts that have different dates.
+
+00:02:07.006 --> 00:02:09.864
+A loan is a series of equal payments. Each time,
+
+00:02:09.864 --> 00:02:11.710
+the interest part gets smaller,
+
+00:02:11.710 --> 00:02:13.806
+and you pay back a little more.
+
+00:02:13.977 --> 00:02:18.924
+And to compare two offers, look at the effective annual rate:
+
+00:02:18.924 --> 00:02:22.581
+5% compounded every month is really 5.12%.
+
+00:02:23.831 --> 00:02:26.438
+Case closed. Lina can decide with numbers,
+
+00:02:26.438 --> 00:02:28.551
+not only with her gut feeling.
+
+00:02:28.721 --> 00:02:31.546
+For every decision, keep four questions in mind.
+
+00:02:31.546 --> 00:02:34.195
+What is the average result? What is the risk?
+
+00:02:34.195 --> 00:02:36.196
+What does this information change?
+
+00:02:36.196 --> 00:02:38.270
+And when does the money arrive?
+
+00:02:38.441 --> 00:02:41.789
+There you go. Now you know what this course is about. Enjoy!

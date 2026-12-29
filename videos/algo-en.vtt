@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:04.823
+Last night, Bipo, the robot waiter, made 3,000 coffees.
+
+00:00:04.823 --> 00:00:07.116
+The customer had ordered three.
+
+00:00:07.286 --> 00:00:11.010
+A crazy robot? I’m SAM, and I’m going to read its program.
+
+00:00:11.180 --> 00:00:13.103
+A computer never makes things up.
+
+00:00:13.103 --> 00:00:15.859
+It does exactly what was written, in order.
+
+00:00:17.309 --> 00:00:19.691
+First clue: the algorithm. Before you code,
+
+00:00:19.691 --> 00:00:21.853
+you split the problem into small steps,
+
+00:00:21.853 --> 00:00:23.932
+and you draw them in a flowchart.
+
+00:00:24.102 --> 00:00:27.693
+Every program follows the same path: input, processing,
+
+00:00:27.693 --> 00:00:28.401
+output.
+
+00:00:28.571 --> 00:00:31.680
+Data is stored in variables, boxes with a name.
+
+00:00:31.680 --> 00:00:35.767
+And each one has a type. The text "3" is not the number 3!
+
+00:00:37.217 --> 00:00:39.537
+Second clue: choices. With if and else,
+
+00:00:39.537 --> 00:00:42.048
+the program takes one path or another.
+
+00:00:42.218 --> 00:00:44.611
+Python reads from top to bottom,
+
+00:00:44.611 --> 00:00:49.173
+and stops at the first true condition. For a purchase of €60,
+
+00:00:49.173 --> 00:00:50.471
+the fee is €3.
+
+00:00:51.921 --> 00:00:54.189
+Third clue: loops. They repeat an action.
+
+00:00:54.189 --> 00:00:57.149
+Use a for loop when you know the number of turns.
+
+00:00:57.320 --> 00:01:00.779
+Use a while loop as long as a condition is true. And here,
+
+00:01:00.779 --> 00:01:02.163
+I find the culprit!
+
+00:01:02.333 --> 00:01:05.554
+The program says: while there are fewer than 3 coffees,
+
+00:01:05.554 --> 00:01:07.604
+make a coffee. But it never counts!
+
+00:01:07.604 --> 00:01:11.311
+The condition stays true forever: this is an infinite loop.
+
+00:01:11.481 --> 00:01:13.808
+Only one line was missing. This time,
+
+00:01:13.808 --> 00:01:15.631
+the robot stops at three.
+
+00:01:17.081 --> 00:01:19.888
+Fourth clue: functions. Instead of copying code,
+
+00:01:19.888 --> 00:01:22.579
+you build a small machine: you give it values,
+
+00:01:22.579 --> 00:01:24.233
+and it returns a result.
+
+00:01:24.403 --> 00:01:28.542
+A big program is several small functions, tested one by one.
+
+00:01:28.712 --> 00:01:31.529
+Then you add lists to organise, files to save,
+
+00:01:31.529 --> 00:01:34.659
+and objects to bring data and actions together.
+
+00:01:35.909 --> 00:01:39.697
+Case closed. Bipo was not crazy: it followed its orders,
+
+00:01:39.697 --> 00:01:40.894
+word for word.
+
+00:01:41.064 --> 00:01:43.785
+For every program, keep four questions in mind.
+
+00:01:43.785 --> 00:01:46.506
+What are the inputs? Which condition is tested?
+
+00:01:46.506 --> 00:01:50.172
+When does the loop stop? And what does the function return?
+
+00:01:50.342 --> 00:01:53.690
+There you go. Now you know what this course is about. Enjoy!

@@ -1,0 +1,124 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:05.328
+Cette nuit, Bipo, le robot serveur, a préparé 3 000 cafés.
+
+00:00:05.328 --> 00:00:07.997
+Le client en avait commandé trois.
+
+00:00:08.167 --> 00:00:12.579
+Un robot fou ? Moi, c’est SAM, et je vais lire son programme.
+
+00:00:12.749 --> 00:00:14.830
+Un ordinateur n’invente rien.
+
+00:00:14.830 --> 00:00:18.670
+Il fait exactement ce qu’on a écrit, dans l’ordre.
+
+00:00:20.120 --> 00:00:23.020
+Premier indice : l’algorithme. Avant de coder,
+
+00:00:23.020 --> 00:00:25.605
+on découpe le problème en petites étapes,
+
+00:00:25.605 --> 00:00:28.315
+et on les dessine dans un organigramme.
+
+00:00:28.485 --> 00:00:31.672
+Tout programme suit le même chemin : une entrée,
+
+00:00:31.672 --> 00:00:33.649
+un traitement, une sortie.
+
+00:00:33.819 --> 00:00:36.491
+Les données sont rangées dans des variables,
+
+00:00:36.491 --> 00:00:39.224
+des boîtes avec un nom. Et chacune a un type.
+
+00:00:39.224 --> 00:00:41.782
+Le texte « 3 » n’est pas le nombre 3 !
+
+00:00:43.232 --> 00:00:46.390
+Deuxième indice : les choix. Avec if et else,
+
+00:00:46.390 --> 00:00:49.518
+le programme prend un chemin ou un autre.
+
+00:00:49.688 --> 00:00:51.491
+Python lit de haut en bas,
+
+00:00:51.491 --> 00:00:54.405
+et s’arrête à la première condition vraie.
+
+00:00:54.405 --> 00:00:57.778
+Pour un achat de 60 €, les frais sont de 3 €.
+
+00:00:59.228 --> 00:01:03.004
+Troisième indice : les boucles. Elles répètent une action.
+
+00:01:03.004 --> 00:01:06.576
+La boucle for, quand on connaît le nombre de tours.
+
+00:01:06.746 --> 00:01:10.377
+La boucle while, tant qu’une condition est vraie. Et là,
+
+00:01:10.377 --> 00:01:12.119
+je trouve le coupable !
+
+00:01:12.289 --> 00:01:15.578
+Le programme dit : tant qu’il y a moins de 3 cafés,
+
+00:01:15.578 --> 00:01:18.352
+prépare un café. Mais il ne compte jamais !
+
+00:01:18.352 --> 00:01:20.933
+La condition reste vraie pour toujours :
+
+00:01:20.933 --> 00:01:22.796
+c’est une boucle infinie.
+
+00:01:22.966 --> 00:01:25.479
+Il manquait une seule ligne. Cette fois,
+
+00:01:25.479 --> 00:01:27.364
+le robot s’arrête à trois.
+
+00:01:28.814 --> 00:01:32.739
+Quatrième indice : les fonctions. Au lieu de recopier du code,
+
+00:01:32.739 --> 00:01:36.411
+on fabrique une petite machine : on lui donne des valeurs,
+
+00:01:36.411 --> 00:01:38.244
+elle renvoie un résultat.
+
+00:01:38.414 --> 00:01:41.659
+Un gros programme, c’est plusieurs petites fonctions,
+
+00:01:41.659 --> 00:01:43.134
+testées une par une.
+
+00:01:43.304 --> 00:01:46.516
+On y ajoute des listes pour ranger, des fichiers pour garder,
+
+00:01:46.516 --> 00:01:49.558
+et des objets pour réunir les données et les actions.
+
+00:01:50.808 --> 00:01:54.266
+L’affaire est classée. Bipo n’était pas fou : il a obéi,
+
+00:01:54.266 --> 00:01:55.257
+à la lettre.
+
+00:01:55.427 --> 00:01:58.029
+Devant chaque programme, garde quatre questions.
+
+00:01:58.029 --> 00:02:01.064
+Quelles sont les entrées ? Quelle condition est testée ?
+
+00:02:01.064 --> 00:02:04.676
+Quand la boucle s’arrête-t-elle ? Et que renvoie la fonction ?
+
+00:02:04.846 --> 00:02:08.595
+Voilà, tu sais de quoi on va parler. Bon cours !
