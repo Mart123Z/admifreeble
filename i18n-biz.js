@@ -39,7 +39,7 @@
     "Mes notes": "My notes", "Mes notes ↓": "My notes ↓", "+ Post-it": "+ Note", "Écris ta note…": "Write your note…", "Supprimer la note": "Delete note",
     "Notes enregistrées sur ton compte.": "Notes saved to your account.", "Annuler la suppression": "Undo",
     "Aucune note pour ce chapitre. Ajoute un post-it pour garder une question, un exemple du prof ou un point à revoir. Tu peux aussi sélectionner un passage de la synthèse ou de la fiche pour le surligner.": "No notes for this chapter yet. Add a note to keep a question, an example from class or a point to review. You can also select a passage of the summary or the sheet to highlight it.",
-    "Sections du chapitre": "Chapter sections", "Tableau blanc": "Whiteboard", "Schéma": "Diagram", "Graphique animé": "Animated graph", "Accueil": "Home",
+    "Sections du chapitre": "Chapter sections", "Autres onglets": "More tabs", "Tableau blanc": "Whiteboard", "Schéma": "Diagram", "Graphique animé": "Animated graph", "Accueil": "Home",
     "Pas de statut": "No status", "À faire": "To do", "En cours": "In progress", "Complété": "Done", "À repasser": "To redo"
   };
   const RX = [
