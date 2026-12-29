@@ -55,6 +55,10 @@ Contenu du dossier
   aptb-s2.js            APTB II (S2, en français) : « IA et esprit critique », 8 chapitres, « Boîte à outils », 2 QCM blancs et 9 outils
                         (dont « Quel feu ? » d'après la charte et une pile de cartes). Reprend RJF : à charger APRÈS respjur.js.
   carte.js / carte.css  cartes mentales zoomables des cours du S2 et du S1 (page #carte-<id du cours>), avec les outils de schémas.
+  cours-videos.js/.css  vidéos « SAM mène l'enquête » des cours du S2 : bandeau « Le cours en vidéo » en haut du cours sur
+                        l'accueil, pastille « Vidéo » dans les chapitres. Une version française et une anglaise ; celle qui
+                        se lance est la langue du cours (« base » dans FILES).
+  videos/               <id du cours>-fr.mp4, <id>-en.mp4, sous-titres .vtt et <id>.jpg (affiche)
   cartes/               une carte par cours (cartes/<id>.js), chargée seulement à l'ouverture. Pour en ajouter une : créer le
                         fichier, ajouter l'id dans FILES (carte.js) et augmenter carte.js?v= dans index.html. Une branche par
                         chapitre, sans notation ni déroulement du cours.

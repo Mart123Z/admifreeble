@@ -1,0 +1,46 @@
+/* Vidéos « SAM mène l'enquête » (cours-videos.js) */
+.cv{margin:14px 18px;border-radius:12px;background:var(--cs,var(--accent-soft));overflow:hidden}
+.cv-go{display:flex;gap:16px;align-items:center;width:100%;padding:10px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cv-go:focus-visible{outline:2px solid var(--cc,var(--accent));outline-offset:-2px;border-radius:12px}
+.cv-th{position:relative;flex:none;width:176px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#1B2140}
+.cv-th img{display:block;width:100%;height:100%;object-fit:cover}
+.cv-pl{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px #0006}
+.cv-pl svg{width:20px;height:20px;fill:#A3172C;margin-left:3px}
+.cv-go b{display:block;font:700 20px/1.2 var(--f-display)}
+.cv-go small{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--muted)}
+/* lecteur : tout est dans l'image (lecture, chapitres, langue, plein écran) */
+.cvp{position:relative;container:cvp/inline-size;aspect-ratio:16/9;background:#1B2140;color:#fff;overflow:hidden;font:500 14px/1.3 var(--f-body);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.cvp:focus{outline:0}.cvp video{display:block;width:100%;height:100%;object-fit:contain}
+.cvp:not(.on):not(.off){cursor:none}
+.cvp button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.cvp svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.cvp svg .f{fill:currentColor;stroke:none}
+.cvp-c{position:absolute;inset:auto 0 0;padding:34px 12px 8px;background:linear-gradient(#0B0E1C00,#0B0E1CD9 45%)}
+.cvp-c,.cvp-x{transition:opacity .18s}.cvp:not(.on):not(.off) :is(.cvp-c,.cvp-x){opacity:0;pointer-events:none}
+.cvp-s{display:flex;gap:3px;height:20px;align-items:center;cursor:pointer;touch-action:none;border-radius:4px}
+.cvp-s span{position:relative;height:5px;border-radius:3px;background:#ffffff52;overflow:hidden;min-width:0}.cvp-s:hover span{height:8px}.cvp-s b{position:absolute;inset:0 auto 0 0;background:#E4596D}
+.cvp-r{display:flex;align-items:center;gap:4px}.cvp-r i{flex:1}
+.cvp-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:40px;height:40px;border-radius:8px}.cvp .cvp-b:hover{background:#ffffff26}
+.cvp-t{font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 6px}
+.cvp .cvp-ch{padding:0 11px;min-width:0}.cvp-ch span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvp .cvp-ccb{font-weight:600;font-size:13px;opacity:.6}.cvp .cvp-ccb[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.cvp-l{display:inline-flex;padding:3px;border-radius:999px;background:#ffffff2e;margin:0 4px}.cvp .cvp-l button{min-width:40px;height:30px;border-radius:999px;font-weight:600;font-size:13px}.cvp .cvp-l button[aria-pressed="true"]{background:#fff;color:#17202B}
+.cvp-x{position:absolute;top:8px;right:8px}.cvp .cvp-x{background:#0B0E1CB3}.cvp .cvp-x:hover{background:#0B0E1C}
+.cvp-big{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;display:none;place-items:center}.cvp .cvp-big{background:#fff;color:#A3172C;box-shadow:0 2px 14px #0008}.cvp-big svg{width:32px;height:32px;margin-left:4px}.cvp.off:not(.st) .cvp-big{display:grid}
+.cvp-cc{position:absolute;inset:auto 4% 4%;margin:0;text-align:center;font-size:clamp(13px,2.35cqw,30px);line-height:1.35;pointer-events:none;transition:transform .18s}
+.cvp-cc span{display:inline;padding:.18em .55em;border-radius:.3em;background:#0B0E1CE0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cvp:is(.on,.off) .cvp-cc{transform:translateY(-74px)}
+.cvp-m{position:absolute;left:12px;bottom:82px;width:min(300px,calc(100% - 24px));max-height:calc(100% - 94px);overflow:auto;padding:8px;border-radius:12px;background:#0B0E1CF2}
+.cvp-m>b{display:block;padding:4px 10px 6px;font-size:13px;color:#C9D0DA}.cvp-m ol{margin:0;padding:0;list-style:none}
+.cvp .cvp-m button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:38px;padding:6px 10px;border-radius:8px;text-align:left}.cvp .cvp-m button:hover{background:#ffffff1f}.cvp .cvp-m button[aria-current="true"]{background:#fff;color:#17202B}
+.cvp-m small{font-size:13px;font-variant-numeric:tabular-nums;opacity:.75}
+.cvp [hidden]{display:none}.cvp :is(button,.cvp-s):focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cvp:fullscreen{width:100vw;height:100vh;aspect-ratio:auto}.cvp.fs{position:fixed;inset:0;z-index:99;aspect-ratio:auto;width:100vw;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}html.cv-lock{overflow:hidden}
+@container cvp (max-width:560px){.cvp-c{padding:22px 6px 3px}.cvp-r{gap:0}.cvp .cvp-vol,.cvp .cvp-ccb,.cvp-ch span{display:none}.cvp-t{font-size:12.5px;padding:0 4px}.cvp-l{margin:0 2px}.cvp .cvp-l button{min-width:36px}
+.cvp-big{width:54px;height:54px}.cvp-big svg{width:24px;height:24px}.cvp:is(.on,.off) .cvp-cc{transform:translateY(-58px)}
+.cvp-m{left:6px;right:6px;width:auto;bottom:6px;top:6px;max-height:none;z-index:2;align-content:center;background:#0B0E1C}.cvp-m>b{display:none}.cvp-m ol{display:grid;grid-template-columns:1fr 1fr;gap:4px;align-content:center;min-height:100%}.cvp .cvp-m button{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.cvp-c,.cvp-x,.cvp-cc{transition:none}}
+button.cm-link{cursor:pointer;font-family:inherit}
+.cv-dlg{width:min(960px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:14px;background:#1B2140;color:#fff;overflow:hidden}
+.cv-dlg::backdrop{background:#0B0E1CB8}
+.cv-dlg .cv{margin:0;border-radius:0}
+@media (max-width:600px){.cv{margin:12px}.cv-go{gap:12px}.cv-th{width:120px}.cv-pl{width:36px;height:36px}.cv-pl svg{width:16px;height:16px}.cv-go b{font-size:17.5px}.cv-go small{font-size:13px}}

@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:05.308
+Une marque de glaces, Frosti, cherche des investisseurs.
+
+00:00:05.308 --> 00:00:07.539
+Sa brochure est magnifique.
+
+00:00:07.709 --> 00:00:10.145
+Un peu trop, même. Moi, c’est SAM,
+
+00:00:10.145 --> 00:00:13.048
+et je vais enquêter sur ses chiffres.
+
+00:00:13.218 --> 00:00:17.031
+Attention : ici, aucun chiffre n’est inventé. Et pourtant,
+
+00:00:17.031 --> 00:00:20.701
+la brochure te trompe. C’est tout le sujet du cours.
+
+00:00:22.151 --> 00:00:24.042
+Premier indice : ce graphique.
+
+00:00:24.042 --> 00:00:26.374
+Les ventes ont l’air de tripler !
+
+00:00:26.544 --> 00:00:30.973
+Mais regarde l’axe : il commence à 98, pas à zéro.
+
+00:00:31.143 --> 00:00:35.339
+Je le remets à zéro. Les ventes passent de 100 à 104.
+
+00:00:35.339 --> 00:00:38.123
+C’est 4 % de plus, rien d’autre.
+
+00:00:38.293 --> 00:00:41.320
+Un axe coupé, un effet 3D, une légende oubliée,
+
+00:00:41.320 --> 00:00:42.995
+une période bien choisie :
+
+00:00:42.995 --> 00:00:46.595
+un graphique peut tromper sans un seul chiffre faux.
+
+00:00:48.045 --> 00:00:50.575
+Deuxième indice : les moyennes.
+
+00:00:50.575 --> 00:00:54.336
+Frosti annonce un salaire moyen de 3 900 €.
+
+00:00:54.506 --> 00:00:58.864
+Voici les sept salariés. Six gagnent autour de 2 000 €,
+
+00:00:58.864 --> 00:01:00.779
+et le patron, 15 000.
+
+00:01:00.949 --> 00:01:04.408
+Cette valeur extrême tire la moyenne vers le haut.
+
+00:01:04.578 --> 00:01:09.031
+La médiane, elle, regarde la personne du milieu : 2 100 €.
+
+00:01:09.031 --> 00:01:12.123
+C’est bien plus proche de la réalité.
+
+00:01:12.673 --> 00:01:16.985
+Même piège avec l’argent placé. Frosti annonce 1 % par an,
+
+00:01:16.985 --> 00:01:18.053
+en moyenne.
+
+00:01:18.223 --> 00:01:22.549
+Sauf qu’une année, tu perds la moitié. Au bout de cinq ans,
+
+00:01:22.549 --> 00:01:25.512
+tes 1 000 € ne valent plus que 832 €.
+
+00:01:25.682 --> 00:01:28.011
+Pour des taux qui s’enchaînent,
+
+00:01:28.011 --> 00:01:32.243
+on prend la moyenne géométrique : ici, −3,6 % par an.
+
+00:01:33.693 --> 00:01:36.231
+Troisième indice : l’interprétation.
+
+00:01:36.231 --> 00:01:39.969
+Plus Frosti fait de la pub, plus elle vend de glaces.
+
+00:01:39.969 --> 00:01:41.630
+Donc la pub marche ?
+
+00:01:41.800 --> 00:01:45.933
+Pas si vite. Frosti fait surtout de la pub en été. Et en été,
+
+00:01:45.933 --> 00:01:47.132
+il fait chaud.
+
+00:01:47.302 --> 00:01:49.210
+La chaleur est une variable cachée.
+
+00:01:49.210 --> 00:01:53.606
+Deux choses peuvent bouger ensemble sans que l’une soit la cause de l’autre.
+
+00:01:54.156 --> 00:01:57.140
+Plus étrange encore : le paradoxe de Simpson.
+
+00:01:57.140 --> 00:01:59.262
+Dans une étude médicale célèbre,
+
+00:01:59.262 --> 00:02:03.175
+le traitement A est meilleur sur les petits calculs rénaux,
+
+00:02:03.175 --> 00:02:04.885
+et aussi sur les gros.
+
+00:02:05.055 --> 00:02:08.654
+Mais si on mélange tous les patients, c’est B qui gagne !
+
+00:02:08.654 --> 00:02:12.314
+Le traitement A avait surtout reçu les cas difficiles.
+
+00:02:12.484 --> 00:02:13.858
+Alors, avant de conclure,
+
+00:02:13.858 --> 00:02:16.473
+compare toujours à l’intérieur des groupes.
+
+00:02:17.923 --> 00:02:21.582
+Quatrième indice : 95 % de clients satisfaits.
+
+00:02:21.582 --> 00:02:24.697
+Mais à qui a-t-on posé la question ?
+
+00:02:24.867 --> 00:02:27.776
+À ceux qui sortent du magasin avec une glace.
+
+00:02:27.776 --> 00:02:29.910
+Les déçus ne sont jamais revenus,
+
+00:02:29.910 --> 00:02:32.230
+et personne ne les a interrogés.
+
+00:02:32.400 --> 00:02:34.083
+C’est un biais de sélection.
+
+00:02:34.083 --> 00:02:36.978
+Et interroger plus de monde n’y change rien.
+
+00:02:37.148 --> 00:02:38.946
+La solution, c’est le hasard :
+
+00:02:38.946 --> 00:02:42.195
+tout le monde doit avoir une chance d’être choisi.
+
+00:02:42.745 --> 00:02:45.025
+Si on tire beaucoup d’échantillons au hasard,
+
+00:02:45.025 --> 00:02:48.218
+leurs moyennes dessinent une cloche autour de la vraie valeur :
+
+00:02:48.218 --> 00:02:50.141
+c’est le théorème central limite.
+
+00:02:50.311 --> 00:02:52.974
+On peut alors calculer la marge d’erreur.
+
+00:02:52.974 --> 00:02:55.898
+Avec 1 000 personnes, c’est environ 3 points,
+
+00:02:55.898 --> 00:02:57.448
+en plus ou en moins.
+
+00:02:58.698 --> 00:03:01.736
+L’affaire est classée. Les chiffres étaient vrais,
+
+00:03:01.736 --> 00:03:04.722
+mais la façon de les montrer était trompeuse.
+
+00:03:04.892 --> 00:03:07.752
+Devant chaque chiffre, garde quatre questions.
+
+00:03:07.752 --> 00:03:10.799
+Comment est-il dessiné ? Comment est-il calculé ?
+
+00:03:10.799 --> 00:03:14.718
+Qu’est-ce qu’il prouve vraiment ? Et qui a-t-on interrogé ?
+
+00:03:14.888 --> 00:03:18.535
+Voilà, tu sais de quoi on va parler. Bon cours !
